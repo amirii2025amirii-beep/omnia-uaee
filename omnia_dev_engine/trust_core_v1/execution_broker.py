@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable
 
 from omnia_dev_engine.trust_core_v1.authorization_gate import AuthorizationGate
+from omnia_dev_engine.trust_core_v1.receipt_signing import ReceiptSigner
 from omnia_dev_engine.trust_core_v1.universal_data_model import (
     _require_non_empty,
     _require_timestamp,
@@ -30,6 +31,8 @@ class ExecutionReceipt:
     error_note: str | None = None
     prev_receipt_hash: str = ""
     receipt_hash: str = field(init=False)
+    signature_alg: str = ""
+    signature: str = ""
 
     def __post_init__(self) -> None:
         _require_non_empty(self.execution_id, "execution_id")
@@ -71,6 +74,7 @@ class ExecutionBroker:
     """Single enforcement point: the only path from an authorization to real execution."""
 
     auth_gate: AuthorizationGate
+    signer: ReceiptSigner | None = None
     _handlers: dict[str, ExecutorHandler] = field(default_factory=dict)
     _receipts: list[ExecutionReceipt] = field(default_factory=list)
 
@@ -104,6 +108,10 @@ class ExecutionBroker:
         prev_hash = self._receipts[-1].receipt_hash if self._receipts else ""
 
         def append(rec: ExecutionReceipt) -> ExecutionReceipt:
+            if self.signer is not None:
+                alg, sig = self.signer.sign(rec.receipt_hash)
+                object.__setattr__(rec, "signature_alg", alg)
+                object.__setattr__(rec, "signature", sig)
             self._receipts.append(rec)
             return rec
 
@@ -163,6 +171,11 @@ class ExecutionBroker:
 
     def receipts(self) -> tuple[ExecutionReceipt, ...]:
         return tuple(self._receipts)
+
+    def signature_valid(self, rec: ExecutionReceipt) -> bool:
+        if self.signer is None:
+            return False
+        return self.signer.verify(rec.receipt_hash, rec.signature_alg, rec.signature)
 
     def verify_chain(self) -> bool:
         prev = ""
