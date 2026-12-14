@@ -1,155 +1,78 @@
-import os
 import unittest
-from types import SimpleNamespace
-from unittest.mock import Mock, patch
 
-from jarvis.models.gateway import (
-    ModelGateway,
-    ModelResponse,
-    ProviderError,
-)
+from omnia_dev_engine.trust_core_v1.model_gateway import GovernedModelGateway
+from omnia_dev_engine.trust_core_v1.model_provider import ProviderDescriptor
+from omnia_dev_engine.trust_core_v1.runtime_facade import GovernedRuntime
+
+KEY = b"model-gateway-test-key-00000000000000"[:32]
 
 
-class ModelGatewayTests(unittest.TestCase):
+def _runtime() -> GovernedRuntime:
+    return GovernedRuntime(signing_key=KEY)
 
-    def setUp(self):
-        self.gateway = ModelGateway()
-        self.messages = [
-            {"role": "user", "content": "سلام OMNIA"}
-        ]
 
-    def test_mock_provider(self):
-        result = self.gateway.complete(self.messages)
-        self.assertIsInstance(result, ModelResponse)
-        self.assertEqual(result.provider, "mock")
-        self.assertTrue(result.mocked)
-        self.assertIn("سلام OMNIA", result.text)
+class TestGovernedModelGateway(unittest.TestCase):
+    def test_simulated_provider_end_to_end(self):
+        rt = _runtime()
+        gw = GovernedModelGateway(runtime=rt)
+        gw.register_provider(ProviderDescriptor(
+            provider_id="sim", kind="SIMULATED", model="sim-v1", endpoint="sim://local",
+        ), allow=True)
+        result = gw.complete(
+            execution_id="gw-1", subject_id="agent-1", provider_id="sim",
+            prompt="سلام امونیا",
+        )
+        self.assertEqual(result["status"], "EXECUTED")
+        self.assertIn("sim-v1", result["output"]["text"])
+        audit = rt.audit()
+        self.assertTrue(audit["chain_valid"])
+        self.assertTrue(audit["signatures_valid"])
+        rt.close()
 
-    def test_empty_messages_rejected(self):
-        with self.assertRaises(ValueError):
-            self.gateway.complete([])
+    def test_unallowed_provider_blocked(self):
+        rt = _runtime()
+        gw = GovernedModelGateway(runtime=rt)
+        gw.register_provider(ProviderDescriptor(
+            provider_id="sim2", kind="SIMULATED", model="sim-v2", endpoint="sim://local",
+        ), allow=False)
+        result = gw.complete(
+            execution_id="gw-2", subject_id="agent-1", provider_id="sim2",
+            prompt="hi",
+        )
+        self.assertEqual(result["status"], "BLOCKED_BY_GATE")
+        rt.close()
 
-    def test_invalid_role_rejected(self):
-        with self.assertRaises(ValueError):
-            self.gateway.complete([
-                {"role": "system_admin", "content": "test"}
-            ])
+    def test_http_provider_without_key_fails_closed(self):
+        rt = _runtime()
+        gw = GovernedModelGateway(runtime=rt)
+        gw.register_provider(ProviderDescriptor(
+            provider_id="mistral", kind="HTTP_JSON", model="mistral-small",
+            endpoint="https://api.mistral.ai/v1/chat/completions",
+            api_key_env="OMNIA_DEFINITELY_UNSET_KEY_XYZ",
+        ), allow=True)
+        result = gw.complete(
+            execution_id="gw-3", subject_id="agent-1", provider_id="mistral",
+            prompt="hi",
+        )
+        self.assertEqual(result["status"], "EXECUTION_FAILED")
+        self.assertIn("API_KEY_MISSING", result["error_note"])
+        self.assertTrue(rt.audit()["chain_valid"])
+        rt.close()
 
-    def test_unknown_provider_rejected(self):
-        with self.assertRaises(ValueError):
-            self.gateway.complete(self.messages, provider="unknown")
-
-    def test_openai_requires_key(self):
-        with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaises(ProviderError):
-                self.gateway.complete(
-                    self.messages,
-                    provider="openai",
-                    model="test-model"
-                )
-
-    def test_anthropic_requires_key(self):
-        with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaises(ProviderError):
-                self.gateway.complete(
-                    self.messages,
-                    provider="anthropic",
-                    model="test-model"
-                )
-
-    def test_live_provider_requires_model(self):
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-placeholder"}):
-            with self.assertRaises(ValueError):
-                self.gateway.complete(
-                    self.messages,
-                    provider="openai"
-                )
-
-    def test_openai_success_mocked_sdk(self):
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}):
-            sdk = Mock()
-            with patch.dict("sys.modules", {"openai": SimpleNamespace(OpenAI=sdk)}):
-                sdk.return_value.responses.create.return_value.output_text = (
-                    "پاسخ آزمایشی OpenAI"
-                )
-
-                result = self.gateway.complete(
-                    self.messages,
-                    provider="openai",
-                    model="test-model",
-                    max_output_tokens=128
-                )
-
-        self.assertEqual(result.provider, "openai")
-        self.assertEqual(result.model, "test-model")
-        self.assertEqual(result.text, "پاسخ آزمایشی OpenAI")
-        self.assertFalse(result.mocked)
-        sdk.return_value.responses.create.assert_called_once()
-
-    def test_anthropic_success_mocked_sdk(self):
-        messages = [
-            {"role": "system", "content": "تو دستیار OMNIA هستی"},
-            {"role": "user", "content": "سلام"}
-        ]
-
-        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test-key"}):
-            sdk = Mock()
-            with patch.dict("sys.modules", {"anthropic": SimpleNamespace(Anthropic=sdk)}):
-                sdk.return_value.messages.create.return_value.content = [
-                    SimpleNamespace(type="text", text="پاسخ آزمایشی Anthropic")
-                ]
-
-                result = self.gateway.complete(
-                    messages,
-                    provider="anthropic",
-                    model="test-model",
-                    max_tokens=128
-                )
-
-        self.assertEqual(result.provider, "anthropic")
-        self.assertEqual(result.model, "test-model")
-        self.assertEqual(result.text, "پاسخ آزمایشی Anthropic")
-        self.assertFalse(result.mocked)
-
-        call_args = sdk.return_value.messages.create.call_args.kwargs
-        self.assertEqual(call_args["system"], "تو دستیار OMNIA هستی")
-        self.assertEqual(call_args["messages"], [
-            {"role": "user", "content": "سلام"}
-        ])
-
-    def test_openai_error_is_sanitized(self):
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}):
-            sdk = Mock()
-            with patch.dict("sys.modules", {"openai": SimpleNamespace(OpenAI=sdk)}):
-                sdk.return_value.responses.create.side_effect = RuntimeError(
-                    "secret-sensitive-error"
-                )
-
-                with self.assertRaises(ProviderError) as caught:
-                    self.gateway.complete(
-                        self.messages,
-                        provider="openai",
-                        model="test-model"
-                    )
-
-        self.assertNotIn("secret-sensitive-error", str(caught.exception))
-
-    def test_anthropic_error_is_sanitized(self):
-        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test-key"}):
-            sdk = Mock()
-            with patch.dict("sys.modules", {"anthropic": SimpleNamespace(Anthropic=sdk)}):
-                sdk.return_value.messages.create.side_effect = RuntimeError(
-                    "secret-sensitive-error"
-                )
-
-                with self.assertRaises(ProviderError) as caught:
-                    self.gateway.complete(
-                        self.messages,
-                        provider="anthropic",
-                        model="test-model"
-                    )
-
-        self.assertNotIn("secret-sensitive-error", str(caught.exception))
+    def test_http_provider_without_key_env_config_rejected_locally(self):
+        rt = _runtime()
+        gw = GovernedModelGateway(runtime=rt)
+        gw.register_provider(ProviderDescriptor(
+            provider_id="bad", kind="HTTP_JSON", model="m",
+            endpoint="https://api.mistral.ai/v1",
+        ), allow=True)
+        with self.assertRaises(ValueError) as ctx:
+            gw.complete(
+                execution_id="gw-4", subject_id="agent-1", provider_id="bad",
+                prompt="hi",
+            )
+        self.assertIn("API_KEY_ENV_REQUIRED_FOR", str(ctx.exception))
+        rt.close()
 
 
 if __name__ == "__main__":

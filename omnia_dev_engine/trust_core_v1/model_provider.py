@@ -69,6 +69,12 @@ class HTTPJsonExecutor:
         self._timeout = int(timeout_seconds)
         self._max = int(max_response_bytes)
 
+    def add_allowed_host(self, host: str) -> None:
+        cleaned = (host or "").strip().lower()
+        if not cleaned:
+            raise ValueError("HOST_REQUIRED")
+        self._allowed.add(cleaned)
+
     def __call__(self, arguments: dict[str, Any]) -> dict[str, Any]:
         url = str(arguments.get("url") or "")
         payload = arguments.get("payload")
