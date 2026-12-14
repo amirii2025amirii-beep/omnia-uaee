@@ -3,3 +3,11 @@ __pycache__/
 .venv/
 data/
 .env
+
+*.bak
+*.bak.*
+*.backup
+*.pre_fix
+__pycache__/
+*.pyc
+omnia_dev_engine/logs/
