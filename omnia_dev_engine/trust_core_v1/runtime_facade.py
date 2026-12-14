@@ -7,7 +7,7 @@ from typing import Any, Callable
 from omnia_dev_engine.trust_core_v1.authorization_gate import AuthorizationGate
 from omnia_dev_engine.trust_core_v1.execution_broker import ExecutionBroker, ExecutionReceipt
 from omnia_dev_engine.trust_core_v1.ledger_store import SQLiteLedger
-from omnia_dev_engine.trust_core_v1.universal_data_model import Authorization
+from omnia_dev_engine.trust_core_v1.universal_data_model import Authorization, canonical_digest
 from omnia_dev_engine.trust_core_v1.policy_engine import PolicyEngine, PolicyRule
 from omnia_dev_engine.trust_core_v1.receipt_signing import ReceiptSigner
 
@@ -58,6 +58,20 @@ class GovernedRuntime:
                 risk_level=risk_level,
                 requested_at=ts,
             )
+        for prior in self.ledger.load_receipts():
+            if prior.execution_id == execution_id and prior.status == "EXECUTED":
+                replay = ExecutionReceipt(
+                    execution_id=execution_id,
+                    authorization_id=auth.authorization_id,
+                    executor_kind=executor_kind,
+                    status="BLOCKED_BY_GATE",
+                    requested_at=ts,
+                    input_digest=canonical_digest(arguments),
+                    error_note="DUPLICATE_EXECUTION_ID",
+                    prev_receipt_hash=self._ledger_tail(),
+                )
+                self.ledger.append_receipt(replay)
+                return replay
         rec = self.broker.execute(
             execution_id=execution_id,
             authorization_id=auth.authorization_id,
@@ -67,6 +81,16 @@ class GovernedRuntime:
         )
         self.ledger.append_receipt(rec)
         return rec
+
+    def _ledger_tail(self) -> str:
+        recs = self.ledger.load_receipts()
+        return recs[-1].receipt_hash if recs else ""
+
+    def _find_executed(self, execution_id: str) -> ExecutionReceipt | None:
+        for rec in self.ledger.load_receipts():
+            if rec.execution_id == execution_id and rec.status == "EXECUTED":
+                return rec
+        return None
 
     def approve(
         self,
