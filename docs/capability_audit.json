@@ -1,0 +1,1038 @@
+[
+  {
+    "module": "jarvis.__init__",
+    "path": "jarvis/__init__.py",
+    "loc": 1,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.agents.__init__",
+    "path": "jarvis/agents/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.agents.registry",
+    "path": "jarvis/agents/registry.py",
+    "loc": 25,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.agents.runtime",
+    "path": "jarvis/agents/runtime.py",
+    "loc": 42,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.agents.workflow",
+    "path": "jarvis/agents/workflow.py",
+    "loc": 25,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.cli",
+    "path": "jarvis/cli.py",
+    "loc": 58,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.core.__init__",
+    "path": "jarvis/core/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.core.audit",
+    "path": "jarvis/core/audit.py",
+    "loc": 22,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.core.orchestrator",
+    "path": "jarvis/core/orchestrator.py",
+    "loc": 38,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.core.states",
+    "path": "jarvis/core/states.py",
+    "loc": 34,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.memory.__init__",
+    "path": "jarvis/memory/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.memory.store",
+    "path": "jarvis/memory/store.py",
+    "loc": 55,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.__init__",
+    "path": "jarvis/models/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.cognitive_orchestrator",
+    "path": "jarvis/models/cognitive_orchestrator.py",
+    "loc": 132,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.evidence_engine",
+    "path": "jarvis/models/evidence_engine.py",
+    "loc": 114,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.execution_engine",
+    "path": "jarvis/models/execution_engine.py",
+    "loc": 78,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.gateway",
+    "path": "jarvis/models/gateway.py",
+    "loc": 154,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.intelligence_fusion",
+    "path": "jarvis/models/intelligence_fusion.py",
+    "loc": 198,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.intelligence_router",
+    "path": "jarvis/models/intelligence_router.py",
+    "loc": 112,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.models.multi_model_engine",
+    "path": "jarvis/models/multi_model_engine.py",
+    "loc": 156,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.security.__init__",
+    "path": "jarvis/security/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.security.policy",
+    "path": "jarvis/security/policy.py",
+    "loc": 16,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.tools.__init__",
+    "path": "jarvis/tools/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.tools.broker",
+    "path": "jarvis/tools/broker.py",
+    "loc": 36,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.action_registry_v1",
+    "path": "jarvis/trust/action_registry_v1.py",
+    "loc": 402,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.agent_identity_registry_v1",
+    "path": "jarvis/trust/agent_identity_registry_v1.py",
+    "loc": 760,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.claim_engine_v1",
+    "path": "jarvis/trust/claim_engine_v1.py",
+    "loc": 332,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.entity_schemas",
+    "path": "jarvis/trust/entity_schemas.py",
+    "loc": 270,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.evidence_evaluator_v1",
+    "path": "jarvis/trust/evidence_evaluator_v1.py",
+    "loc": 266,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.evidence_evaluator_v1_1",
+    "path": "jarvis/trust/evidence_evaluator_v1_1.py",
+    "loc": 307,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.evidence_registry_v1",
+    "path": "jarvis/trust/evidence_registry_v1.py",
+    "loc": 460,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.records",
+    "path": "jarvis/trust/records.py",
+    "loc": 105,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.source_registry_v1",
+    "path": "jarvis/trust/source_registry_v1.py",
+    "loc": 443,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "jarvis.trust.task_registry_v1",
+    "path": "jarvis/trust/task_registry_v1.py",
+    "loc": 341,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.__init__",
+    "path": "omnia_dev_engine/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.engine",
+    "path": "omnia_dev_engine/engine.py",
+    "loc": 71,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.engine_v2",
+    "path": "omnia_dev_engine/engine_v2.py",
+    "loc": 106,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.engine_v3",
+    "path": "omnia_dev_engine/engine_v3.py",
+    "loc": 221,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.engine_v3_1",
+    "path": "omnia_dev_engine/engine_v3_1.py",
+    "loc": 249,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.engine_v3_2",
+    "path": "omnia_dev_engine/engine_v3_2.py",
+    "loc": 136,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.engine_v3_3",
+    "path": "omnia_dev_engine/engine_v3_3.py",
+    "loc": 210,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.generated.omnia_capability_registry",
+    "path": "omnia_dev_engine/generated/omnia_capability_registry.py",
+    "loc": 5,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.generated.omnia_orchestrator",
+    "path": "omnia_dev_engine/generated/omnia_orchestrator.py",
+    "loc": 5,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.__init__",
+    "path": "omnia_dev_engine/trust_core_v1/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.action_registry",
+    "path": "omnia_dev_engine/trust_core_v1/action_registry.py",
+    "loc": 102,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.agent_identity",
+    "path": "omnia_dev_engine/trust_core_v1/agent_identity.py",
+    "loc": 113,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.attestation_contract_v2",
+    "path": "omnia_dev_engine/trust_core_v1/attestation_contract_v2.py",
+    "loc": 183,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.attestation_pipeline_v2",
+    "path": "omnia_dev_engine/trust_core_v1/attestation_pipeline_v2.py",
+    "loc": 68,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.audit_bundle",
+    "path": "omnia_dev_engine/trust_core_v1/audit_bundle.py",
+    "loc": 57,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.authorization_gate",
+    "path": "omnia_dev_engine/trust_core_v1/authorization_gate.py",
+    "loc": 143,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.autonomous_benchmarking",
+    "path": "omnia_dev_engine/trust_core_v1/autonomous_benchmarking.py",
+    "loc": 90,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.claim_engine",
+    "path": "omnia_dev_engine/trust_core_v1/claim_engine.py",
+    "loc": 134,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.collective_audit_bridge",
+    "path": "omnia_dev_engine/trust_core_v1/collective_audit_bridge.py",
+    "loc": 214,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.collective_orchestration",
+    "path": "omnia_dev_engine/trust_core_v1/collective_orchestration.py",
+    "loc": 167,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.compute_execution_router",
+    "path": "omnia_dev_engine/trust_core_v1/compute_execution_router.py",
+    "loc": 130,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.contradiction_detector",
+    "path": "omnia_dev_engine/trust_core_v1/contradiction_detector.py",
+    "loc": 84,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.cross_session_continuity",
+    "path": "omnia_dev_engine/trust_core_v1/cross_session_continuity.py",
+    "loc": 125,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.demo_runner",
+    "path": "omnia_dev_engine/trust_core_v1/demo_runner.py",
+    "loc": 153,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.dependency_graph",
+    "path": "omnia_dev_engine/trust_core_v1/dependency_graph.py",
+    "loc": 82,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.drift_recovery_bridge",
+    "path": "omnia_dev_engine/trust_core_v1/drift_recovery_bridge.py",
+    "loc": 94,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.evidence_graph",
+    "path": "omnia_dev_engine/trust_core_v1/evidence_graph.py",
+    "loc": 165,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.evidence_registry",
+    "path": "omnia_dev_engine/trust_core_v1/evidence_registry.py",
+    "loc": 113,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.execution_broker",
+    "path": "omnia_dev_engine/trust_core_v1/execution_broker.py",
+    "loc": 186,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.execution_envelope_store",
+    "path": "omnia_dev_engine/trust_core_v1/execution_envelope_store.py",
+    "loc": 89,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.external_attestation",
+    "path": "omnia_dev_engine/trust_core_v1/external_attestation.py",
+    "loc": 285,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.external_attestation_gate",
+    "path": "omnia_dev_engine/trust_core_v1/external_attestation_gate.py",
+    "loc": 165,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.external_attestation_hardening",
+    "path": "omnia_dev_engine/trust_core_v1/external_attestation_hardening.py",
+    "loc": 148,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.governance_lineage_summary",
+    "path": "omnia_dev_engine/trust_core_v1/governance_lineage_summary.py",
+    "loc": 46,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.independent_validator",
+    "path": "omnia_dev_engine/trust_core_v1/independent_validator.py",
+    "loc": 102,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.integration_coordinator",
+    "path": "omnia_dev_engine/trust_core_v1/integration_coordinator.py",
+    "loc": 178,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.intelligence_mesh",
+    "path": "omnia_dev_engine/trust_core_v1/intelligence_mesh.py",
+    "loc": 130,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.knowledge_graph",
+    "path": "omnia_dev_engine/trust_core_v1/knowledge_graph.py",
+    "loc": 167,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.ledger_store",
+    "path": "omnia_dev_engine/trust_core_v1/ledger_store.py",
+    "loc": 115,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.lineage_audit_hook",
+    "path": "omnia_dev_engine/trust_core_v1/lineage_audit_hook.py",
+    "loc": 51,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.local_executor",
+    "path": "omnia_dev_engine/trust_core_v1/local_executor.py",
+    "loc": 57,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.long_horizon_integrity",
+    "path": "omnia_dev_engine/trust_core_v1/long_horizon_integrity.py",
+    "loc": 138,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.mcp_governance_bridge",
+    "path": "omnia_dev_engine/trust_core_v1/mcp_governance_bridge.py",
+    "loc": 76,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.mcp_tool_registry",
+    "path": "omnia_dev_engine/trust_core_v1/mcp_tool_registry.py",
+    "loc": 160,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.meta_learning_loop",
+    "path": "omnia_dev_engine/trust_core_v1/meta_learning_loop.py",
+    "loc": 103,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.mission_registry_index",
+    "path": "omnia_dev_engine/trust_core_v1/mission_registry_index.py",
+    "loc": 65,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.mission_state_snapshot",
+    "path": "omnia_dev_engine/trust_core_v1/mission_state_snapshot.py",
+    "loc": 63,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.observability",
+    "path": "omnia_dev_engine/trust_core_v1/observability.py",
+    "loc": 64,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.personal_org_brain",
+    "path": "omnia_dev_engine/trust_core_v1/personal_org_brain.py",
+    "loc": 168,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.phase0_baseline",
+    "path": "omnia_dev_engine/trust_core_v1/phase0_baseline.py",
+    "loc": 70,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.policy_engine",
+    "path": "omnia_dev_engine/trust_core_v1/policy_engine.py",
+    "loc": 177,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.policy_persistence",
+    "path": "omnia_dev_engine/trust_core_v1/policy_persistence.py",
+    "loc": 64,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.provenance_engine",
+    "path": "omnia_dev_engine/trust_core_v1/provenance_engine.py",
+    "loc": 92,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.receipt_generator",
+    "path": "omnia_dev_engine/trust_core_v1/receipt_generator.py",
+    "loc": 120,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.receipt_signing",
+    "path": "omnia_dev_engine/trust_core_v1/receipt_signing.py",
+    "loc": 69,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.recovery_ledger_store",
+    "path": "omnia_dev_engine/trust_core_v1/recovery_ledger_store.py",
+    "loc": 86,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.registry_sync_bridge",
+    "path": "omnia_dev_engine/trust_core_v1/registry_sync_bridge.py",
+    "loc": 64,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.build_checkpoint_0_28",
+    "path": "omnia_dev_engine/trust_core_v1/reports/build_checkpoint_0_28.py",
+    "loc": 127,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.check_five_layers_readiness",
+    "path": "omnia_dev_engine/trust_core_v1/reports/check_five_layers_readiness.py",
+    "loc": 223,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.generate_layer5_attestation_gates",
+    "path": "omnia_dev_engine/trust_core_v1/reports/generate_layer5_attestation_gates.py",
+    "loc": 139,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.map_five_layers_0_28",
+    "path": "omnia_dev_engine/trust_core_v1/reports/map_five_layers_0_28.py",
+    "loc": 152,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.summarize_structure_0_28",
+    "path": "omnia_dev_engine/trust_core_v1/reports/summarize_structure_0_28.py",
+    "loc": 92,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.validate_external_attestation_record",
+    "path": "omnia_dev_engine/trust_core_v1/reports/validate_external_attestation_record.py",
+    "loc": 284,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.reports.verify_checkpoint_0_28",
+    "path": "omnia_dev_engine/trust_core_v1/reports/verify_checkpoint_0_28.py",
+    "loc": 70,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.research_swarm",
+    "path": "omnia_dev_engine/trust_core_v1/research_swarm.py",
+    "loc": 134,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.runtime_facade",
+    "path": "omnia_dev_engine/trust_core_v1/runtime_facade.py",
+    "loc": 148,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.runtime_state_and_mode",
+    "path": "omnia_dev_engine/trust_core_v1/runtime_state_and_mode.py",
+    "loc": 109,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.source_registry",
+    "path": "omnia_dev_engine/trust_core_v1/source_registry.py",
+    "loc": 103,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.task_registry",
+    "path": "omnia_dev_engine/trust_core_v1/task_registry.py",
+    "loc": 127,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.temporal_validator",
+    "path": "omnia_dev_engine/trust_core_v1/temporal_validator.py",
+    "loc": 58,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.__init__",
+    "path": "omnia_dev_engine/trust_core_v1/tests/__init__.py",
+    "loc": 0,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_attestation_contract_v2",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_attestation_contract_v2.py",
+    "loc": 140,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_layer5_external_attestation",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_layer5_external_attestation.py",
+    "loc": 101,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase0_phase1_model",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase0_phase1_model.py",
+    "loc": 94,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase10_phase11_dep_validator",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase10_phase11_dep_validator.py",
+    "loc": 54,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase12_phase13_temporal_contradiction",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase12_phase13_temporal_contradiction.py",
+    "loc": 53,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase14_phase15_policy_auth",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase14_phase15_policy_auth.py",
+    "loc": 40,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase16_phase17_receipt_horizon",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase16_phase17_receipt_horizon.py",
+    "loc": 42,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase18_phase19_obs_integration",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase18_phase19_obs_integration.py",
+    "loc": 38,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase20_evaluation_negative",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase20_evaluation_negative.py",
+    "loc": 151,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase21_kg_feedback_foundation",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase21_kg_feedback_foundation.py",
+    "loc": 38,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase22_meta_learning",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase22_meta_learning.py",
+    "loc": 31,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase23_research_swarm",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase23_research_swarm.py",
+    "loc": 58,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase24_mcp_registry",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase24_mcp_registry.py",
+    "loc": 32,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase25_personal_org_brain",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase25_personal_org_brain.py",
+    "loc": 41,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase26_autonomous_benchmarking",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase26_autonomous_benchmarking.py",
+    "loc": 40,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase27_intelligence_mesh",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase27_intelligence_mesh.py",
+    "loc": 40,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase28_cross_session_continuity",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase28_cross_session_continuity.py",
+    "loc": 37,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase29_edge_regressions",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase29_edge_regressions.py",
+    "loc": 183,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase2_phase3_registry",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase2_phase3_registry.py",
+    "loc": 55,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase4_phase5_registry",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase4_phase5_registry.py",
+    "loc": 49,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase6_phase7_claims_evidence",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase6_phase7_claims_evidence.py",
+    "loc": 66,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.tests.test_phase8_phase9_provenance_graph",
+    "path": "omnia_dev_engine/trust_core_v1/tests/test_phase8_phase9_provenance_graph.py",
+    "loc": 41,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.universal_data_model",
+    "path": "omnia_dev_engine/trust_core_v1/universal_data_model.py",
+    "loc": 369,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.trust_core_v1.verify_trust_core_e2e",
+    "path": "omnia_dev_engine/trust_core_v1/verify_trust_core_e2e.py",
+    "loc": 161,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_2_tests.test_engine_v3_2",
+    "path": "omnia_dev_engine/v3_2_tests/test_engine_v3_2.py",
+    "loc": 68,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_3_generated.omnia_architecture_parser",
+    "path": "omnia_dev_engine/v3_3_generated/omnia_architecture_parser.py",
+    "loc": 16,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_3_generated.omnia_dependency_planner",
+    "path": "omnia_dev_engine/v3_3_generated/omnia_dependency_planner.py",
+    "loc": 18,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_3_tests.test_omnia_architecture_parser",
+    "path": "omnia_dev_engine/v3_3_tests/test_omnia_architecture_parser.py",
+    "loc": 28,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_3_tests.test_omnia_dependency_planner",
+    "path": "omnia_dev_engine/v3_3_tests/test_omnia_dependency_planner.py",
+    "loc": 28,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_generated.architecture_parser",
+    "path": "omnia_dev_engine/v3_4_generated/architecture_parser.py",
+    "loc": 54,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_generated.build_registry",
+    "path": "omnia_dev_engine/v3_4_generated/build_registry.py",
+    "loc": 106,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_generated.build_reporter",
+    "path": "omnia_dev_engine/v3_4_generated/build_reporter.py",
+    "loc": 64,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_generated.dependency_planner",
+    "path": "omnia_dev_engine/v3_4_generated/dependency_planner.py",
+    "loc": 44,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_generated.independent_verifier_contract",
+    "path": "omnia_dev_engine/v3_4_generated/independent_verifier_contract.py",
+    "loc": 49,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_generated.pipeline_runner",
+    "path": "omnia_dev_engine/v3_4_generated/pipeline_runner.py",
+    "loc": 135,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_tests.test_v3_4",
+    "path": "omnia_dev_engine/v3_4_tests/test_v3_4.py",
+    "loc": 82,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_tests.test_v3_4_independent_verifier",
+    "path": "omnia_dev_engine/v3_4_tests/test_v3_4_independent_verifier.py",
+    "loc": 165,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_tests.test_v3_4_pipeline",
+    "path": "omnia_dev_engine/v3_4_tests/test_v3_4_pipeline.py",
+    "loc": 89,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_4_tests.test_v3_4_registry_reporter",
+    "path": "omnia_dev_engine/v3_4_tests/test_v3_4_registry_reporter.py",
+    "loc": 142,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_generated.omnia_build_registry",
+    "path": "omnia_dev_engine/v3_generated/omnia_build_registry.py",
+    "loc": 11,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_generated.omnia_build_reporter",
+    "path": "omnia_dev_engine/v3_generated/omnia_build_reporter.py",
+    "loc": 11,
+    "status": "TESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_tests.test_omnia_build_registry",
+    "path": "omnia_dev_engine/v3_tests/test_omnia_build_registry.py",
+    "loc": 11,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  },
+  {
+    "module": "omnia_dev_engine.v3_tests.test_omnia_build_reporter",
+    "path": "omnia_dev_engine/v3_tests/test_omnia_build_reporter.py",
+    "loc": 11,
+    "status": "IMPORTABLE_UNTESTED",
+    "error": null
+  }
+]
