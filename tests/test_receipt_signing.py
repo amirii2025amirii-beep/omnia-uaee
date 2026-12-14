@@ -21,14 +21,15 @@ def _broker(signer=None) -> ExecutionBroker:
 
 
 def _denied(broker, auth_id):
+    ts = "2026-01-01T00:00:00+00:00"
     auth = broker.auth_gate.request_authorization(
         authorization_id=auth_id, action_id="a", subject_id="agent-1",
         action_type="UNKNOWN_ACTION", scope="demo", risk_level="LOW",
-        requested_at=_ts(),
+        requested_at=ts,
     )
     return broker.execute(
         execution_id="exec-" + auth_id, authorization_id=auth.authorization_id,
-        executor_kind="SIMULATED", arguments={"x": 1}, requested_at=_ts(),
+        executor_kind="SIMULATED", arguments={"x": 1}, requested_at=ts,
     )
 
 
