@@ -7,6 +7,7 @@ from typing import Any, Callable
 from omnia_dev_engine.trust_core_v1.authorization_gate import AuthorizationGate
 from omnia_dev_engine.trust_core_v1.execution_broker import ExecutionBroker, ExecutionReceipt
 from omnia_dev_engine.trust_core_v1.ledger_store import SQLiteLedger
+from omnia_dev_engine.trust_core_v1.universal_data_model import Authorization
 from omnia_dev_engine.trust_core_v1.policy_engine import PolicyEngine, PolicyRule
 from omnia_dev_engine.trust_core_v1.receipt_signing import ReceiptSigner
 
@@ -44,15 +45,19 @@ class GovernedRuntime:
         arguments: dict[str, Any],
     ) -> ExecutionReceipt:
         ts = datetime.now(timezone.utc).isoformat()
-        auth = self.auth_gate.request_authorization(
-            authorization_id=f"auth-{execution_id}",
-            action_id=execution_id,
-            subject_id=subject_id,
-            action_type=action_type,
-            scope=scope,
-            risk_level=risk_level,
-            requested_at=ts,
-        )
+        auth_id = f"auth-{execution_id}"
+        try:
+            auth = self.auth_gate.get_authorization(auth_id)
+        except KeyError:
+            auth = self.auth_gate.request_authorization(
+                authorization_id=auth_id,
+                action_id=execution_id,
+                subject_id=subject_id,
+                action_type=action_type,
+                scope=scope,
+                risk_level=risk_level,
+                requested_at=ts,
+            )
         rec = self.broker.execute(
             execution_id=execution_id,
             authorization_id=auth.authorization_id,
@@ -62,6 +67,19 @@ class GovernedRuntime:
         )
         self.ledger.append_receipt(rec)
         return rec
+
+    def approve(
+        self,
+        execution_id: str,
+        approver_id: str,
+        note: str = "HUMAN_APPROVED",
+    ) -> Authorization:
+        return self.auth_gate.approve_pending(
+            authorization_id=f"auth-{execution_id}",
+            approver_id=approver_id,
+            approved_at=datetime.now(timezone.utc).isoformat(),
+            note=note,
+        )
 
     def audit(self) -> dict[str, Any]:
         try:
