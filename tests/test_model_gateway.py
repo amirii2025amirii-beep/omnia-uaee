@@ -23,7 +23,7 @@ class TestGovernedModelGateway(unittest.TestCase):
             prompt="سلام امونیا",
         )
         self.assertEqual(result["status"], "EXECUTED")
-        self.assertIn("sim-v1", result["output"]["text"])
+        self.assertIn("simulated", result["output"]["text"])
         audit = rt.audit()
         self.assertTrue(audit["chain_valid"])
         self.assertTrue(audit["signatures_valid"])

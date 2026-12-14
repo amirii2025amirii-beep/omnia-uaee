@@ -22,6 +22,7 @@ class ProviderDescriptor:
     scope: str = "model:invoke"
     risk_level: str = "LOW"
     enabled: bool = False
+    api_key_env: str = ""
 
     def __post_init__(self) -> None:
         if not self.provider_id.strip():
