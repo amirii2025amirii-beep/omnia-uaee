@@ -42,7 +42,10 @@ class PolicyFileStore:
         tmp.replace(self._path)
 
     def load(self, policy_engine: PolicyEngine) -> int:
-        data = json.loads(self._path.read_text(encoding="utf-8"))
+        raw = self._path.read_text(encoding="utf-8")
+        if not raw.strip():
+            return 0
+        data = json.loads(raw)
         if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("rules"), list):
             raise ValueError("INVALID_POLICY_FILE_STRUCTURE")
         loaded = 0
