@@ -9,6 +9,7 @@ from omnia_dev_engine.trust_core_v1.execution_broker import ExecutionBroker, Exe
 from omnia_dev_engine.trust_core_v1.ledger_store import SQLiteLedger
 from omnia_dev_engine.trust_core_v1.universal_data_model import Authorization, canonical_digest
 from omnia_dev_engine.trust_core_v1.policy_engine import PolicyEngine, PolicyRule
+from omnia_dev_engine.trust_core_v1.policy_persistence import PolicyFileStore
 from omnia_dev_engine.trust_core_v1.receipt_signing import ReceiptSigner
 
 
@@ -20,15 +21,22 @@ class GovernedRuntime:
         *,
         db_path: str | Path = ":memory:",
         signing_key: bytes | None = None,
+        policy_path: str | Path | None = None,
     ) -> None:
         self.policy_engine = PolicyEngine()
+        self._policy_store = PolicyFileStore(policy_path) if policy_path is not None else None
+        if self._policy_store is not None and self._policy_store.exists():
+            self._policy_store.load(self.policy_engine)
         self.signer = ReceiptSigner() if signing_key is None else ReceiptSigner(key=signing_key)
         self.auth_gate = AuthorizationGate(policy_engine=self.policy_engine)
         self.broker = ExecutionBroker(auth_gate=self.auth_gate, signer=self.signer)
         self.ledger = SQLiteLedger(db_path)
 
     def add_rule(self, rule: PolicyRule) -> PolicyRule:
-        return self.policy_engine.add_rule(rule)
+        added = self.policy_engine.add_rule(rule)
+        if self._policy_store is not None:
+            self._policy_store.save(self.policy_engine)
+        return added
 
     def register_executor(self, executor_kind: str, handler: Callable[[dict[str, Any]], dict[str, Any]]) -> None:
         self.broker.register_executor(executor_kind, handler)
