@@ -1,0 +1,18 @@
+{
+  "project": "JARVIS_INFINITY",
+  "codename": "OMNIA",
+  "version": "0.5.0",
+  "architecture": {
+    "multi_agent": "planned",
+    "multi_model_gateway": "planned",
+    "web_research": "planned",
+    "persistent_knowledge": "planned",
+    "evidence_verification": "planned",
+    "quantum_connector": "planned",
+    "self_healing": "planned",
+    "security_policy": "inherited_from_v0.4",
+    "audit": "inherited_from_v0.4"
+  },
+  "execution_policy": "default_deny",
+  "unrestricted_shell": false
+}

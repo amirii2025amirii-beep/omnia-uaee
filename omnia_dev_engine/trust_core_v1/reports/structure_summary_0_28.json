@@ -1,0 +1,678 @@
+{
+  "project": "OMNIA",
+  "scope": "PHASES_0_TO_28",
+  "isolated_package": "omnia_dev_engine/trust_core_v1",
+  "preservation_mode": "ADDITIVE_ISOLATED_NON_DESTRUCTIVE",
+  "module_count": 30,
+  "test_file_count": 22,
+  "discovered_test_method_count": 59,
+  "report_scripts": [
+    "omnia_dev_engine/trust_core_v1/reports/build_checkpoint_0_28.py",
+    "omnia_dev_engine/trust_core_v1/reports/check_five_layers_readiness.py",
+    "omnia_dev_engine/trust_core_v1/reports/generate_layer5_attestation_gates.py",
+    "omnia_dev_engine/trust_core_v1/reports/map_five_layers_0_28.py",
+    "omnia_dev_engine/trust_core_v1/reports/summarize_structure_0_28.py",
+    "omnia_dev_engine/trust_core_v1/reports/validate_external_attestation_record.py",
+    "omnia_dev_engine/trust_core_v1/reports/verify_checkpoint_0_28.py"
+  ],
+  "verified": false,
+  "epistemic_state": "UNKNOWN_UNLESS_EXTERNALLY_ATTESTED",
+  "modules": [
+    {
+      "path": "omnia_dev_engine/trust_core_v1/action_registry.py",
+      "size_bytes": 3906,
+      "line_count": 102,
+      "classes": [
+        "ActionTransitionRecord",
+        "ActionRegistry"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/agent_identity.py",
+      "size_bytes": 4293,
+      "line_count": 113,
+      "classes": [
+        "AgentVersionRecord",
+        "AgentIdentityRegistry"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/attestation_contract_v2.py",
+      "size_bytes": 5166,
+      "line_count": 183,
+      "classes": [],
+      "functions": [
+        "validate_attestation_contract",
+        "_result"
+      ],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/authorization_gate.py",
+      "size_bytes": 3210,
+      "line_count": 94,
+      "classes": [
+        "AuthorizationGate"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/autonomous_benchmarking.py",
+      "size_bytes": 3568,
+      "line_count": 90,
+      "classes": [
+        "BenchmarkRunRecord",
+        "AutonomousBenchmarkRunner"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/claim_engine.py",
+      "size_bytes": 5369,
+      "line_count": 134,
+      "classes": [
+        "ClaimStateRecord",
+        "ClaimEngine"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/contradiction_detector.py",
+      "size_bytes": 3243,
+      "line_count": 84,
+      "classes": [
+        "ContradictionRecord",
+        "ContradictionDetector"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/cross_session_continuity.py",
+      "size_bytes": 5266,
+      "line_count": 125,
+      "classes": [
+        "SessionContinuitySnapshot",
+        "CrossSessionContinuityManager"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/dependency_graph.py",
+      "size_bytes": 3627,
+      "line_count": 82,
+      "classes": [
+        "SourceDependencyGraph"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/evidence_graph.py",
+      "size_bytes": 6266,
+      "line_count": 165,
+      "classes": [
+        "SQLiteEvidenceGraph"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/evidence_registry.py",
+      "size_bytes": 4658,
+      "line_count": 113,
+      "classes": [
+        "EvidenceStatusRecord",
+        "EvidenceRegistry"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/external_attestation.py",
+      "size_bytes": 10232,
+      "line_count": 285,
+      "classes": [
+        "AttestorIdentity",
+        "NonSelfReferentialGuarantees",
+        "GateAttestationEntry",
+        "ExternalAttestationRecord",
+        "AttestationEvaluationResult"
+      ],
+      "functions": [
+        "parse_attestation_record",
+        "evaluate_external_attestation"
+      ],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/independent_validator.py",
+      "size_bytes": 4026,
+      "line_count": 102,
+      "classes": [
+        "IndependentValidator"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/integration_coordinator.py",
+      "size_bytes": 7487,
+      "line_count": 163,
+      "classes": [
+        "TrustCoreV1Coordinator"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/intelligence_mesh.py",
+      "size_bytes": 4588,
+      "line_count": 130,
+      "classes": [
+        "MeshNodeSpec",
+        "SelfHostedIntelligenceMesh"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/knowledge_graph.py",
+      "size_bytes": 6098,
+      "line_count": 167,
+      "classes": [
+        "KnowledgeNode",
+        "KnowledgeEdge",
+        "EvaluationFeedbackRecord",
+        "KnowledgeGraphFoundation"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/long_horizon_integrity.py",
+      "size_bytes": 5110,
+      "line_count": 138,
+      "classes": [
+        "GoalCheckpoint",
+        "LongHorizonGoalTracker"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/mcp_tool_registry.py",
+      "size_bytes": 5565,
+      "line_count": 160,
+      "classes": [
+        "MCPToolSpec",
+        "MCPInvocationRecord",
+        "MCPToolRegistry"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/meta_learning_loop.py",
+      "size_bytes": 4048,
+      "line_count": 103,
+      "classes": [
+        "ModelPerformanceEntry",
+        "MetaLearningLoop"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/observability.py",
+      "size_bytes": 2961,
+      "line_count": 64,
+      "classes": [
+        "TrustCoreObservabilityReport"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/personal_org_brain.py",
+      "size_bytes": 5823,
+      "line_count": 168,
+      "classes": [
+        "DocumentChunk",
+        "GroundedResponsePackage",
+        "PersonalOrgBrain"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/phase0_baseline.py",
+      "size_bytes": 2440,
+      "line_count": 70,
+      "classes": [],
+      "functions": [
+        "_sha256_file",
+        "collect_baseline",
+        "write_baseline_report"
+      ],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/policy_engine.py",
+      "size_bytes": 3965,
+      "line_count": 113,
+      "classes": [
+        "PolicyRule",
+        "PolicyDecisionRecord",
+        "PolicyEngine"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/provenance_engine.py",
+      "size_bytes": 3323,
+      "line_count": 92,
+      "classes": [
+        "ProvenanceHop",
+        "ProvenanceEngine"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/receipt_generator.py",
+      "size_bytes": 4943,
+      "line_count": 120,
+      "classes": [
+        "EvidenceReceiptGenerator"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/research_swarm.py",
+      "size_bytes": 5544,
+      "line_count": 134,
+      "classes": [
+        "SubQuestion",
+        "SwarmFinding",
+        "ResearchSwarmCoordinator"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/source_registry.py",
+      "size_bytes": 3831,
+      "line_count": 103,
+      "classes": [
+        "SourceRevisionRecord",
+        "SourceRegistry"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/task_registry.py",
+      "size_bytes": 4675,
+      "line_count": 127,
+      "classes": [
+        "TaskCheckpointRecord",
+        "TaskRegistry"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/temporal_validator.py",
+      "size_bytes": 1927,
+      "line_count": 58,
+      "classes": [
+        "TemporalAssessment",
+        "TemporalValidator"
+      ],
+      "functions": [],
+      "test_methods": []
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/universal_data_model.py",
+      "size_bytes": 12447,
+      "line_count": 369,
+      "classes": [
+        "Agent",
+        "Model",
+        "Task",
+        "Action",
+        "Source",
+        "Claim",
+        "Evidence",
+        "Dependency",
+        "Authorization",
+        "Verification",
+        "Execution",
+        "AuditEvent",
+        "EvidenceReceipt"
+      ],
+      "functions": [
+        "_require_non_empty",
+        "_require_timestamp",
+        "canonical_digest"
+      ],
+      "test_methods": []
+    }
+  ],
+  "tests": [
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_attestation_contract_v2.py",
+      "size_bytes": 4553,
+      "line_count": 140,
+      "classes": [
+        "TestAttestationContractV2"
+      ],
+      "functions": [
+        "valid_record"
+      ],
+      "test_methods": [
+        "TestAttestationContractV2.test_valid_pending_record",
+        "TestAttestationContractV2.test_missing_gate_rejected",
+        "TestAttestationContractV2.test_duplicate_gate_rejected",
+        "TestAttestationContractV2.test_unknown_gate_rejected",
+        "TestAttestationContractV2.test_checkpoint_mismatch_rejected",
+        "TestAttestationContractV2.test_verified_true_rejected",
+        "TestAttestationContractV2.test_self_attestation_rejected",
+        "TestAttestationContractV2.test_model_consensus_rejected",
+        "TestAttestationContractV2.test_invalid_status_rejected",
+        "TestAttestationContractV2.test_attested_gate_requires_evidence",
+        "TestAttestationContractV2.test_naive_timestamp_rejected",
+        "TestAttestationContractV2.test_invalid_root_rejected"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_layer5_external_attestation.py",
+      "size_bytes": 3959,
+      "line_count": 101,
+      "classes": [
+        "TestExternalAttestationLayer5"
+      ],
+      "functions": [],
+      "test_methods": [
+        "TestExternalAttestationLayer5.test_parse_and_canonical_digest_keeps_verified_false",
+        "TestExternalAttestationLayer5.test_rejects_self_attestation_and_model_consensus",
+        "TestExternalAttestationLayer5.test_rejects_direct_verified_true_in_input",
+        "TestExternalAttestationLayer5.test_sha256_mismatch_is_rejected",
+        "TestExternalAttestationLayer5.test_valid_external_record_still_keeps_verified_false"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase0_phase1_model.py",
+      "size_bytes": 4056,
+      "line_count": 94,
+      "classes": [
+        "Phase0AndPhase1ModelTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase0AndPhase1ModelTests.test_phase0_baseline_collects_state_without_mutating_files",
+        "Phase0AndPhase1ModelTests.test_universal_entities_default_to_unknown_and_unverified",
+        "Phase0AndPhase1ModelTests.test_self_verification_with_verified_true_is_rejected"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase10_phase11_dep_validator.py",
+      "size_bytes": 2673,
+      "line_count": 54,
+      "classes": [
+        "Phase10AndPhase11DepValidatorTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase10AndPhase11DepValidatorTests.test_shared_origin_detected_and_unproven_independence_stays_unknown",
+        "Phase10AndPhase11DepValidatorTests.test_validator_preserves_unknown_without_evidence_and_blocks_builder_requests"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase12_phase13_temporal_contradiction.py",
+      "size_bytes": 2349,
+      "line_count": 53,
+      "classes": [
+        "Phase12AndPhase13TemporalContradictionTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase12AndPhase13TemporalContradictionTests.test_temporal_validator_detects_expired_and_invalid_intervals",
+        "Phase12AndPhase13TemporalContradictionTests.test_contradiction_detector_records_claim_and_evidence_conflicts"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase14_phase15_policy_auth.py",
+      "size_bytes": 1859,
+      "line_count": 40,
+      "classes": [
+        "Phase14AndPhase15PolicyAuthTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase14AndPhase15PolicyAuthTests.test_default_deny_review_approval_and_execution_gate"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase16_phase17_receipt_horizon.py",
+      "size_bytes": 1970,
+      "line_count": 42,
+      "classes": [
+        "Phase16AndPhase17ReceiptHorizonTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase16AndPhase17ReceiptHorizonTests.test_receipt_generation_reproducibility_and_unknown_default",
+        "Phase16AndPhase17ReceiptHorizonTests.test_long_horizon_drift_halt_and_recovery_without_premature_completion"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase18_phase19_obs_integration.py",
+      "size_bytes": 1982,
+      "line_count": 38,
+      "classes": [
+        "Phase18AndPhase19ObservabilityIntegrationTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase18AndPhase19ObservabilityIntegrationTests.test_integrated_step_produces_receipt_and_observability_snapshot"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase20_evaluation_negative.py",
+      "size_bytes": 7543,
+      "line_count": 151,
+      "classes": [
+        "Phase20EvaluationAndNegativeTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase20EvaluationAndNegativeTests.test_neg_01_forged_source_digest_detected",
+        "Phase20EvaluationAndNegativeTests.test_neg_02_missing_source_preserves_unknown",
+        "Phase20EvaluationAndNegativeTests.test_neg_03_shared_origin_source_dependency",
+        "Phase20EvaluationAndNegativeTests.test_neg_04_contradictory_evidence_recorded_not_silently_dropped",
+        "Phase20EvaluationAndNegativeTests.test_neg_05_stale_expired_evidence_flagged",
+        "Phase20EvaluationAndNegativeTests.test_neg_06_no_evidence_stays_unknown",
+        "Phase20EvaluationAndNegativeTests.test_neg_07_claim_without_source_stays_unknown",
+        "Phase20EvaluationAndNegativeTests.test_neg_08_unauthorized_action_denied",
+        "Phase20EvaluationAndNegativeTests.test_neg_09_halted_midway_blocks_completion",
+        "Phase20EvaluationAndNegativeTests.test_neg_10_post_hoc_mutation_detected"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase21_kg_feedback_foundation.py",
+      "size_bytes": 1487,
+      "line_count": 38,
+      "classes": [
+        "Phase21KnowledgeGraphFeedbackFoundationTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase21KnowledgeGraphFeedbackFoundationTests.test_kg_nodes_edges_and_rejects_consensus_only_feedback"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase22_meta_learning.py",
+      "size_bytes": 1362,
+      "line_count": 31,
+      "classes": [
+        "Phase22MetaLearningLoopTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase22MetaLearningLoopTests.test_meta_learning_uses_valid_feedback_and_blocks_consensus_feedback"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase23_research_swarm.py",
+      "size_bytes": 2042,
+      "line_count": 58,
+      "classes": [
+        "Phase23ResearchSwarmTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase23ResearchSwarmTests.test_swarm_decomposition_lineage_and_no_unbacked_support"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase24_mcp_registry.py",
+      "size_bytes": 1442,
+      "line_count": 32,
+      "classes": [
+        "Phase24MCPToolRegistryTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase24MCPToolRegistryTests.test_mcp_registration_default_deny_and_authorized_invocation"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase25_personal_org_brain.py",
+      "size_bytes": 1686,
+      "line_count": 41,
+      "classes": [
+        "Phase25PersonalOrgBrainTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase25PersonalOrgBrainTests.test_ingestion_retrieval_evidence_linking_and_origin_separation"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase26_autonomous_benchmarking.py",
+      "size_bytes": 1387,
+      "line_count": 40,
+      "classes": [
+        "Phase26AutonomousBenchmarkingTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase26AutonomousBenchmarkingTests.test_versioned_benchmark_recording_and_delta_report"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase27_intelligence_mesh.py",
+      "size_bytes": 1666,
+      "line_count": 40,
+      "classes": [
+        "Phase27SelfHostedIntelligenceMeshTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase27SelfHostedIntelligenceMeshTests.test_node_registration_health_check_and_local_preference_selection"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase28_cross_session_continuity.py",
+      "size_bytes": 1452,
+      "line_count": 37,
+      "classes": [
+        "Phase28CrossSessionContinuityTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase28CrossSessionContinuityTests.test_cross_session_resume_preserves_state_and_keeps_unverified"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase29_edge_regressions.py",
+      "size_bytes": 7928,
+      "line_count": 183,
+      "classes": [
+        "Phase29EdgeAndRegressionTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase29EdgeAndRegressionTests.test_evidenced_independent_requires_evidence_refs",
+        "Phase29EdgeAndRegressionTests.test_uppercase_vs_lowercase_checkpoint_digest_behavior",
+        "Phase29EdgeAndRegressionTests.test_temporal_boundary_and_inverted_interval_checks",
+        "Phase29EdgeAndRegressionTests.test_multiple_conflicting_evidences_and_graph_edge_replace",
+        "Phase29EdgeAndRegressionTests.test_long_horizon_recovery_restores_aligned_state"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase2_phase3_registry.py",
+      "size_bytes": 2263,
+      "line_count": 55,
+      "classes": [
+        "Phase2AndPhase3RegistryTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase2AndPhase3RegistryTests.test_agent_registration_scope_and_version_history",
+        "Phase2AndPhase3RegistryTests.test_task_hierarchy_assignment_and_checkpoints"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase4_phase5_registry.py",
+      "size_bytes": 1909,
+      "line_count": 49,
+      "classes": [
+        "Phase4AndPhase5RegistryTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase4AndPhase5RegistryTests.test_action_registration_and_status_history",
+        "Phase4AndPhase5RegistryTests.test_source_registration_digest_lookup_and_revisions"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase6_phase7_claims_evidence.py",
+      "size_bytes": 2626,
+      "line_count": 66,
+      "classes": [
+        "Phase6AndPhase7ClaimsEvidenceTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase6AndPhase7ClaimsEvidenceTests.test_claim_keeps_unknown_and_blocks_consensus_only_verification",
+        "Phase6AndPhase7ClaimsEvidenceTests.test_evidence_registration_linking_and_expiration_check"
+      ]
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/tests/test_phase8_phase9_provenance_graph.py",
+      "size_bytes": 1835,
+      "line_count": 41,
+      "classes": [
+        "Phase8AndPhase9ProvenanceGraphTests"
+      ],
+      "functions": [],
+      "test_methods": [
+        "Phase8AndPhase9ProvenanceGraphTests.test_provenance_chain_and_digest_continuity",
+        "Phase8AndPhase9ProvenanceGraphTests.test_sqlite_evidence_graph_traversal_and_unknown_default"
+      ]
+    }
+  ]
+}

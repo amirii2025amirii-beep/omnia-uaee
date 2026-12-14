@@ -1,0 +1,47 @@
+{
+  "manifest_version": "3.2",
+  "project": "OMNIA_AUTONOMOUS_BUILDER",
+  "trust_policy": {
+    "allow_auto_verified": false,
+    "modify_legacy_files": false,
+    "modify_existing_databases": false
+  },
+  "boundary_control": {
+    "allowed_roots": [
+      "omnia_dev_engine/v3_2_generated",
+      "omnia_dev_engine/v3_2_tests",
+      "omnia_dev_engine/v3_2_reports"
+    ],
+    "forbidden_targets": [
+      "jarvis/trust",
+      "data/jarvis.db",
+      "oadp_live"
+    ]
+  },
+  "modules": [
+    {
+      "name": "omnia_architecture_parser",
+      "purpose": "Parse and validate structured architecture specifications",
+      "dependencies": [],
+      "specification": [
+        "Validate module names",
+        "Validate module specifications",
+        "Extract dependency declarations",
+        "Preserve unknown and unsupported fields"
+      ]
+    },
+    {
+      "name": "omnia_dependency_planner",
+      "purpose": "Resolve module dependencies and produce a safe build order",
+      "dependencies": [
+        "omnia_architecture_parser"
+      ],
+      "specification": [
+        "Validate dependency references",
+        "Detect dependency cycles",
+        "Generate topological build order",
+        "Reject unresolved dependencies"
+      ]
+    }
+  ]
+}

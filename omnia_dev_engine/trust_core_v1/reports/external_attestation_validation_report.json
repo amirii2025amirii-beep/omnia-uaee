@@ -1,0 +1,17 @@
+{
+  "project": "OMNIA",
+  "target_layer": "5_External_Intelligence",
+  "isolated_package": "omnia_dev_engine/trust_core_v1",
+  "preservation_mode": "ADDITIVE_ISOLATED_NON_DESTRUCTIVE",
+  "validated_record_path": "/data/data/com.termux/files/home/JARVIS_INFINITY/jarvis-infinity-v0.5-OMNIA/omnia_dev_engine/trust_core_v1/reports/sample_external_attestation_template.json",
+  "template_path": "/data/data/com.termux/files/home/JARVIS_INFINITY/jarvis-infinity-v0.5-OMNIA/omnia_dev_engine/trust_core_v1/reports/sample_external_attestation_template.json",
+  "structural_validation_passed": true,
+  "errors": [],
+  "warnings": [
+    "attestor.authority_name is not populated yet (template state).",
+    "attestor.independent_external_authority is not True; gate cannot be externally attested.",
+    "attestor.signature_or_proof_ref is empty."
+  ],
+  "verified": false,
+  "epistemic_state": "UNKNOWN_UNLESS_EXTERNALLY_ATTESTED"
+}

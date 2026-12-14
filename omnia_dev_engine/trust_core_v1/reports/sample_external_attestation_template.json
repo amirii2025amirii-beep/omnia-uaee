@@ -1,0 +1,51 @@
+{
+  "record_id": "ATT-EXT-TEMPLATE-0001",
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-12-09T18:05:01.368366+00:00",
+  "target_scope": "OMNIA_TRUST_CORE_V1_PHASES_0_28_LAYER_5",
+  "reference_checkpoint_sha256": "838bc41da452ec09bbc1b856ef9e69e9740e0d734fdb769a8216f6f4c130525d",
+  "attestor": {
+    "authority_name": "",
+    "authority_type": "INDEPENDENT_EXTERNAL_AUDITOR",
+    "independent_external_authority": false,
+    "signature_or_proof_ref": ""
+  },
+  "non_self_referential_guarantees": {
+    "self_attested": false,
+    "model_consensus_used": false,
+    "legacy_mutated": false
+  },
+  "gate_attestations": [
+    {
+      "gate_id": "EXT-GATE-01",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "evidence_ref": "",
+      "notes": ""
+    },
+    {
+      "gate_id": "EXT-GATE-02",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "evidence_ref": "",
+      "notes": ""
+    },
+    {
+      "gate_id": "EXT-GATE-03",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "evidence_ref": "",
+      "notes": ""
+    },
+    {
+      "gate_id": "EXT-GATE-04",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "evidence_ref": "",
+      "notes": ""
+    },
+    {
+      "gate_id": "EXT-GATE-05",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "evidence_ref": "",
+      "notes": ""
+    }
+  ],
+  "verified": false
+}

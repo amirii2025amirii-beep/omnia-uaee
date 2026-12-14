@@ -1,0 +1,48 @@
+{
+  "manifest_version": "3.0",
+  "trust_policy": {
+    "allow_auto_verified": false,
+    "requires_independent_verification": true,
+    "modify_legacy_files": false,
+    "modify_existing_databases": false
+  },
+  "boundary_control": {
+    "allowed_roots": [
+      "omnia_dev_engine/v3_generated",
+      "omnia_dev_engine/v3_tests",
+      "omnia_dev_engine/v3_reports"
+    ],
+    "forbidden_targets": [
+      "jarvis/trust/claim_engine_v1.py",
+      "jarvis/trust/evidence_registry_v1.py",
+      "oadp_live"
+    ]
+  },
+  "error_policy": {
+    "missing_pytest_is_non_fatal": true,
+    "require_stdlib_unittest": true,
+    "fail_on_boundary_violation": true
+  },
+  "modules": [
+    {
+      "name": "omnia_build_registry",
+      "purpose": "Register generated build metadata without modifying Trust Core",
+      "allowed_boundaries": [
+        "omnia_dev_engine/v3_generated",
+        "omnia_dev_engine/v3_tests",
+        "omnia_dev_engine/v3_reports"
+      ],
+      "verified": false
+    },
+    {
+      "name": "omnia_build_reporter",
+      "purpose": "Represent build and test outcomes",
+      "allowed_boundaries": [
+        "omnia_dev_engine/v3_generated",
+        "omnia_dev_engine/v3_tests",
+        "omnia_dev_engine/v3_reports"
+      ],
+      "verified": false
+    }
+  ]
+}

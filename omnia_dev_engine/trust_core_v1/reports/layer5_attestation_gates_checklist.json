@@ -1,0 +1,59 @@
+{
+  "project": "OMNIA",
+  "target_layer": "5_External_Intelligence",
+  "source_scope": "PHASES_0_TO_28",
+  "generated_at_utc": "2026-12-09T18:02:44.957928+00:00",
+  "isolated_package": "omnia_dev_engine/trust_core_v1",
+  "preservation_mode": "ADDITIVE_ISOLATED_NON_DESTRUCTIVE",
+  "reference_checkpoint_archive": "/data/data/com.termux/files/home/omnia_checkpoints/OMNIA_TRUST_CORE_V1_PHASES_0_28_20261209T175712Z.tar.gz",
+  "reference_checkpoint_sha256": "838bc41da452ec09bbc1b856ef9e69e9740e0d734fdb769a8216f6f4c130525d",
+  "prohibitions": [
+    "NO_SELF_ATTESTATION",
+    "NO_MODEL_CONSENSUS_AS_VERIFICATION",
+    "NO_MUTATION_OF_LEGACY_TRUST_CORE_OR_OADP_LIVE"
+  ],
+  "verified": false,
+  "epistemic_state": "UNKNOWN_UNLESS_EXTERNALLY_ATTESTED",
+  "gates": [
+    {
+      "gate_id": "EXT-GATE-01",
+      "title": "Independent Cryptographic & Digest Attestation",
+      "title_fa": "اتستیشن مستقل دایجست و یکپارچگی رمزنگارانه",
+      "requirement": "یک مرجع یا محیط ارزیابی مستقل خارجی، هش SHA-256 بسته checkpoint و فایل‌های کلیدی را بازتولید و امضا کند.",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "verified": false
+    },
+    {
+      "gate_id": "EXT-GATE-02",
+      "title": "Adversarial & Negative Test Replication",
+      "title_fa": "بازتولید مستقل آزمون‌های منفی و سناریوهای خصمانه",
+      "requirement": "سناریوهای جعل، داده کهنه، تناقض زمانی و نقض سیاست Default-Deny در یک محیط ایزولهٔ مستقل اجرا و راستی‌آزمایی شوند.",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "verified": false
+    },
+    {
+      "gate_id": "EXT-GATE-03",
+      "title": "Non-Self-Referential Audit Trail Verification",
+      "title_fa": "راستی‌آزمایی زنجیره شواهد بدون خودارجاعی یا اجماع مدل‌ها",
+      "requirement": "گراف تبارشناسی و رسیدها بدون اتکا به تأیید خودکار مدل یا اجماع همتا، توسط ناظر یا ابزار مستقل بررسی شوند.",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "verified": false
+    },
+    {
+      "gate_id": "EXT-GATE-04",
+      "title": "Cross-Session & Long-Horizon Drift Audit",
+      "title_fa": "ممیزی تداوم بین‌جلسه‌ای و انحراف در افق زمانی بلند",
+      "requirement": "پایداری وضعیت، جلوگیری از نشت حالت بین‌جلسه‌ای و رفتار در افق زمانی بلند با داده‌های آزمون خارجی سنجیده شود.",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "verified": false
+    },
+    {
+      "gate_id": "EXT-GATE-05",
+      "title": "External Sign-Off & Epistemic Promotion Rule",
+      "title_fa": "امضای رسمی خارجی و ضابطه ارتقای وضعیت از UNKNOWN",
+      "requirement": "صرفاً پس از ثبت گواهی امضاشده خارجی برای دروازه‌های مرتبط، امکان تغییر وضعیت مؤلفهٔ گواهی‌شده بررسی شود؛ بدون گواهی خارجی، مقدار verified همواره False است.",
+      "status": "PENDING_EXTERNAL_ATTESTATION",
+      "verified": false
+    }
+  ]
+}

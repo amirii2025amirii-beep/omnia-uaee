@@ -1,0 +1,62 @@
+# گزارش وضعیت پیاده‌سازی OMNIA Trust Core v1 (فازهای ۰ تا ۲۸)
+
+- **زمان ثبت (UTC):** 2026-12-09T17:57:12.111929+00:00
+- **مسیر ایزوله:** `omnia_dev_engine/trust_core_v1`
+- **سیاست حفظ دارایی‌ها:** افزایشی و غیرمخرب (بدون تغییر فایل‌ها و دیتابیس‌های قدیمی)
+- **وضعیت آزمون‌ها:** 37 آزمون واحد، منفی و لایه پلتفرم در سوئیت تست موجود
+- **وضعیت تأیید نهایی (`VERIFIED`):** `False` (نیازمند راستی‌آزمایی مستقل خارجی)
+- **بسته Checkpoint:** `/data/data/com.termux/files/home/omnia_checkpoints/OMNIA_TRUST_CORE_V1_PHASES_0_28_20261209T175712Z.tar.gz`
+- **SHA-256 بسته:** `838bc41da452ec09bbc1b856ef9e69e9740e0d734fdb769a8216f6f4c130525d`
+
+## فایل‌های ثبت‌شده با SHA-256
+- `omnia_dev_engine/trust_core_v1/__init__.py`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `omnia_dev_engine/trust_core_v1/action_registry.py`: `18ba9ea15fa1571bdcba94588be7b1d28c6173654715b068de22f9aa9e152a7f`
+- `omnia_dev_engine/trust_core_v1/agent_identity.py`: `6f31f5b3fd310e549ca16fcbb8e7f2939ac5f56f7abc5f865238cd33f8cbcfef`
+- `omnia_dev_engine/trust_core_v1/authorization_gate.py`: `913e2b85ab9b65966206f0c30b0408734ffeb077124b2a2539a7d5b60da144c3`
+- `omnia_dev_engine/trust_core_v1/autonomous_benchmarking.py`: `4a7655357fdab55d8ea730952573b0f507e9cf814245ce856446d5a559cede48`
+- `omnia_dev_engine/trust_core_v1/claim_engine.py`: `3f17e0e58ddcee76f817fcf3cdb46d78309abf71e27aec747036dd836f92307d`
+- `omnia_dev_engine/trust_core_v1/contradiction_detector.py`: `9879e2c2ed2364c32b3c31a55f4334a1aec195f48efcfb1d3b2557c01d1f3a58`
+- `omnia_dev_engine/trust_core_v1/cross_session_continuity.py`: `c07334b2de569b78a70af074d6754d01e80017965d4514b2b9323b382f31e4bb`
+- `omnia_dev_engine/trust_core_v1/dependency_graph.py`: `e90ec5206fcaf5757b7fa9adfb13ef5dccfcf7269d45a09d6d9fc93904e23ab2`
+- `omnia_dev_engine/trust_core_v1/evidence_graph.py`: `74771cd6e6d67884a75ea7980896eb363664372439f52a2d8f3cdb440f07dce6`
+- `omnia_dev_engine/trust_core_v1/evidence_registry.py`: `355ea47eac671494b133101498a645a4f5de6cfb59d98755b0070e67f9149f63`
+- `omnia_dev_engine/trust_core_v1/independent_validator.py`: `ddf0444793fbfdc805a18163b1ea975e29bf2d229397a9a72a1a783e45493c00`
+- `omnia_dev_engine/trust_core_v1/integration_coordinator.py`: `5083e0cabd241167f7b5b15d1a157ac70601a32e985dd8bec4149691f6b6cd09`
+- `omnia_dev_engine/trust_core_v1/intelligence_mesh.py`: `6c4a64dfba8dfbc898bba8170da4e53865c372e0371c90d247f8ac2f68d834c7`
+- `omnia_dev_engine/trust_core_v1/knowledge_graph.py`: `07aa5bbcdde0e48ca41e5839e5dda34c0bf3e1e65b42bc8515cb6014099363d6`
+- `omnia_dev_engine/trust_core_v1/long_horizon_integrity.py`: `c7ecef4e1d1f02eabb1928e61c79afba465dd7e5de051fe6355acde974b7e2e6`
+- `omnia_dev_engine/trust_core_v1/mcp_tool_registry.py`: `69ffd6b31716a0e1a3b2eb25088d03a0a719cc819e47be3afdecff0e3a1cd018`
+- `omnia_dev_engine/trust_core_v1/meta_learning_loop.py`: `20cb686748ab25cc5beca9d12385fa1c18c38411e08352c6387244d2a25bcdfe`
+- `omnia_dev_engine/trust_core_v1/observability.py`: `fca8135465e838111fa1ac5b3fc9dfa6723dbae6844c4650986016be46ab2664`
+- `omnia_dev_engine/trust_core_v1/personal_org_brain.py`: `658a5da0704ce596fd8412ede47a1a41ac678c2e9c34c540b1a6056692d4aa01`
+- `omnia_dev_engine/trust_core_v1/phase0_baseline.py`: `ff116108be12385ac1d8cc0bca9071775de2a28d19b92114c91e63964b228a34`
+- `omnia_dev_engine/trust_core_v1/policy_engine.py`: `cfde57346e4076d67d2f85a41d9684acd170ff970504cb718fe6a0154996bd19`
+- `omnia_dev_engine/trust_core_v1/provenance_engine.py`: `9b108a4466d76ca337a6f1ade1ae0987ee39f16b2e183709bc61bdbde6538028`
+- `omnia_dev_engine/trust_core_v1/receipt_generator.py`: `b1c6afe67784d1851c77f10e46fbd7b7b9e1474307b4b57815c651cefdec00a5`
+- `omnia_dev_engine/trust_core_v1/reports/phases_0_20_status_report.json`: `32e12fcb9c505a09b05f449b3dedb0637d8cedda5f71b894a93bde5ba69e7602`
+- `omnia_dev_engine/trust_core_v1/reports/phases_0_20_status_report.md`: `f7431f80d7e2596d7643fcf0d0dd3fb541e10cb21ce861b02ae8ae11894d837b`
+- `omnia_dev_engine/trust_core_v1/research_swarm.py`: `f8c2f3390667aac024704a920520eb3f622bee35c0c1ca6fa736375fd797f7d7`
+- `omnia_dev_engine/trust_core_v1/source_registry.py`: `14401ee14e4ad5535af9d40364410555ea77223fce3d6568100a030d134aa3cf`
+- `omnia_dev_engine/trust_core_v1/task_registry.py`: `789101230ecd47872487e58f2a989b3245a3fe2be292e076a0fd71be81b9b5e7`
+- `omnia_dev_engine/trust_core_v1/temporal_validator.py`: `973e23e1a06c9d0f5426a07439672f6e0f452f502b496202687a4737a09fb80b`
+- `omnia_dev_engine/trust_core_v1/tests/__init__.py`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase0_phase1_model.py`: `b10121e307da82e2d33ad547633af7074cc88411ba5809527d0e821b8e371b06`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase10_phase11_dep_validator.py`: `fb201849f9142a6bf530afa0b85798aca616be467042f326e1d2ca8321446975`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase12_phase13_temporal_contradiction.py`: `fdaf441aa9376c51218c205c4df4d3fa168f9645c5c02ab73b959efdaf886761`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase14_phase15_policy_auth.py`: `435d0a9dad4f788b0bb9674d8568c1a42d679ad3d284aaae9513c038864a2238`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase16_phase17_receipt_horizon.py`: `55801417c58f16d16252c5a13c0eb2fedab98b7911cc406df968042cd2c224c8`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase18_phase19_obs_integration.py`: `923f2267108a761bd8e651c9ad4ff1f99ba4d2988fb86ee296a1211fea5e1b8e`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase20_evaluation_negative.py`: `51ba7b71ec6dad1fb06923f30b8d74bf1c594e9cea6fc5d60ecc9d1bc4132348`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase21_kg_feedback_foundation.py`: `e2c6ac2d4456890aa10b954d292b3afc542f2a470ed26a4192256b38bead0f6a`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase22_meta_learning.py`: `e5740f369986c2c58292b87aaffa2773f5c7e04b9d8e8baed803f3d70ff54613`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase23_research_swarm.py`: `665aa570cebc607408b7c0fa0c068b2aa8d1256b2ef6504b8f433827545ce25b`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase24_mcp_registry.py`: `9f23d4dccbee24fb2d8cfbdd80c6d1af2012fd649f7791685dddbe8f0e32c1fe`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase25_personal_org_brain.py`: `f459568ee36ec1aa4285e8fb3e5dd593b5742a1ff0215d86f5f4b908ce9faeac`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase26_autonomous_benchmarking.py`: `d591ffe1b5b0582b7fa3a0f93d2a768c16d3d065b221ff74593660760cdad6e8`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase27_intelligence_mesh.py`: `820505e704bddadf6234ae4f764e05d2d16ea6d05d4932512dca2c4a3e0b59f4`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase28_cross_session_continuity.py`: `0f18e86da6e7ac960c0833e8216f089423f3cf1905307e8e6cb26ba2440ada95`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase2_phase3_registry.py`: `da34b40926b7b12e37745a2c6b7b46df0db905d7b9269f1b56ac38d3167b541e`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase4_phase5_registry.py`: `034a679e1ecf97795665e0e0394d392d2c070fe16e9db47277084493fda6e117`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase6_phase7_claims_evidence.py`: `dad94da40118b4abbc788f107e69eef596bd085d6d16101ef9b25a881f46c2a9`
+- `omnia_dev_engine/trust_core_v1/tests/test_phase8_phase9_provenance_graph.py`: `1b7c0e26d722d5b1c8f5d33b7f90658593105bea28ae92bfe22af4d6a7751932`
+- `omnia_dev_engine/trust_core_v1/universal_data_model.py`: `c180bc5a424b4c39fef416b11c2795a584e56ffc649b7b39c35306e849bb7de7`

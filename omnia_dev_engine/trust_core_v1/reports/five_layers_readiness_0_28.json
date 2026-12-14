@@ -1,0 +1,80 @@
+{
+  "project": "OMNIA",
+  "scope": "FIVE_LAYER_READINESS_CHECK",
+  "generated_at_utc": "2026-12-10T13:07:39.717099+00:00",
+  "isolated_package": "omnia_dev_engine/trust_core_v1",
+  "preservation_mode": "ADDITIVE_ISOLATED_NON_DESTRUCTIVE",
+  "total_disk_modules": 30,
+  "total_disk_tests": 22,
+  "unmapped_disk_modules": [
+    "attestation_contract_v2.py",
+    "external_attestation.py"
+  ],
+  "unmapped_disk_tests": [
+    "test_attestation_contract_v2.py",
+    "test_layer5_external_attestation.py",
+    "test_phase29_edge_regressions.py"
+  ],
+  "verified": false,
+  "epistemic_state": "UNKNOWN_UNLESS_EXTERNALLY_ATTESTED",
+  "layers": {
+    "1_Cognitive_Intelligence": {
+      "modules_present": 7,
+      "modules_expected": 7,
+      "missing_modules": [],
+      "tests_present": 4,
+      "tests_expected": 4,
+      "missing_tests": [],
+      "readiness_state": "INTERNAL_MODULES_AND_TESTS_PRESENT_UNVERIFIED",
+      "verified": false
+    },
+    "2_Developer_Toolkit": {
+      "modules_present": 7,
+      "modules_expected": 7,
+      "missing_modules": [],
+      "tests_present": 5,
+      "tests_expected": 5,
+      "missing_tests": [],
+      "readiness_state": "INTERNAL_MODULES_AND_TESTS_PRESENT_UNVERIFIED",
+      "verified": false
+    },
+    "3_Evidence_And_Observability": {
+      "modules_present": 6,
+      "modules_expected": 6,
+      "missing_modules": [],
+      "tests_present": 4,
+      "tests_expected": 4,
+      "missing_tests": [],
+      "readiness_state": "INTERNAL_MODULES_AND_TESTS_PRESENT_UNVERIFIED",
+      "verified": false
+    },
+    "4_Platform_And_Autonomy": {
+      "modules_present": 8,
+      "modules_expected": 8,
+      "missing_modules": [],
+      "tests_present": 6,
+      "tests_expected": 6,
+      "missing_tests": [],
+      "readiness_state": "INTERNAL_MODULES_AND_TESTS_PRESENT_UNVERIFIED",
+      "verified": false
+    },
+    "5_External_Intelligence": {
+      "modules_present": 0,
+      "modules_expected": 0,
+      "missing_modules": [],
+      "tests_present": 0,
+      "tests_expected": 0,
+      "missing_tests": [],
+      "defined_gate_ids": [
+        "EXT-GATE-01",
+        "EXT-GATE-02",
+        "EXT-GATE-03",
+        "EXT-GATE-04",
+        "EXT-GATE-05"
+      ],
+      "unattested_gate_count": 5,
+      "readiness_state": "AWAITING_INDEPENDENT_EXTERNAL_ATTESTATION",
+      "verified": false
+    }
+  }
+}

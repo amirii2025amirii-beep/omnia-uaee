@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-14T10:46:52.127238+00:00",
+  "repo_path": "/data/data/com.termux/files/home/JARVIS_INFINITY/jarvis-infinity-v0.5-OMNIA",
+  "files": [
+    {
+      "path": "omnia_dev_engine/trust_core_v1/governance_lineage_summary.py",
+      "exists": true,
+      "size_bytes": 1602,
+      "sha256": "6724f390db4c6d16d74adae9b00a8c195c30b77b60b0b0e1b6b9c2a13b483690"
+    },
+    {
+      "path": "omnia_dev_engine/trust_core_v1/lineage_audit_hook.py",
+      "exists": true,
+      "size_bytes": 1834,
+      "sha256": "1ef6ff6ccd8985a4d55596d1ea30521457c4d2f39fdd31fa6060220209231adc"
+    },
+    {
+      "path": "scripts/demo_governed_flow.py",
+      "exists": true,
+      "size_bytes": 8172,
+      "sha256": "deeef99e6139373333e3fb223248b233e1446078b083e96b2c8e6404d78dfc35"
+    },
+    {
+      "path": "scripts/run_governance_checks.sh",
+      "exists": true,
+      "size_bytes": 602,
+      "sha256": "7379ab90cabc03577063fd3f499ba84661989f34d71fedfebef87c40c63acb61"
+    },
+    {
+      "path": "tests/test_lineage_auth_execution_binding.py",
+      "exists": true,
+      "size_bytes": 2393,
+      "sha256": "c23516e7732f6254a6be8dc530da0cf6ebd297fa32ab11035fc5f3eed0a905a0"
+    },
+    {
+      "path": "tests/test_demo_governed_flow_output.py",
+      "exists": true,
+      "size_bytes": 1625,
+      "sha256": "0e811f14dfe0fd2475b64c0f4825640aa0b658ee3f9e0963fa20365de1738c21"
+    },
+    {
+      "path": "tests/test_coordinator_external_attestation.py",
+      "exists": true,
+      "size_bytes": 4080,
+      "sha256": "d0254f7f3ba70386ada463e89f39b7dcd19b9599975a5bf9613ab5c78585da6d"
+    },
+    {
+      "path": "tests/test_live_external_execution_guard.py",
+      "exists": true,
+      "size_bytes": 3294,
+      "sha256": "3b54c62cbba71db6ca557487fee9d1f6e4c721761fb5c3f63d4b3b0bb86a61b3"
+    },
+    {
+      "path": "tests/test_attestation_policy_auth_flow.py",
+      "exists": true,
+      "size_bytes": 3584,
+      "sha256": "530ed3ed4d54fc3cd4dfa00943fd370bc4d75a40b8347a95a270bca90b63967c"
+    },
+    {
+      "path": "scripts/verify_new_layers.py",
+      "exists": true,
+      "size_bytes": 3372,
+      "sha256": "e2b0a43ab471734441743c6a1d69eba6c2958124fd0fe657b2405d6bf7d5b94b"
+    }
+  ]
+}

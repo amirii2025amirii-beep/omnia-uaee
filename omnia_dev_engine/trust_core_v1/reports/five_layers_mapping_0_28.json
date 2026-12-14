@@ -1,0 +1,114 @@
+{
+  "project": "OMNIA",
+  "architecture": "FIVE_LAYER_TRUST_CORE_V1",
+  "generated_at_utc": "2026-12-10T13:07:39.148414+00:00",
+  "isolated_package": "omnia_dev_engine/trust_core_v1",
+  "preservation_mode": "ADDITIVE_ISOLATED_NON_DESTRUCTIVE",
+  "actual_module_count": 30,
+  "actual_modules": [
+    "action_registry.py",
+    "agent_identity.py",
+    "attestation_contract_v2.py",
+    "authorization_gate.py",
+    "autonomous_benchmarking.py",
+    "claim_engine.py",
+    "contradiction_detector.py",
+    "cross_session_continuity.py",
+    "dependency_graph.py",
+    "evidence_graph.py",
+    "evidence_registry.py",
+    "external_attestation.py",
+    "independent_validator.py",
+    "integration_coordinator.py",
+    "intelligence_mesh.py",
+    "knowledge_graph.py",
+    "long_horizon_integrity.py",
+    "mcp_tool_registry.py",
+    "meta_learning_loop.py",
+    "observability.py",
+    "personal_org_brain.py",
+    "phase0_baseline.py",
+    "policy_engine.py",
+    "provenance_engine.py",
+    "receipt_generator.py",
+    "research_swarm.py",
+    "source_registry.py",
+    "task_registry.py",
+    "temporal_validator.py",
+    "universal_data_model.py"
+  ],
+  "missing_from_disk": [],
+  "unmapped_modules": [
+    "attestation_contract_v2.py",
+    "external_attestation.py"
+  ],
+  "verified": false,
+  "epistemic_state": "UNKNOWN_UNLESS_EXTERNALLY_ATTESTED",
+  "layers": {
+    "1_Cognitive_Intelligence": {
+      "description": "مدیریت ادعاها، شواهد، اعتبارسنجی زمانی، کشف تناقض و اعتبارسنجی مستقل بدون اتکا به اجماع مدل‌ها.",
+      "module_count": 7,
+      "modules": [
+        "universal_data_model.py",
+        "phase0_baseline.py",
+        "claim_engine.py",
+        "evidence_registry.py",
+        "temporal_validator.py",
+        "contradiction_detector.py",
+        "independent_validator.py"
+      ]
+    },
+    "2_Developer_Toolkit": {
+      "description": "ثبت هویت عامل‌ها، وظایف، کنش‌ها و منابع، گراف وابستگی، سیاست‌ها و دروازه‌های مجوز با پیش‌فرض رد (Default-Deny).",
+      "module_count": 7,
+      "modules": [
+        "agent_identity.py",
+        "task_registry.py",
+        "action_registry.py",
+        "source_registry.py",
+        "dependency_graph.py",
+        "policy_engine.py",
+        "authorization_gate.py"
+      ]
+    },
+    "3_Evidence_And_Observability": {
+      "description": "زنجیره و گراف تبارشناسی، رسیدهای قابل بازتولید، پایش انحراف در افق بلند، مشاهده‌پذیری و هماهنگی یکپارچه.",
+      "module_count": 6,
+      "modules": [
+        "provenance_engine.py",
+        "evidence_graph.py",
+        "receipt_generator.py",
+        "long_horizon_integrity.py",
+        "observability.py",
+        "integration_coordinator.py"
+      ]
+    },
+    "4_Platform_And_Autonomy": {
+      "description": "گراف دانش، حلقه فرایادگیری، خوشه پژوهش، رجیستری ابزار MCP، مغز سازمانی/شخصی، بنچمارکینگ خودکار، مش هوش و تداوم بین‌جلسه‌ای.",
+      "module_count": 8,
+      "modules": [
+        "knowledge_graph.py",
+        "meta_learning_loop.py",
+        "research_swarm.py",
+        "mcp_tool_registry.py",
+        "personal_org_brain.py",
+        "autonomous_benchmarking.py",
+        "intelligence_mesh.py",
+        "cross_session_continuity.py"
+      ]
+    },
+    "5_External_Intelligence": {
+      "description": "لایه راستی‌آزمایی و گواهی‌دهی مستقل خارجی؛ بدون اتستیشن خارجی، وضعیت همه مؤلفه‌ها UNKNOWN و verified=False باقی می‌ماند.",
+      "module_count": 0,
+      "modules": []
+    },
+    "Unmapped_Modules": {
+      "description": "ماژول‌های کشف‌شده روی دیسک که هنوز در نگاشت لایه‌ها دسته‌بندی نشده‌اند.",
+      "module_count": 2,
+      "modules": [
+        "attestation_contract_v2.py",
+        "external_attestation.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+services:
+  jarvis:
+    build: .
+    restart: unless-stopped
+    environment:
+      JARVIS_GATEWAY_TOKEN: ${JARVIS_GATEWAY_TOKEN:?Set token in .env}
+      JARVIS_GATEWAY_HOST: 0.0.0.0
+      JARVIS_GATEWAY_PORT: 8765
+      JARVIS_AUDIT_PATH: /var/lib/jarvis/audit.jsonl
+    volumes: [jarvis_data:/var/lib/jarvis]
+    expose: ["8765"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 64
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      JARVIS_DOMAIN: ${JARVIS_DOMAIN:?Set domain in .env}
+    ports: ["80:80","443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro","caddy_data:/data","caddy_config:/config"]
+    depends_on: [jarvis]
+volumes:
+  jarvis_data:
+  caddy_data:
+  caddy_config:

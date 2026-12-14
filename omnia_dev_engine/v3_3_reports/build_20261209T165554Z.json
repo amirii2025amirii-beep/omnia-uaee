@@ -1,0 +1,28 @@
+{
+  "engine": "OMNIA_BUILDER_V3_3",
+  "timestamp_utc": "20261209T165554Z",
+  "status": "BUILD_PASS",
+  "module_count": 2,
+  "build_order": [
+    "omnia_architecture_parser",
+    "omnia_dependency_planner"
+  ],
+  "artifacts": [
+    {
+      "module": "omnia_architecture_parser",
+      "module_sha256": "528753c3cb0dc918daed3477a66b4209c0631c72483ac84895d207a2e0e61c5f",
+      "test_sha256": "5e72116070cc8b3c2aa09b14fb56f020b4f59095d2488c336c0f38094043cc07",
+      "compile": "PASS"
+    },
+    {
+      "module": "omnia_dependency_planner",
+      "module_sha256": "68f3bd6f0ef0c0ca4339f5598ea3f3a509c9a8d524f9510de847ec4a7974e39d",
+      "test_sha256": "3715de78ea2083c5c3920a73424ce5c3c7719fec597953f0c93d9d67e9554be5",
+      "compile": "PASS"
+    }
+  ],
+  "tests_returncode": 0,
+  "test_output": "test_contract_exists (test_omnia_architecture_parser.GeneratedContractTests.test_contract_exists) ... ok\ntest_module_name (test_omnia_architecture_parser.GeneratedContractTests.test_module_name) ... ok\ntest_contract_exists (test_omnia_dependency_planner.GeneratedContractTests.test_contract_exists) ... ok\ntest_module_name (test_omnia_dependency_planner.GeneratedContractTests.test_module_name) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nOK\n",
+  "implementation_complete": false,
+  "verified": false
+}
