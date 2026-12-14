@@ -133,10 +133,10 @@ class ExecutionBroker:
             ))
 
         try:
-            if kind == "SIMULATED":
-                output = simulated_output if simulated_output is not None else {"status": "SIMULATED_NO_LIVE_EXEC"}
-            else:
+            if kind in self._handlers:
                 output = self._handlers[kind](dict(arguments))
+            else:
+                output = simulated_output if simulated_output is not None else {"status": "SIMULATED_NO_LIVE_EXEC"}
         except Exception as exc:
             return append(ExecutionReceipt(
                 execution_id=execution_id,
