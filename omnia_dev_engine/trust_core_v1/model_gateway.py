@@ -11,6 +11,7 @@ from omnia_dev_engine.trust_core_v1.model_provider import (
     SimulatedProviderHandler,
 )
 from omnia_dev_engine.trust_core_v1.policy_engine import PolicyRule
+from omnia_dev_engine.trust_core_v1.response_adapter import normalize_http_output
 from omnia_dev_engine.trust_core_v1.runtime_facade import GovernedRuntime
 
 
@@ -134,7 +135,7 @@ class GovernedModelGateway:
         if self._current.kind == "SIMULATED":
             output = self._simulated(arguments)
         else:
-            output = self._http(arguments)
+            output = normalize_http_output(self._http(arguments))
         self._last_output = output
         return output
 
