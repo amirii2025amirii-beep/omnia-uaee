@@ -31,6 +31,7 @@ class GovernedRuntime:
         self.auth_gate = AuthorizationGate(policy_engine=self.policy_engine)
         self.broker = ExecutionBroker(auth_gate=self.auth_gate, signer=self.signer)
         self.ledger = SQLiteLedger(db_path)
+        self.broker.rehydrate_chain(self.ledger.load_receipts())
 
     def add_rule(self, rule: PolicyRule) -> PolicyRule:
         added = self.policy_engine.add_rule(rule)

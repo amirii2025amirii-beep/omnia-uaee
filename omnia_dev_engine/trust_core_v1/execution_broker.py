@@ -88,6 +88,16 @@ class ExecutionBroker:
             raise ValueError(f"Duplicate executor kind: {kind}")
         self._handlers[kind] = handler
 
+    def rehydrate_chain(self, receipts: tuple[ExecutionReceipt, ...] | list[ExecutionReceipt]) -> None:
+        if self._receipts:
+            return
+        prev = ""
+        for rec in receipts:
+            if rec.prev_receipt_hash != prev:
+                raise ValueError("PERSISTED_CHAIN_BROKEN")
+            prev = rec.receipt_hash
+        self._receipts.extend(receipts)
+
     def execute(
         self,
         *,
