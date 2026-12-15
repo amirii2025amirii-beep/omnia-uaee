@@ -35,6 +35,7 @@ class TestLedgerRehydration(unittest.TestCase):
 
             rt2 = GovernedRuntime(db_path=db, signing_key=KEY)
             rt2.register_executor("SIMULATED", lambda args: {"text": "ok"})
+            rt2.add_rule(_rule())
             rec2 = rt2.execute(
                 execution_id="e-2", subject_id="agent-1", action_type="TEST:ACTION",
                 scope="test", risk_level="LOW", executor_kind="SIMULATED",
