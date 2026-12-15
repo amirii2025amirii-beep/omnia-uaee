@@ -5,6 +5,11 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from omnia_dev_engine.trust_core_v1.command_allowlist import (
+    CommandAllowlistStore,
+    validate_binary_name,
+)
+
 DEFAULT_ALLOWED_BINARIES: tuple[str, ...] = (
     "ls", "cat", "head", "tail", "wc", "grep", "find", "date", "uname", "df",
 )
@@ -20,8 +25,14 @@ class LocalCommandExecutor:
         working_dir: str | Path = ".",
         timeout_seconds: int = 10,
         max_output_bytes: int = 65536,
+        allowlist_path: str | Path | None = None,
     ) -> None:
         self._allowed = {b.strip() for b in allowed_binaries if b.strip()}
+        self._allowlist_store = (
+            CommandAllowlistStore(allowlist_path) if allowlist_path is not None else None
+        )
+        if self._allowlist_store is not None:
+            self._allowed |= self._allowlist_store.load()
         self._working_dir = Path(working_dir).resolve()
         self._timeout = int(timeout_seconds)
         self._max_output = int(max_output_bytes)
@@ -34,6 +45,16 @@ class LocalCommandExecutor:
         if not resolved:
             raise ValueError(f"BINARY_NOT_FOUND:{base}")
         return resolved
+
+    def allow_binary(self, name: str) -> str:
+        cleaned = validate_binary_name(name)
+        self._allowed.add(cleaned)
+        if self._allowlist_store is not None:
+            self._allowlist_store.save(self._allowed)
+        return cleaned
+
+    def allowed_binaries(self) -> tuple[str, ...]:
+        return tuple(sorted(self._allowed))
 
     def __call__(self, arguments: dict[str, Any]) -> dict[str, Any]:
         argv = arguments.get("argv")
