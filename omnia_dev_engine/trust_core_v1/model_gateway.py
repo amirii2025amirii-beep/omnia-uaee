@@ -11,7 +11,7 @@ from omnia_dev_engine.trust_core_v1.model_provider import (
     SimulatedProviderHandler,
 )
 from omnia_dev_engine.trust_core_v1.policy_engine import PolicyRule
-from omnia_dev_engine.trust_core_v1.response_adapter import normalize_http_output, sanitize_snippet
+from omnia_dev_engine.trust_core_v1.response_adapter import normalize_http_output, sanitize_snippet, unwrap_http_envelope
 from omnia_dev_engine.trust_core_v1.runtime_facade import GovernedRuntime
 
 
@@ -137,7 +137,7 @@ class GovernedModelGateway:
         else:
             raw = self._http(arguments)
             try:
-                output = normalize_http_output(raw)
+                output = normalize_http_output(unwrap_http_envelope(raw))
             except ValueError as exc:
                 raise ValueError(f"{exc} | BODY:{sanitize_snippet(raw)}") from None
         self._last_output = output

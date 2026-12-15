@@ -37,3 +37,21 @@ def sanitize_snippet(raw: object, limit: int = 200) -> str:
     if len(text) > limit:
         text = text[:limit] + "..."
     return text
+
+
+def unwrap_http_envelope(raw: object) -> object:
+    import json as _json
+    if not isinstance(raw, dict) or "status_code" not in raw or "body" not in raw:
+        return raw
+    status = raw.get("status_code")
+    body = raw.get("body")
+    if not isinstance(status, int) or isinstance(status, bool):
+        raise ValueError("HTTP_ENVELOPE_BAD_STATUS")
+    if not 200 <= status < 300:
+        raise ValueError(f"HTTP_NON_2XX:{status}")
+    if not isinstance(body, str):
+        raise ValueError("HTTP_ENVELOPE_BAD_BODY")
+    try:
+        return _json.loads(body)
+    except _json.JSONDecodeError as exc:
+        raise ValueError("HTTP_BODY_NOT_JSON") from exc
