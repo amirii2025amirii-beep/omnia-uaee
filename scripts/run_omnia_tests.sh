@@ -2,7 +2,7 @@
 set -u
 cd "$HOME/JARVIS_INFINITY/jarvis-infinity-v0.5-OMNIA" || exit 1
 LOGDIR="${TMPDIR:-$HOME}"
-MODULES="test_execution_broker test_receipt_signing test_ledger_store test_runtime_facade test_mcp_governance_bridge test_human_approval_flow test_local_executor test_replay_protection test_policy_persistence test_governance_report test_model_provider test_model_gateway test_response_evaluator test_evaluation_ledger test_contradiction_detector test_independent_validator test_dynamic_allowlist test_http_tools"
+MODULES="test_execution_broker test_receipt_signing test_ledger_store test_runtime_facade test_mcp_governance_bridge test_human_approval_flow test_local_executor test_replay_protection test_policy_persistence test_governance_report test_model_provider test_model_gateway test_response_evaluator test_evaluation_ledger test_contradiction_detector test_independent_validator test_dynamic_allowlist test_http_tools test_autopilot"
 FAILED=0
 for t in $MODULES; do
   echo "=== $t ==="
