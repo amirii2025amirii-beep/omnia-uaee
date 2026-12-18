@@ -33,7 +33,7 @@ class GovernedRuntime:
         self.ledger = SQLiteLedger(db_path)
         self.chain_rehydrated = True
         try:
-            self.broker.rehydrate_chain(self.ledger.load_receipts())
+            self.broker.rehydrate_chain(self.ledger.load_receipts(), signer=self.signer)
         except ValueError:
             self.chain_rehydrated = False
 
@@ -57,6 +57,8 @@ class GovernedRuntime:
         executor_kind: str,
         arguments: dict[str, Any],
     ) -> ExecutionReceipt:
+        if not getattr(self, "chain_rehydrated", True):
+            raise RuntimeError("PERSISTED_CHAIN_BROKEN")
         ts = datetime.now(timezone.utc).isoformat()
         auth_id = f"auth-{execution_id}"
         try:

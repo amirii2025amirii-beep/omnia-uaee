@@ -88,13 +88,17 @@ class ExecutionBroker:
             raise ValueError(f"Duplicate executor kind: {kind}")
         self._handlers[kind] = handler
 
-    def rehydrate_chain(self, receipts: tuple[ExecutionReceipt, ...] | list[ExecutionReceipt]) -> None:
+    def rehydrate_chain(self, receipts: tuple[ExecutionReceipt, ...] | list[ExecutionReceipt], signer: object | None = None) -> None:
         if self._receipts:
             return
         prev = ""
         for rec in receipts:
             if rec.prev_receipt_hash != prev:
                 raise ValueError("PERSISTED_CHAIN_BROKEN")
+            if signer is not None:
+                ok = bool(signer.verify(rec.receipt_hash, rec.signature_alg, rec.signature))
+                if not ok:
+                    raise ValueError("PERSISTED_SIGNATURE_INVALID")
             prev = rec.receipt_hash
         self._receipts.extend(receipts)
 
