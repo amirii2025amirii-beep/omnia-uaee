@@ -12,7 +12,7 @@ from omnia_dev_engine.trust_core_v1.universal_data_model import (
     canonical_digest,
 )
 
-ALLOWED_EXECUTOR_KINDS: tuple[str, ...] = ("SIMULATED", "EVALUATION", "LOCAL_CMD", "MCP_CALL", "HTTP")
+ALLOWED_EXECUTOR_KINDS: tuple[str, ...] = ("SIMULATED", "EVALUATION", "LOCAL_CMD", "MCP_CALL", "HTTP", "EVIDENCE")
 ALLOWED_EXECUTION_STATUSES: tuple[str, ...] = ("EXECUTED", "BLOCKED_BY_GATE", "EXECUTION_FAILED")
 
 ExecutorHandler = Callable[[dict[str, Any]], dict[str, Any]]
