@@ -141,7 +141,11 @@ class GovernedCollectiveMemory:
     ) -> dict[str, Any]:
         if self._store.has(entry.entry_id):
             raise ValueError(f"DUPLICATE_ENTRY_ID:{entry.entry_id}")
-        dangling = [r for r in entry.refs if not self._store.has(r)]
+        delegated = ("node:", "mem:")
+        dangling = [
+            r for r in entry.refs
+            if not r.startswith(delegated) and not self._store.has(r)
+        ]
         if dangling:
             raise ValueError(f"DANGLING_REF:{','.join(dangling)}")
         rec = self._runtime.execute(
@@ -157,6 +161,12 @@ class GovernedCollectiveMemory:
             return {"status": rec.status, "stored": None, "error_note": rec.error_note, "receipt": rec}
         stored = self._store.append(entry, rec.output_digest)
         return {"status": rec.status, "stored": stored, "error_note": rec.error_note, "receipt": rec}
+
+    def has(self, entry_id: str) -> bool:
+        return self._store.has(entry_id)
+
+    def all_entries(self) -> list[dict[str, Any]]:
+        return self._store.entries()
 
     def read(self, key: str, agent_id: str | None = None) -> list[dict[str, Any]]:
         return self._store.entries(key=key, agent_id=agent_id)
