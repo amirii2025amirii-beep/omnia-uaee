@@ -15,10 +15,11 @@ Proves the Phase 78 GovernedParallelExecutor against the real OpenRouter API:
 Trust properties:
 - The API key comes ONLY from OMNIA_OPENROUTER_KEY (fail-closed exit 2).
 - Every step execution is a governed execution with its own signed receipt.
-  The governed rt.execute call is serialized by a lock (one SQLite ledger
-  connection is not thread-safe — the documented integrator pattern), while
-  the simulated WORK itself runs outside the lock and truly in parallel.
-  Governance is serialized; work is parallel; nothing bypasses receipts.
+  Governed calls are serialized onto ONE dedicated governance thread via a
+  queue proxy (a sqlite3 connection only accepts calls from its creating
+  thread — a lock is NOT enough), while the simulated WORK runs outside and
+  truly in parallel.  Governance is serialized; work is parallel; nothing
+  bypasses receipts.
 - Every planner attempt keeps its signed receipt (ASK_TRAIL shows which
   provider served each ask).
 - Exit code 0 only when BOTH parts report status EXECUTED.
@@ -27,6 +28,7 @@ from __future__ import annotations
 
 import json
 import os
+import queue
 import sys
 import threading
 import time
@@ -85,6 +87,63 @@ def _model_text(result: dict) -> str:
     return text
 
 
+class GovernanceProxy:
+    """Single-writer thread bridge over a GovernedRuntime.
+
+    sqlite3 connections accept calls only from the thread that created them,
+    yet GovernedParallelExecutor calls run_step from worker threads.  This
+    proxy OWNS the runtime in one dedicated governance thread; any thread
+    submits an execute/audit/close request over a queue and blocks for the
+    result.  Receipts stay fully governed — merely serialized onto one
+    thread instead of one lock.
+    """
+
+    def __init__(self, runtime):
+        self._rt = runtime
+        self._requests: queue.Queue = queue.Queue()
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread.start()
+
+    def _loop(self) -> None:
+        while True:
+            item = self._requests.get()
+            if item is None:
+                return
+            action, kwargs, out_q = item
+            try:
+                if action == "execute":
+                    out_q.put(("OK", self._rt.execute(**kwargs)))
+                elif action == "audit":
+                    out_q.put(("OK", self._rt.audit(**kwargs)))
+                else:  # close
+                    self._rt.close()
+                    out_q.put(("OK", None))
+            except BaseException as exc:  # never kill the governance thread
+                out_q.put(("ERR", exc))
+
+    def execute(self, **kwargs):
+        out_q: queue.Queue = queue.Queue()
+        self._requests.put(("execute", kwargs, out_q))
+        kind, payload = out_q.get()
+        if kind == "ERR":
+            raise payload
+        return payload
+
+    def audit(self, **kwargs):
+        out_q: queue.Queue = queue.Queue()
+        self._requests.put(("audit", kwargs, out_q))
+        kind, payload = out_q.get()
+        if kind == "ERR":
+            raise payload
+        return payload
+
+    def close(self) -> None:
+        out_q: queue.Queue = queue.Queue()
+        self._requests.put(("close", {}, out_q))
+        out_q.get()
+        self._thread.join(timeout=2)
+
+
 def _run_part(label: str, plan: PlanProposal, executor, run_step) -> bool:
     print(f"--- {label} ---")
     t0 = time.monotonic()
@@ -128,26 +187,24 @@ def main() -> int:
 
     rt.register_executor("SIMULATED", sim_handler)
 
-    # Governed call serialization: one SQLite ledger connection is not
-    # thread-safe, so rt.execute is wrapped in a lock (the documented
-    # integrator pattern).  The simulated WORK (sleep) runs BEFORE the
-    # governed call, OUTSIDE the lock — work is parallel, governance
-    # calls are serialized, nothing bypasses receipts.
-    exec_lock = threading.Lock()
+    # Single-writer governance thread: sqlite3 connections only accept calls
+    # from their creating thread, so worker threads reach the runtime only
+    # through this proxy.  WORK (sleep) stays outside — parallel; governance
+    # calls are serialized onto one thread; nothing bypasses receipts.
+    proxy = GovernanceProxy(rt)
     run_tag = uuid.uuid4().hex[:8]
 
     def run_step(step):
-        time.sleep(STEP_SLEEP)  # simulated work — outside the lock, parallel
-        with exec_lock:
-            rec = rt.execute(
-                execution_id=f"par-{run_tag}-{step.step_id}",
-                subject_id="omnia-parallel-executor",
-                action_type="PLAN_STEP",
-                scope="plan-execution",
-                risk_level="LOW",
-                executor_kind="SIMULATED",
-                arguments={"description": step.description},
-            )
+        time.sleep(STEP_SLEEP)  # simulated work — outside governance, parallel
+        rec = proxy.execute(
+            execution_id=f"par-{run_tag}-{step.step_id}",
+            subject_id="omnia-parallel-executor",
+            action_type="PLAN_STEP",
+            scope="plan-execution",
+            risk_level="LOW",
+            executor_kind="SIMULATED",
+            arguments={"description": step.description},
+        )
         return {
             "status": rec.status,
             "error_note": rec.error_note or "",
@@ -208,7 +265,7 @@ def main() -> int:
     if proposal["status"] != "PLAN_OK" or proposal["plan"] is None:
         print("LAST_ERROR:", proposal["last_error"], file=sys.stderr)
         print("MODEL_RECEIPTS:", rt_model.audit().get("receipt_count"))
-        rt.close()
+        proxy.close()
         rt_model.close()
         return 3
 
@@ -218,15 +275,21 @@ def main() -> int:
     ok_b = _run_part("PART B: DIAMOND PLAN (wave speedup proof)", diamond,
                      executor, run_step)
 
-    for label, runtime in (("MAIN", rt), ("MODEL", rt_model)):
-        audit = runtime.audit()
-        print(
-            f"{label}_AUDIT:",
-            "CHAIN_VALID:", audit.get("chain_valid"),
-            "SIGNATURES_VALID:", audit.get("signatures_valid"),
-            "RECEIPTS:", audit.get("receipt_count"),
-        )
-    rt.close()
+    main_audit = proxy.audit()
+    print(
+        "MAIN_AUDIT:",
+        "CHAIN_VALID:", main_audit.get("chain_valid"),
+        "SIGNATURES_VALID:", main_audit.get("signatures_valid"),
+        "RECEIPTS:", main_audit.get("receipt_count"),
+    )
+    model_audit = rt_model.audit()
+    print(
+        "MODEL_AUDIT:",
+        "CHAIN_VALID:", model_audit.get("chain_valid"),
+        "SIGNATURES_VALID:", model_audit.get("signatures_valid"),
+        "RECEIPTS:", model_audit.get("receipt_count"),
+    )
+    proxy.close()
     rt_model.close()
     return 0 if (ok_a and ok_b) else 4
 
