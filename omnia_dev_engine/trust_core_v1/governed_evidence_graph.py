@@ -13,7 +13,7 @@ ACTION_TYPE = "EVIDENCE:RECORD"
 SCOPE = "evidence:record"
 EXECUTOR_KIND = "EVIDENCE"
 
-NODE_KINDS: tuple[str, ...] = ("CLAIM", "EVIDENCE", "SOURCE")
+NODE_KINDS: tuple[str, ...] = ("CLAIM", "EVIDENCE", "SOURCE", "CONFLICT")
 
 
 @dataclass(frozen=True)
@@ -172,6 +172,9 @@ class GovernedEvidenceGraph:
             ):
                 return True
         return False
+
+    def has(self, node_id: str) -> bool:
+        return self._store.has(node_id)
 
     def nodes(self, kind: str | None = None) -> list[dict[str, Any]]:
         return self._store.nodes(kind)
