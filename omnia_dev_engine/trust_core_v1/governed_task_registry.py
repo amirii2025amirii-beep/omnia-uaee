@@ -217,15 +217,17 @@ class GovernedTaskRegistry:
             return self._blocked(receipt)
         return receipt
 
-    def _require_role(self, agent_id: str, required_role: str) -> None:
+    def _require_role(self, agent_id: str, required_roles) -> None:
         if not self._agents.verify_chain():
             raise ValueError("AGENT_CHAIN_BROKEN")
         info = self._agents.get(agent_id)
         if not info or not info.get("agent"):
             raise ValueError(f"UNKNOWN_AGENT:{agent_id}")
         role = str(info["agent"].get("role", ""))
-        if role != required_role:
-            raise ValueError(f"ROLE_NOT_PERMITTED:{required_role}:{role}")
+        allowed = (required_roles,) if isinstance(required_roles, str) else tuple(required_roles)
+        if role not in allowed:
+            required = "|".join(allowed)
+            raise ValueError(f"ROLE_NOT_PERMITTED:{required}:{role}")
 
     # -- lifecycle -----------------------------------------------------------
     def create_task(self, execution_id: str, task: TaskRecord) -> dict:
@@ -243,13 +245,14 @@ class GovernedTaskRegistry:
         stored["receipt_digest"] = str(self._field(result, "output_digest", ""))
         return {"status": "EXECUTED", "stored": stored, "error_note": "", "receipt": result}
 
-    def assign_task(self, execution_id: str, task_id: str, worker_id: str) -> dict:
+    def assign_task(self, execution_id: str, task_id: str, worker_id: str,
+                    allowed_roles: tuple[str, ...] = ("WORKER",)) -> dict:
         record = self._store.get(task_id)
         if record is None:
             raise ValueError(f"UNKNOWN_TASK:{task_id}")
         if record.status != "PENDING":
             raise ValueError(f"BAD_TASK_STATE:{task_id}:{record.status}")
-        self._require_role(worker_id, ROLE_WORKER)
+        self._require_role(worker_id, allowed_roles)
         result = self._run(
             execution_id, worker_id, ACTION_ASSIGN, SCOPE_ASSIGN,
             {"op": "ASSIGN", "task_id": task_id, "worker_id": worker_id},
@@ -262,7 +265,8 @@ class GovernedTaskRegistry:
         stored["receipt_digest"] = str(self._field(result, "output_digest", ""))
         return {"status": "EXECUTED", "stored": stored, "error_note": "", "receipt": result}
 
-    def complete_task(self, execution_id: str, task_id: str, worker_id: str) -> dict:
+    def complete_task(self, execution_id: str, task_id: str, worker_id: str,
+                      allowed_roles: tuple[str, ...] = ("WORKER",)) -> dict:
         record = self._store.get(task_id)
         if record is None:
             raise ValueError(f"UNKNOWN_TASK:{task_id}")
@@ -270,7 +274,7 @@ class GovernedTaskRegistry:
             raise ValueError(f"TASK_NOT_ASSIGNED:{task_id}")
         if record.assigned_to != worker_id:
             raise ValueError(f"NOT_ASSIGNEE:{task_id}:{worker_id}")
-        self._require_role(worker_id, ROLE_WORKER)
+        self._require_role(worker_id, allowed_roles)
         result = self._run(
             execution_id, worker_id, ACTION_COMPLETE, SCOPE_COMPLETE,
             {"op": "COMPLETE", "task_id": task_id},

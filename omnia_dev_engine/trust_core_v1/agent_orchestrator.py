@@ -77,7 +77,8 @@ class AgentOrchestrator:
 
     def run_mission(self, mission_id: str, title: str, planner_id: str,
                     created_at: str = "",
-                    required_capabilities: tuple[str, ...] = ()) -> dict:
+                    required_capabilities: tuple[str, ...] = (),
+                    validate: bool = False) -> dict:
         steps: dict[str, str] = {}
         task_id = f"task:{mission_id}"
         step_ids = {
@@ -119,6 +120,44 @@ class AgentOrchestrator:
             return self._stopped("COMPLETE_BLOCKED", steps, result)
         steps[STEP_COMPLETE] = "EXECUTED"
 
+        validation_worker_id = ""
+        if validate:
+            validator_id = ""
+            for item in self._agents.list("VALIDATOR"):
+                candidate = _agent_id_of(item)
+                if candidate:
+                    validator_id = candidate
+                    break
+            if not validator_id:
+                return self._stopped("NO_VALIDATOR_AVAILABLE", steps, None)
+            validation_task_id = f"task:validate:{mission_id}"
+            vresult = self._tasks.create_task(
+                execution_id=f"{mission_id}:validate:create",
+                task=TaskRecord(task_id=validation_task_id,
+                                title=f"validate {mission_id}",
+                                created_by=planner_id, created_at=created_at),
+            )
+            if vresult.get("status") != "EXECUTED":
+                return self._stopped("VALIDATE_CREATE_BLOCKED", steps, vresult)
+            steps["validate_create"] = "EXECUTED"
+            vresult = self._tasks.assign_task(
+                execution_id=f"{mission_id}:validate:assign",
+                task_id=validation_task_id, worker_id=validator_id,
+                allowed_roles=("VALIDATOR",),
+            )
+            if vresult.get("status") != "EXECUTED":
+                return self._stopped("VALIDATE_ASSIGN_BLOCKED", steps, vresult)
+            steps["validate_assign"] = "EXECUTED"
+            vresult = self._tasks.complete_task(
+                execution_id=f"{mission_id}:validate:complete",
+                task_id=validation_task_id, worker_id=validator_id,
+                allowed_roles=("VALIDATOR",),
+            )
+            if vresult.get("status") != "EXECUTED":
+                return self._stopped("VALIDATE_COMPLETE_BLOCKED", steps, vresult)
+            steps["validate_complete"] = "EXECUTED"
+            validation_worker_id = validator_id
+
         memory_entry_id = ""
         if self._bridge is not None:
             mres = self._bridge.record_mission_result(
@@ -127,6 +166,7 @@ class AgentOrchestrator:
                     "mission_id": mission_id,
                     "task_id": task_id,
                     "worker_id": worker_id,
+                    "validated_by": validation_worker_id,
                     "steps_planned": list(PLANNED_STEPS),
                     "steps_executed": list(steps),
                     "stopped_reason": None,

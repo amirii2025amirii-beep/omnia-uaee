@@ -177,5 +177,39 @@ class TestGovernedTaskRegistry(unittest.TestCase):
             self.assertFalse(TaskRegistryStore(path).verify_chain())
 
 
+
+
+class TestMultiRoleAssignment(unittest.TestCase):
+    def _setup(self, d: str):
+        rt = GovernedRuntime(signing_key=KEY)
+        agents = GovernedAgentRegistry(rt, AgentRegistryStore(Path(d) / "agents.jsonl"))
+        agents.allow_registration()
+        agents.register(execution_id="s1", profile=agent("planner-1", "PLANNER"))
+        agents.register(execution_id="s2", profile=agent("worker-1", "WORKER"))
+        agents.register(execution_id="s3", profile=agent("validator-1", "VALIDATOR"))
+        tasks = GovernedTaskRegistry(rt, TaskRegistryStore(Path(d) / "tasks.jsonl"), agents)
+        tasks.allow_all()
+        return rt, tasks
+
+    def test_assign_accepts_validator_role(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, tasks = self._setup(d)
+            tasks.create_task(execution_id="tk-v1", task=task())
+            result = tasks.assign_task(execution_id="tk-v2", task_id="task-1",
+                                       worker_id="validator-1", allowed_roles=("VALIDATOR",))
+            self.assertEqual(result["status"], "EXECUTED")
+            rt.close()
+
+    def test_assign_rejects_worker_for_validator_only(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, tasks = self._setup(d)
+            tasks.create_task(execution_id="tk-v3", task=task())
+            with self.assertRaises(ValueError) as ctx:
+                tasks.assign_task(execution_id="tk-v4", task_id="task-1",
+                                  worker_id="worker-1", allowed_roles=("VALIDATOR",))
+            self.assertIn("ROLE_NOT_PERMITTED:VALIDATOR:WORKER", str(ctx.exception))
+            rt.close()
+
+
 if __name__ == "__main__":
     unittest.main()

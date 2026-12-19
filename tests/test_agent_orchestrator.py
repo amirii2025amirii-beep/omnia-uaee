@@ -232,5 +232,55 @@ class TestCapabilitiesAndReport(unittest.TestCase):
             rt.close()
 
 
+
+
+class TestValidationLoop(unittest.TestCase):
+    def _setup(self, d: str, with_validator: bool = True):
+        rt = GovernedRuntime(signing_key=KEY)
+        agents = GovernedAgentRegistry(rt, AgentRegistryStore(Path(d) / "agents.jsonl"))
+        agents.allow_registration()
+        agents.register(execution_id="s1", profile=agent("planner-1", "PLANNER"))
+        agents.register(execution_id="s2", profile=agent("worker-1", "WORKER"))
+        if with_validator:
+            agents.register(execution_id="s3", profile=agent("validator-1", "VALIDATOR"))
+        tasks = GovernedTaskRegistry(rt, TaskRegistryStore(Path(d) / "tasks.jsonl"), agents)
+        tasks.allow_all()
+        memory = GovernedCollectiveMemory(rt, CollectiveMemoryStore(Path(d) / "memory.jsonl"))
+        memory.allow_writing()
+        orch = AgentOrchestrator(agents=agents, tasks=tasks, bridge=MissionMemoryBridge(memory))
+        return rt, orch, tasks, memory
+
+    def test_validated_mission_completes(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d)
+            result = orch.run_mission("m-v1", "ship feature", "planner-1",
+                                      created_at=FIXED_TS, validate=True)
+            self.assertEqual(result["status"], "COMPLETED")
+            self.assertEqual(result["steps"]["validate_complete"], "EXECUTED")
+            self.assertTrue(tasks.has("task:validate:m-v1"))
+            self.assertEqual(tasks.get("task:validate:m-v1")["status"], "COMPLETED")
+            self.assertTrue(memory.has("mission:m-v1"))
+            rt.close()
+
+    def test_validation_without_validator_stops(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d, with_validator=False)
+            result = orch.run_mission("m-v2", "ship feature", "planner-1",
+                                      created_at=FIXED_TS, validate=True)
+            self.assertEqual(result["status"], "STOPPED")
+            self.assertEqual(result["stopped_reason"], "NO_VALIDATOR_AVAILABLE")
+            self.assertEqual(tasks.get("task:m-v2")["status"], "COMPLETED")
+            self.assertEqual(memory.count(), 0)
+            rt.close()
+
+    def test_validation_is_opt_in(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d)
+            result = orch.run_mission("m-v3", "ship feature", "planner-1", created_at=FIXED_TS)
+            self.assertEqual(result["status"], "COMPLETED")
+            self.assertNotIn("validate_complete", result["steps"])
+            rt.close()
+
+
 if __name__ == "__main__":
     unittest.main()
