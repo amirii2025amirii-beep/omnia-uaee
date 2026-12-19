@@ -15,11 +15,12 @@ Proves the Phase 78 GovernedParallelExecutor against the real OpenRouter API:
 Trust properties:
 - The API key comes ONLY from OMNIA_OPENROUTER_KEY (fail-closed exit 2).
 - Every step execution is a governed execution with its own signed receipt.
-  Governed calls are serialized onto ONE dedicated governance thread via a
-  queue proxy (a sqlite3 connection only accepts calls from its creating
-  thread — a lock is NOT enough), while the simulated WORK runs outside and
-  truly in parallel.  Governance is serialized; work is parallel; nothing
-  bypasses receipts.
+  Governed calls are serialized onto ONE dedicated governance thread that
+  OWNS the runtime: a sqlite3 connection only accepts calls from its
+  creating thread, so the runtime is constructed INSIDE that thread (a
+  lock — or even a proxy around a main-thread-built runtime — is NOT
+  enough).  The simulated WORK runs outside and truly in parallel.
+  Governance is serialized; work is parallel; nothing bypasses receipts.
 - Every planner attempt keeps its signed receipt (ASK_TRAIL shows which
   provider served each ask).
 - Exit code 0 only when BOTH parts report status EXECUTED.
@@ -88,23 +89,35 @@ def _model_text(result: dict) -> str:
 
 
 class GovernanceProxy:
-    """Single-writer thread bridge over a GovernedRuntime.
+    """Single-writer governance thread that OWNS its GovernedRuntime.
 
-    sqlite3 connections accept calls only from the thread that created them,
-    yet GovernedParallelExecutor calls run_step from worker threads.  This
-    proxy OWNS the runtime in one dedicated governance thread; any thread
-    submits an execute/audit/close request over a queue and blocks for the
-    result.  Receipts stay fully governed — merely serialized onto one
-    thread instead of one lock.
+    A sqlite3 connection accepts calls only from the thread that CREATED it,
+    so the runtime is constructed INSIDE the governance thread, together
+    with all policy/executor configuration (the configure callback).  Any
+    thread may then submit execute/audit/close requests over a queue and
+    block for the result.  Receipts stay fully governed — merely serialized
+    onto one thread.
     """
 
-    def __init__(self, runtime):
-        self._rt = runtime
+    def __init__(self, db_path, configure):
+        self._db_path = db_path
+        self._configure = configure
         self._requests: queue.Queue = queue.Queue()
+        self._rt = None
+        self._ready = threading.Event()
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
+        self._ready.wait()
 
     def _loop(self) -> None:
+        try:
+            rt = GovernedRuntime(db_path=self._db_path)
+            self._configure(rt)
+        except BaseException as exc:  # init failed: serve the error forever
+            self._serve_error(exc)
+            return
+        self._rt = rt
+        self._ready.set()
         while True:
             item = self._requests.get()
             if item is None:
@@ -120,6 +133,15 @@ class GovernanceProxy:
                     out_q.put(("OK", None))
             except BaseException as exc:  # never kill the governance thread
                 out_q.put(("ERR", exc))
+
+    def _serve_error(self, exc) -> None:
+        self._ready.set()
+        while True:
+            item = self._requests.get()
+            if item is None:
+                return
+            _, _, out_q = item
+            out_q.put(("ERR", exc))
 
     def execute(self, **kwargs):
         out_q: queue.Queue = queue.Queue()
@@ -168,30 +190,33 @@ def main() -> int:
     goal = " ".join(sys.argv[1:]).strip() or DEFAULT_GOAL
     os.makedirs(_OMNIA_DIR, exist_ok=True)
 
-    # --- Runtime 1: plan steps. SIMULATED registered BEFORE anything else. ---
-    rt = GovernedRuntime(db_path=DB_PATH)
-    rt.add_rule(PolicyRule(
-        rule_id="ALLOW-PLAN-STEP-SIMULATED",
-        action_type="PLAN_STEP",
-        risk_level="LOW",
-        verdict="ALLOW",
-        allowed_scopes=("plan-execution",),
-        requires_human_approval=False,
-    ))
-
+    # --- Runtime 1: plan steps, OWNED by the governance thread. ---
     def sim_handler(arguments: dict) -> dict:
         return {
             "status": "SIMULATED_NO_LIVE_EXEC",
             "description": str(arguments.get("description", "")),
         }
 
-    rt.register_executor("SIMULATED", sim_handler)
+    def configure(rt):
+        # SIMULATED registered BEFORE anything else.  Policy + executor setup
+        # runs inside the governance thread: the sqlite connection (and the
+        # persisted policy store) belong to that thread.
+        rt.add_rule(PolicyRule(
+            rule_id="ALLOW-PLAN-STEP-SIMULATED",
+            action_type="PLAN_STEP",
+            risk_level="LOW",
+            verdict="ALLOW",
+            allowed_scopes=("plan-execution",),
+            requires_human_approval=False,
+        ))
+        rt.register_executor("SIMULATED", sim_handler)
 
-    # Single-writer governance thread: sqlite3 connections only accept calls
-    # from their creating thread, so worker threads reach the runtime only
-    # through this proxy.  WORK (sleep) stays outside — parallel; governance
-    # calls are serialized onto one thread; nothing bypasses receipts.
-    proxy = GovernanceProxy(rt)
+    # Single-writer governance thread: the runtime and its sqlite connection
+    # are created and used ONLY inside this thread; worker threads reach it
+    # exclusively through the queue.  WORK (sleep) stays outside — parallel;
+    # governance calls are serialized onto one thread; nothing bypasses
+    # receipts.
+    proxy = GovernanceProxy(DB_PATH, configure)
     run_tag = uuid.uuid4().hex[:8]
 
     def run_step(step):
