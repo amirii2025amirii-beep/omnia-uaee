@@ -5,6 +5,10 @@ import json
 import tempfile
 from pathlib import Path
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from omnia_dev_engine.trust_core_v1.collective_orchestration import (
     ComputeTarget,
     PersistentCollectiveMemory,
