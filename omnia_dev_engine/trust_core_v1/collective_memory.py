@@ -165,6 +165,9 @@ class GovernedCollectiveMemory:
     def has(self, entry_id: str) -> bool:
         return self._store.has(entry_id)
 
+    def get(self, entry_id: str) -> dict[str, Any] | None:
+        return self._store.get(entry_id)
+
     def all_entries(self) -> list[dict[str, Any]]:
         return self._store.entries()
 
