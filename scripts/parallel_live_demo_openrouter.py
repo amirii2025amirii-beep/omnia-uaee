@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Phase 79: LIVE parallel demo — governed wave execution over signed receipts.
+
+Proves the Phase 78 GovernedParallelExecutor against the real OpenRouter API:
+
+  Part A — a LIVE planner ask (through the Phase 74 two-provider fallback
+           chain) produces a plan; GovernedParallelExecutor runs it in
+           dependency waves with bounded concurrency.
+  Part B — a fixed DIAMOND plan (a; b,c || a; d) where every simulated step
+           sleeps STEP_SLEEP seconds.  Waves must finish in
+           ~3*STEP_SLEEP instead of ~4*STEP_SLEEP (sequential), making the
+           parallelism visibly measurable — and threading.Barrier-style
+           proof is replaced by a printed wall-time speedup.
+
+Trust properties:
+- The API key comes ONLY from OMNIA_OPENROUTER_KEY (fail-closed exit 2).
+- Every step execution is a governed execution with its own signed receipt.
+  The governed rt.execute call is serialized by a lock (one SQLite ledger
+  connection is not thread-safe — the documented integrator pattern), while
+  the simulated WORK itself runs outside the lock and truly in parallel.
+  Governance is serialized; work is parallel; nothing bypasses receipts.
+- Every planner attempt keeps its signed receipt (ASK_TRAIL shows which
+  provider served each ask).
+- Exit code 0 only when BOTH parts report status EXECUTED.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import threading
+import time
+import uuid
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from omnia_dev_engine.trust_core_v1.governed_planner import GovernedPlanner
+from omnia_dev_engine.trust_core_v1.model_fallback import GovernedProviderFallbackChain
+from omnia_dev_engine.trust_core_v1.model_gateway import GovernedModelGateway
+from omnia_dev_engine.trust_core_v1.model_provider import ProviderDescriptor
+from omnia_dev_engine.trust_core_v1.parallel_executor import GovernedParallelExecutor
+from omnia_dev_engine.trust_core_v1.plan_schema import PlanProposal
+from omnia_dev_engine.trust_core_v1.policy_engine import PolicyRule
+from omnia_dev_engine.trust_core_v1.runtime_facade import GovernedRuntime
+
+KEY_ENV = "OMNIA_OPENROUTER_KEY"
+ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+PROVIDERS = (
+    ("openrouter-nemotron", "nvidia/nemotron-3.5-lightning:free"),
+    ("openrouter-llama", "meta-llama/llama-3.3-70b-instruct:free"),
+)
+_OMNIA_DIR = os.path.join(os.path.expanduser("~"), ".omnia")
+DB_PATH = os.path.join(_OMNIA_DIR, "parallel_live_demo.sqlite3")
+DB_MODEL_PATH = os.path.join(_OMNIA_DIR, "parallel_live_demo_model.sqlite3")
+
+STEP_SLEEP = 0.35
+MAX_WORKERS = 4
+
+DEFAULT_GOAL = (
+    "یک پلن چهارمرحله‌ای فقط با گام‌های SIMULATED بساز که در آن حداقل دو گام "
+    "موازی باشند (وابستگی نداشته باشند) و یک گام به هر دو وابسته باشد."
+)
+
+DIAMOND = {
+    "plan_id": "diamond-001",
+    "goal": "parallel wave proof",
+    "steps": [
+        {"step_id": "a", "description": "root", "executor_kind": "SIMULATED",
+         "depends_on": []},
+        {"step_id": "b", "description": "left branch", "executor_kind": "SIMULATED",
+         "depends_on": ["a"]},
+        {"step_id": "c", "description": "right branch", "executor_kind": "SIMULATED",
+         "depends_on": ["a"]},
+        {"step_id": "d", "description": "join", "executor_kind": "SIMULATED",
+         "depends_on": ["b", "c"]},
+    ],
+}
+
+
+def _model_text(result: dict) -> str:
+    out = result.get("output")
+    text = out.get("text") if isinstance(out, dict) else None
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("EMPTY_MODEL_TEXT")
+    return text
+
+
+def _run_part(label: str, plan: PlanProposal, executor, run_step) -> bool:
+    print(f"--- {label} ---")
+    t0 = time.monotonic()
+    res = executor.execute(plan)
+    wall = time.monotonic() - t0
+    print("STATUS:", res["status"])
+    print("WAVES:", json.dumps(res["waves"]))
+    print("EXECUTED:", ",".join(res["executed"]) or "-")
+    if res["failed_step"]:
+        failed = res["step_results"].get(res["failed_step"], {})
+        print("FAILED_STEP:", res["failed_step"],
+              "NOTE:", failed.get("status"), "|", failed.get("error_note", ""))
+    seq_estimate = len(plan.steps) * STEP_SLEEP
+    print(f"WALL_TIME: {wall:.2f}s  (sequential estimate: {seq_estimate:.2f}s)")
+    return res["status"] == "EXECUTED"
+
+
+def main() -> int:
+    if not os.environ.get(KEY_ENV):
+        print("API_KEY_MISSING", file=sys.stderr)
+        return 2
+    goal = " ".join(sys.argv[1:]).strip() or DEFAULT_GOAL
+    os.makedirs(_OMNIA_DIR, exist_ok=True)
+
+    # --- Runtime 1: plan steps. SIMULATED registered BEFORE anything else. ---
+    rt = GovernedRuntime(db_path=DB_PATH)
+    rt.add_rule(PolicyRule(
+        rule_id="ALLOW-PLAN-STEP-SIMULATED",
+        action_type="PLAN_STEP",
+        risk_level="LOW",
+        verdict="ALLOW",
+        allowed_scopes=("plan-execution",),
+        requires_human_approval=False,
+    ))
+
+    def sim_handler(arguments: dict) -> dict:
+        return {
+            "status": "SIMULATED_NO_LIVE_EXEC",
+            "description": str(arguments.get("description", "")),
+        }
+
+    rt.register_executor("SIMULATED", sim_handler)
+
+    # Governed call serialization: one SQLite ledger connection is not
+    # thread-safe, so rt.execute is wrapped in a lock (the documented
+    # integrator pattern).  The simulated WORK (sleep) runs BEFORE the
+    # governed call, OUTSIDE the lock — work is parallel, governance
+    # calls are serialized, nothing bypasses receipts.
+    exec_lock = threading.Lock()
+    run_tag = uuid.uuid4().hex[:8]
+
+    def run_step(step):
+        time.sleep(STEP_SLEEP)  # simulated work — outside the lock, parallel
+        with exec_lock:
+            rec = rt.execute(
+                execution_id=f"par-{run_tag}-{step.step_id}",
+                subject_id="omnia-parallel-executor",
+                action_type="PLAN_STEP",
+                scope="plan-execution",
+                risk_level="LOW",
+                executor_kind="SIMULATED",
+                arguments={"description": step.description},
+            )
+        return {
+            "status": rec.status,
+            "error_note": rec.error_note or "",
+            "receipt_digest": rec.receipt_hash,
+        }
+
+    executor = GovernedParallelExecutor(run_step, allowed_kinds=("SIMULATED",),
+                                        max_workers=MAX_WORKERS)
+
+    # --- Runtime 2: planner model calls over the fallback chain. ---
+    rt_model = GovernedRuntime(db_path=DB_MODEL_PATH)
+    gw_model = GovernedModelGateway(runtime=rt_model)
+    for provider_id, model in PROVIDERS:
+        gw_model.register_provider(
+            ProviderDescriptor(
+                provider_id=provider_id,
+                kind="HTTP_JSON",
+                model=model,
+                endpoint=ENDPOINT,
+                api_key_env=KEY_ENV,
+            ),
+            allow=True,
+        )
+    chain = GovernedProviderFallbackChain(
+        gw_model,
+        tuple(pid for pid, _ in PROVIDERS),
+        max_attempts_per_provider=1,
+        backoff_seconds=1.0,
+        execution_id_prefix="live-parallel",
+    )
+
+    ask_seq = {"n": 0}
+    ask_trail: list[dict] = []
+
+    def ask(prompt: str) -> str:
+        ask_seq["n"] += 1
+        result = chain.complete(subject_id="omnia-planner", prompt=prompt)
+        ask_trail.append({
+            "ask": ask_seq["n"],
+            "status": result.get("status"),
+            "served_by": result.get("provider_id", "-"),
+            "attempts": [
+                f"{a['provider_id']}#{a['attempt']}:{a['status']}"
+                for a in result.get("attempts", [])
+            ],
+        })
+        if result.get("status") != "EXECUTED":
+            raise RuntimeError(
+                f"FALLBACK_EXHAUSTED:{result.get('status')}:"
+                f"{';'.join(a.get('error_note', '') for a in result.get('attempts', []))}"
+            )
+        return _model_text(result)
+
+    planner = GovernedPlanner(ask)
+    proposal = planner.propose(goal)
+    print("PLANNER_STATUS:", proposal["status"], "ATTEMPTS:", proposal["attempts"])
+    print("ASK_TRAIL:", json.dumps(ask_trail, ensure_ascii=False))
+    if proposal["status"] != "PLAN_OK" or proposal["plan"] is None:
+        print("LAST_ERROR:", proposal["last_error"], file=sys.stderr)
+        print("MODEL_RECEIPTS:", rt_model.audit().get("receipt_count"))
+        rt.close()
+        rt_model.close()
+        return 3
+
+    ok_a = _run_part("PART A: LIVE PLAN (parallel waves)", proposal["plan"],
+                     executor, run_step)
+    diamond = PlanProposal.from_payload(DIAMOND)
+    ok_b = _run_part("PART B: DIAMOND PLAN (wave speedup proof)", diamond,
+                     executor, run_step)
+
+    for label, runtime in (("MAIN", rt), ("MODEL", rt_model)):
+        audit = runtime.audit()
+        print(
+            f"{label}_AUDIT:",
+            "CHAIN_VALID:", audit.get("chain_valid"),
+            "SIGNATURES_VALID:", audit.get("signatures_valid"),
+            "RECEIPTS:", audit.get("receipt_count"),
+        )
+    rt.close()
+    rt_model.close()
+    return 0 if (ok_a and ok_b) else 4
+
+
+if __name__ == "__main__":
+    sys.exit(main())
