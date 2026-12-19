@@ -28,6 +28,10 @@ def agent(agent_id: str, role: str) -> AgentProfile:
     return AgentProfile(agent_id=agent_id, role=role, created_at=FIXED_TS)
 
 
+def agent_with_caps(agent_id: str, role: str, caps: tuple[str, ...]) -> AgentProfile:
+    return AgentProfile(agent_id=agent_id, role=role, created_at=FIXED_TS, capabilities=caps)
+
+
 def _allow_memory(memory) -> None:
     memory.allow_writing()
 
@@ -155,6 +159,76 @@ class TestAgentOrchestrator(unittest.TestCase):
             result = orch.run_mission("m-10", "ship feature", "planner-1", created_at=FIXED_TS)
             self.assertEqual(result["status"], "COMPLETED")
             self.assertEqual(result["memory_entry_id"], "")
+            rt.close()
+
+
+
+
+class TestCapabilitiesAndReport(unittest.TestCase):
+    def _setup(self, d: str, bridge: bool = True):
+        rt = GovernedRuntime(signing_key=KEY)
+        agents = GovernedAgentRegistry(rt, AgentRegistryStore(Path(d) / "agents.jsonl"))
+        agents.allow_registration()
+        agents.register(execution_id="s1", profile=agent("planner-1", "PLANNER"))
+        agents.register(execution_id="s2", profile=agent_with_caps("worker-a", "WORKER", ("run",)))
+        agents.register(execution_id="s3", profile=agent_with_caps("worker-b", "WORKER", ("deploy",)))
+        tasks = GovernedTaskRegistry(rt, TaskRegistryStore(Path(d) / "tasks.jsonl"), agents)
+        tasks.allow_all()
+        memory = GovernedCollectiveMemory(rt, CollectiveMemoryStore(Path(d) / "memory.jsonl"))
+        memory.allow_writing()
+        orch = AgentOrchestrator(
+            agents=agents, tasks=tasks,
+            bridge=MissionMemoryBridge(memory) if bridge else None,
+        )
+        return rt, orch, tasks, memory
+
+    def test_capable_worker_selected(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d)
+            result = orch.run_mission("m-c1", "deploy build", "planner-1",
+                                      created_at=FIXED_TS, required_capabilities=("deploy",))
+            self.assertEqual(result["status"], "COMPLETED")
+            self.assertEqual(result["worker_id"], "worker-b")
+            rt.close()
+
+    def test_no_capable_worker_stops_with_pending_task(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d)
+            result = orch.run_mission("m-c2", "k8s rollout", "planner-1",
+                                      created_at=FIXED_TS, required_capabilities=("k8s",))
+            self.assertEqual(result["status"], "STOPPED")
+            self.assertEqual(result["stopped_reason"], "NO_CAPABLE_WORKER")
+            self.assertEqual(tasks.get("task:m-c2")["status"], "PENDING")
+            self.assertEqual(memory.count(), 0)
+            rt.close()
+
+    def test_report_after_green_run(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d)
+            orch.run_mission("m-c3", "ship feature", "planner-1", created_at=FIXED_TS)
+            report = orch.mission_report("m-c3")
+            self.assertTrue(report["exists"])
+            self.assertEqual(report["task_status"], "COMPLETED")
+            self.assertEqual(report["assigned_to"], "worker-a")
+            self.assertTrue(report["memory_recorded"])
+            rt.close()
+
+    def test_report_unknown_mission(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d)
+            report = orch.mission_report("m-none")
+            self.assertFalse(report["exists"])
+            self.assertIsNone(report["task_status"])
+            self.assertFalse(report["memory_recorded"])
+            rt.close()
+
+    def test_report_without_bridge(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            rt, orch, tasks, memory = self._setup(d, bridge=False)
+            orch.run_mission("m-c4", "ship feature", "planner-1", created_at=FIXED_TS)
+            report = orch.mission_report("m-c4")
+            self.assertEqual(report["task_status"], "COMPLETED")
+            self.assertFalse(report["memory_recorded"])
             rt.close()
 
 

@@ -31,11 +31,29 @@ def _agent_id_of(item) -> str:
     return str(getattr(item, "agent_id", ""))
 
 
-def _pick_worker(agents) -> str:
+def _capabilities_of(item) -> tuple[str, ...]:
+    if isinstance(item, dict):
+        inner = item.get("agent")
+        if isinstance(inner, dict):
+            caps = inner.get("capabilities", ())
+        else:
+            caps = item.get("capabilities", ())
+    else:
+        caps = getattr(item, "capabilities", ())
+    if isinstance(caps, str):
+        caps = (caps,)
+    return tuple(str(c) for c in caps or ())
+
+
+def _pick_worker(agents, required: tuple[str, ...] = ()) -> str:
+    needed = set(required)
     for item in agents.list("WORKER"):
         agent_id = _agent_id_of(item)
-        if agent_id:
-            return agent_id
+        if not agent_id:
+            continue
+        if needed and not needed.issubset(set(_capabilities_of(item))):
+            continue
+        return agent_id
     return ""
 
 
@@ -58,7 +76,8 @@ class AgentOrchestrator:
         }
 
     def run_mission(self, mission_id: str, title: str, planner_id: str,
-                    created_at: str = "") -> dict:
+                    created_at: str = "",
+                    required_capabilities: tuple[str, ...] = ()) -> dict:
         steps: dict[str, str] = {}
         task_id = f"task:{mission_id}"
         step_ids = {
@@ -80,9 +99,11 @@ class AgentOrchestrator:
             return self._stopped("CREATE_BLOCKED", steps, result)
         steps[STEP_CREATE] = "EXECUTED"
 
-        worker_id = _pick_worker(self._agents)
+        worker_id = _pick_worker(self._agents, required_capabilities)
         if not worker_id:
-            return self._stopped("NO_WORKER_AVAILABLE", steps, None)
+            any_worker = _pick_worker(self._agents)
+            reason = "NO_CAPABLE_WORKER" if any_worker else "NO_WORKER_AVAILABLE"
+            return self._stopped(reason, steps, None)
 
         result = self._tasks.assign_task(
             execution_id=step_ids[STEP_ASSIGN], task_id=task_id, worker_id=worker_id,
@@ -127,4 +148,22 @@ class AgentOrchestrator:
             "worker_id": worker_id,
             "steps": dict(steps),
             "memory_entry_id": memory_entry_id,
+        }
+
+    def mission_report(self, mission_id: str) -> dict:
+        task_id = f"task:{mission_id}"
+        task = self._tasks.get(task_id)
+        entry = None
+        if self._bridge is not None:
+            memory = getattr(self._bridge, "_memory", None)
+            if memory is not None and memory.has(f"mission:{mission_id}"):
+                entry = memory.get(f"mission:{mission_id}")
+        return {
+            "mission_id": mission_id,
+            "task_id": task_id,
+            "exists": task is not None,
+            "task_status": task.get("status") if isinstance(task, dict) else None,
+            "assigned_to": task.get("assigned_to") if isinstance(task, dict) else None,
+            "memory_recorded": entry is not None,
+            "memory_entry": entry,
         }
