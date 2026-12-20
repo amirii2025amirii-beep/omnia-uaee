@@ -44,10 +44,12 @@ receipts; nothing is ever deleted blindly).
   `python3 -X dev -m unittest discover -s tests -p "test_governance_proxy.py"`
   (repeat per module as needed). Findings, if any, get their own fix phase.
 
-## 5. GovernanceProxy promotion (DONE — Phase 82 part 1)
+## 5. GovernanceProxy promotion + demo migration (DONE — Phases 82/84)
 
 - The canonical reusable class now lives in
   `omnia_dev_engine/trust_core_v1/governance_proxy.py` (verbatim extraction
   from `scripts/parallel_live_demo_openrouter.py`, 6 tests).
-- The demo script still holds its local copy; migrating it to the shared
-  module is deferred to a later cleanup phase (behavior must stay identical).
+- Phase 84: migration COMPLETE — the demo now imports the shared module;
+  the local class was removed (2682B). Behavior verified identical: full
+  test runner green, and a live demo run with both parts EXECUTED and
+  MAIN/MODEL audits CHAIN_VALID + SIGNATURES_VALID.

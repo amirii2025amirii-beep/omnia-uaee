@@ -29,14 +29,13 @@ from __future__ import annotations
 
 import json
 import os
-import queue
 import sys
-import threading
 import time
 import uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
+from omnia_dev_engine.trust_core_v1.governance_proxy import GovernanceProxy
 from omnia_dev_engine.trust_core_v1.governed_planner import GovernedPlanner
 from omnia_dev_engine.trust_core_v1.model_fallback import GovernedProviderFallbackChain
 from omnia_dev_engine.trust_core_v1.model_gateway import GovernedModelGateway
@@ -86,84 +85,6 @@ def _model_text(result: dict) -> str:
     if not isinstance(text, str) or not text.strip():
         raise RuntimeError("EMPTY_MODEL_TEXT")
     return text
-
-
-class GovernanceProxy:
-    """Single-writer governance thread that OWNS its GovernedRuntime.
-
-    A sqlite3 connection accepts calls only from the thread that CREATED it,
-    so the runtime is constructed INSIDE the governance thread, together
-    with all policy/executor configuration (the configure callback).  Any
-    thread may then submit execute/audit/close requests over a queue and
-    block for the result.  Receipts stay fully governed — merely serialized
-    onto one thread.
-    """
-
-    def __init__(self, db_path, configure):
-        self._db_path = db_path
-        self._configure = configure
-        self._requests: queue.Queue = queue.Queue()
-        self._rt = None
-        self._ready = threading.Event()
-        self._thread = threading.Thread(target=self._loop, daemon=True)
-        self._thread.start()
-        self._ready.wait()
-
-    def _loop(self) -> None:
-        try:
-            rt = GovernedRuntime(db_path=self._db_path)
-            self._configure(rt)
-        except BaseException as exc:  # init failed: serve the error forever
-            self._serve_error(exc)
-            return
-        self._rt = rt
-        self._ready.set()
-        while True:
-            item = self._requests.get()
-            if item is None:
-                return
-            action, kwargs, out_q = item
-            try:
-                if action == "execute":
-                    out_q.put(("OK", self._rt.execute(**kwargs)))
-                elif action == "audit":
-                    out_q.put(("OK", self._rt.audit(**kwargs)))
-                else:  # close
-                    self._rt.close()
-                    out_q.put(("OK", None))
-            except BaseException as exc:  # never kill the governance thread
-                out_q.put(("ERR", exc))
-
-    def _serve_error(self, exc) -> None:
-        self._ready.set()
-        while True:
-            item = self._requests.get()
-            if item is None:
-                return
-            _, _, out_q = item
-            out_q.put(("ERR", exc))
-
-    def execute(self, **kwargs):
-        out_q: queue.Queue = queue.Queue()
-        self._requests.put(("execute", kwargs, out_q))
-        kind, payload = out_q.get()
-        if kind == "ERR":
-            raise payload
-        return payload
-
-    def audit(self, **kwargs):
-        out_q: queue.Queue = queue.Queue()
-        self._requests.put(("audit", kwargs, out_q))
-        kind, payload = out_q.get()
-        if kind == "ERR":
-            raise payload
-        return payload
-
-    def close(self) -> None:
-        out_q: queue.Queue = queue.Queue()
-        self._requests.put(("close", {}, out_q))
-        out_q.get()
-        self._thread.join(timeout=2)
 
 
 def _run_part(label: str, plan: PlanProposal, executor, run_step) -> bool:
