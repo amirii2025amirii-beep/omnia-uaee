@@ -165,6 +165,20 @@ class TestSelfEvolutionRunner(unittest.TestCase):
         self.assertNotIn("EXECUTE", res["stage_results"])
         self.assertEqual(res["transition_count"], 4)  # 3 PASS + 1 FAIL halt receipt
 
+    def test_denied_approval_produces_no_proxy_effect(self):
+        # Phase 88 regression: the approval gate is pre-flighted BEFORE
+        # the EXECUTE handler, so a DENIED approval must leave the
+        # governed ledger completely untouched (no real effect).
+        proxy = self._proxy()
+        cycle = self._cycle(approval=_approve_no)
+        res = self._runner(cycle, proxy).run()
+        self.assertEqual(res["status"], "HALTED")
+        self.assertEqual(res["failed_stage"], "EXECUTE")
+        self.assertIn("APPROVAL_DENIED", res["fail_reason"])
+        audit = proxy.audit()
+        self.assertEqual(audit["receipt_count"], 0)
+        self.assertTrue(audit["chain_valid"])
+
     def test_missing_execute_handler_halts(self):
         proxy = self._proxy()
         cycle = self._cycle()

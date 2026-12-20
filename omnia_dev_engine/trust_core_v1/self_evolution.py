@@ -107,6 +107,7 @@ class SelfEvolutionCycle:
         self._signer = signer
         self._code_version = str(code_version)
         self._approval_gate = approval_gate
+        self._gate_preapproved = False  # one-shot ensure_approved() verdict
         self._stage = ""  # "" == not started
         self._halted = False
         self._halt_reason = ""
@@ -155,6 +156,39 @@ class SelfEvolutionCycle:
         self._receipts.append(rec)
         raise SelfEvolutionError(reason)
 
+    def ensure_approved(self, *, actor_id: str,
+                        approval_ref: str = "") -> None:
+        """Pre-flight the human approval gate BEFORE the EXECUTE handler
+        runs.  Without this, a caller that runs the handler first (the
+        natural runner order, since the artifact digest must be bound
+        into the transition) would produce a REAL effect and only then
+        hit the gate — a denied approval could never un-execute it.
+        On APPROVED, a one-shot verdict is cached and consumed by the
+        next transition() into EXECUTE, so the human is asked exactly
+        once.  On DENIED/missing ref the cycle halts here with a signed
+        FAIL receipt and NO effect has occurred."""
+        if self._halted:
+            raise SelfEvolutionError(f"CYCLE_HALTED:{self._halt_reason}")
+        if not isinstance(actor_id, str) or not actor_id.strip():
+            raise ValueError("actor_id must be a non-empty string")
+        if not str(approval_ref or "").strip():
+            self._halt_with_receipt(
+                target="EXECUTE", reason="APPROVAL_REQUIRED",
+                actor_id=actor_id, input_digest="approval-preflight",
+                output_digest="approval-preflight")
+        verdict = "DENIED"
+        if self._approval_gate is not None:
+            verdict = str(self._approval_gate({
+                "cycle_id": self._cycle_id, "stage": "EXECUTE",
+                "actor_id": actor_id, "approval_ref": approval_ref,
+            }))
+        if verdict != "APPROVED":
+            self._halt_with_receipt(
+                target="EXECUTE", reason="APPROVAL_DENIED",
+                actor_id=actor_id, input_digest="approval-preflight",
+                output_digest="approval-preflight")
+        self._gate_preapproved = True
+
     def transition(self, *, actor_id: str, input_digest: str,
                    output_digest: str, validation: str,
                    approval_ref: str = "") -> TransitionReceipt:
@@ -186,21 +220,31 @@ class SelfEvolutionCycle:
                     output_digest=output_digest)
         kept_approval = ""
         if target == "EXECUTE":
-            if not str(approval_ref or "").strip():
-                self._halt_with_receipt(
-                    target=target, reason="APPROVAL_REQUIRED", actor_id=actor_id,
-                    input_digest=input_digest, output_digest=output_digest)
-            verdict = "DENIED"
-            if self._approval_gate is not None:
-                verdict = str(self._approval_gate({
-                    "cycle_id": self._cycle_id, "stage": target,
-                    "actor_id": actor_id, "approval_ref": approval_ref,
-                }))
-            if verdict != "APPROVED":
-                self._halt_with_receipt(
-                    target=target, reason="APPROVAL_DENIED", actor_id=actor_id,
-                    input_digest=input_digest, output_digest=output_digest)
-            kept_approval = approval_ref
+            if self._gate_preapproved:
+                # verdict already obtained via ensure_approved() BEFORE
+                # the EXECUTE handler ran — consume it, ask nobody again.
+                self._gate_preapproved = False
+                kept_approval = approval_ref
+            else:
+                if not str(approval_ref or "").strip():
+                    self._halt_with_receipt(
+                        target=target, reason="APPROVAL_REQUIRED",
+                        actor_id=actor_id,
+                        input_digest=input_digest,
+                        output_digest=output_digest)
+                verdict = "DENIED"
+                if self._approval_gate is not None:
+                    verdict = str(self._approval_gate({
+                        "cycle_id": self._cycle_id, "stage": target,
+                        "actor_id": actor_id, "approval_ref": approval_ref,
+                    }))
+                if verdict != "APPROVED":
+                    self._halt_with_receipt(
+                        target=target, reason="APPROVAL_DENIED",
+                        actor_id=actor_id,
+                        input_digest=input_digest,
+                        output_digest=output_digest)
+                kept_approval = approval_ref
         rec = TransitionReceipt(
             cycle_id=self._cycle_id, sequence=len(self._receipts) + 1,
             from_stage=self._stage or "START", to_stage=target,

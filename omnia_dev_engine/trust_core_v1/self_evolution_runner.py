@@ -78,7 +78,20 @@ class SelfEvolutionRunner:
         prev_digest = _START_DIGEST
         for stage in STAGES:
             try:
+                if stage == "EXECUTE":
+                    # Phase 88 fix: the human approval gate is pre-flighted
+                    # BEFORE the handler runs.  The handler must run first
+                    # (its artifact digest is bound into the transition),
+                    # so without this pre-flight a DENIED approval could
+                    # never un-execute a real effect (verified: the old
+                    # order produced a governed receipt despite denial).
+                    self._cycle.ensure_approved(
+                        actor_id=self._actors[stage],
+                        approval_ref=self._approval_ref)
                 artifact = self._run_stage(stage, prev_artifact)
+            except SelfEvolutionError as exc:
+                # cycle already recorded the signed FAIL receipt
+                return self._fail(stage, results, str(exc), halt=False)
             except BaseException as exc:
                 return self._fail(stage, results,
                                   f"STAGE_ERROR:{type(exc).__name__}:{exc}")
