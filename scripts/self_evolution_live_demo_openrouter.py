@@ -11,8 +11,11 @@ Runs the Phase 83 pipeline END TO END with real components:
 - EXECUTE goes through the shared GovernanceProxy (single-writer governed
   runtime): every plan step is a governed, signed execution receipt.
   Steps are strictly SIMULATED — the model can NEVER trigger a real effect.
-- Human approval gate: before EXECUTE the script pauses and asks YOU on
-  the terminal; anything except typing APPROVED denies and halts the cycle.
+- Human approval gate (Phase 89, attributable): before EXECUTE the script
+  issues a signed challenge; you approve from a SECOND terminal session via
+  scripts/approval_sign.py with the dedicated approval key, then paste the
+  alg:proof line. The countersigned ApprovalDecision is stored append-only
+  and consumed at-most-once; empty/invalid proof DENIES and halts.
 - ATTEST uses the real Phase 80 IndependentAttestator over the proxy
   ledger (out-of-band, read-only). POST_DEPLOYMENT_AUDIT consumes the
   attestation REPORT — never the executor's own claim.
@@ -33,6 +36,10 @@ import uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
+from omnia_dev_engine.trust_core_v1.approval_identity import (
+    ApprovalAuthority,
+    ApprovalError,
+)
 from omnia_dev_engine.trust_core_v1.governance_proxy import GovernanceProxy
 from omnia_dev_engine.trust_core_v1.independent_attestator import (
     IndependentAttestator,
@@ -62,6 +69,9 @@ PROVIDERS = (
 _OMNIA_DIR = os.path.join(os.path.expanduser("~"), ".omnia")
 DB_PATH = os.path.join(_OMNIA_DIR, "self_evolution_live_demo.sqlite3")
 DB_MODEL_PATH = os.path.join(_OMNIA_DIR, "self_evolution_live_demo_model.sqlite3")
+DB_APPROVAL_PATH = os.path.join(_OMNIA_DIR, "approval_decisions.sqlite3")
+APPROVAL_KEY_PATH = os.path.join(_OMNIA_DIR, "approval_key")
+APPROVER_ID = "human-operator"
 
 DISCOVER_PROMPT = (
     "You are the DISCOVERY agent of OMNIA, a trust-governance system. "
@@ -184,6 +194,18 @@ def main() -> int:
     SIGNING_KEY = DEFAULT_KEY_PATH.read_bytes().strip()
     signer = ReceiptSigner(SIGNING_KEY)
 
+    # Phase 89: attributable approval — a DEDICATED approver key (never the
+    # receipt key) plus an append-only, at-most-once decision ledger.
+    if not os.path.exists(APPROVAL_KEY_PATH):
+        fd = os.open(APPROVAL_KEY_PATH,
+                     os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as f:
+            f.write(os.urandom(32))
+    os.chmod(APPROVAL_KEY_PATH, 0o600)
+    with open(APPROVAL_KEY_PATH, "rb") as f:
+        approver_key = f.read().strip()
+    authority = ApprovalAuthority(DB_APPROVAL_PATH, signer, approver_key)
+
     # main governed runtime behind the shared single-writer proxy
     proxy = GovernanceProxy(DB_PATH, _configure, signing_key=SIGNING_KEY)
     # model ledger (separate receipts for every model ask)
@@ -192,10 +214,34 @@ def main() -> int:
     ask = _canned_ask if dry else _live_ask(rt_model)
 
     def human_approval(req: dict) -> str:
-        print("\n=== HUMAN APPROVAL GATE (default-deny) ===")
+        print("\n=== HUMAN APPROVAL GATE (challenge-response) ===")
         print(json.dumps(req, ensure_ascii=False, indent=2)[:600])
-        ans = input("Type APPROVED to allow EXECUTE: ").strip().upper()
-        return "APPROVED" if ans == "APPROVED" else "DENIED"
+        ch = authority.issue_challenge(
+            cycle_id=req["cycle_id"], stage=req["stage"],
+            approver_id=APPROVER_ID)
+        print("CHALLENGE:", ch)
+        print("Approve IN A SECOND TERMUX SESSION with the dedicated key:")
+        print(f"  python3 scripts/approval_sign.py {ch}")
+        line = input(
+            "Paste its output (alg:proof) — ENTER alone DENIES: ").strip()
+        if not line:
+            print("NO_PROOF -> DENIED")
+            return "DENIED"
+        alg, _, proof = line.partition(":")
+        try:
+            dec = authority.submit_decision(
+                challenge=ch, proof_alg=alg.strip(), proof=proof.strip(),
+                verdict="APPROVED")
+        except ApprovalError as exc:
+            print("DECISION_REFUSED:", exc)
+            return "DENIED"
+        print("DECISION_ID:", dec.decision_id)
+        # the REAL gate path: re-verifies hash + authority signature +
+        # approver proof, checks binding, consumes at-most-once
+        return authority.gate({
+            "cycle_id": req["cycle_id"], "stage": req["stage"],
+            "actor_id": req["actor_id"],
+            "approval_ref": dec.decision_id})
 
     def h_discover(_prev):
         signal = ask(DISCOVER_PROMPT).strip().splitlines()[0][:200]
