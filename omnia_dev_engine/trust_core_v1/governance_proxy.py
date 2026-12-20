@@ -37,9 +37,10 @@ class GovernanceProxy:
     onto one thread.
     """
 
-    def __init__(self, db_path, configure):
+    def __init__(self, db_path, configure, signing_key=None):
         self._db_path = db_path
         self._configure = configure
+        self._signing_key = signing_key
         self._requests: queue.Queue = queue.Queue()
         self._rt = None
         self._ready = threading.Event()
@@ -49,7 +50,8 @@ class GovernanceProxy:
 
     def _loop(self) -> None:
         try:
-            rt = GovernedRuntime(db_path=self._db_path)
+            rt = GovernedRuntime(db_path=self._db_path,
+                                 signing_key=self._signing_key)
             self._configure(rt)
         except BaseException as exc:  # init failed: serve the error forever
             self._serve_error(exc)

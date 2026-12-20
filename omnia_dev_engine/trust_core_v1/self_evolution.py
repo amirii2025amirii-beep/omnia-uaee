@@ -134,6 +134,27 @@ class SelfEvolutionCycle:
         self._halted = True
         self._halt_reason = reason
 
+    def _halt_with_receipt(self, *, target, reason, actor_id,
+                           input_digest, output_digest,
+                           validation=None) -> None:
+        """Record the FAILED transition in the signed chain, then halt."""
+        self._halt(reason)
+        rec = TransitionReceipt(
+            cycle_id=self._cycle_id, sequence=len(self._receipts) + 1,
+            from_stage=self._stage or "START", to_stage=target or "NONE",
+            actor_id=actor_id, input_digest=input_digest,
+            output_digest=output_digest, code_version=self._code_version,
+            validation=validation or f"FAIL:{reason}",
+            approval_ref="", requested_at=_now(),
+            prev_transition_hash=self._receipts[-1].transition_hash
+            if self._receipts else "",
+        )
+        alg, sig = self._signer.sign(rec.transition_hash)
+        object.__setattr__(rec, "signature_alg", alg)
+        object.__setattr__(rec, "signature", sig)
+        self._receipts.append(rec)
+        raise SelfEvolutionError(reason)
+
     def transition(self, *, actor_id: str, input_digest: str,
                    output_digest: str, validation: str,
                    approval_ref: str = "") -> TransitionReceipt:
@@ -147,22 +168,28 @@ class SelfEvolutionCycle:
                 raise ValueError(f"{name} must be a non-empty digest string")
         target = _NEXT_STAGE.get(self._stage, "DISCOVER" if self._stage == "" else None)
         if target is None:  # cycle already complete
-            self._halt("NO_NEXT_STAGE")
-            raise SelfEvolutionError(self._halt_reason)
+            self._halt_with_receipt(
+                target=None, reason="NO_NEXT_STAGE", actor_id=actor_id,
+                input_digest=input_digest, output_digest=output_digest)
         if str(validation).strip().upper() != "PASS":
-            self._halt(f"VALIDATION_FAILED_AT:{self._stage or 'START'}")
-            raise SelfEvolutionError(self._halt_reason)
+            self._halt_with_receipt(
+                target=target, reason=f"VALIDATION_FAILED_AT:{self._stage or 'START'}",
+                actor_id=actor_id, input_digest=input_digest,
+                output_digest=output_digest, validation=str(validation).strip().upper())
         if target == "ATTEST":
             producers = {self._actors[s] for s in ("PROPOSE", "EXECUTE")
                          if s in self._actors}
             if actor_id in producers:
-                self._halt("SELF_ATTESTATION_BLOCKED")
-                raise SelfEvolutionError(self._halt_reason)
+                self._halt_with_receipt(
+                    target=target, reason="SELF_ATTESTATION_BLOCKED",
+                    actor_id=actor_id, input_digest=input_digest,
+                    output_digest=output_digest)
         kept_approval = ""
         if target == "EXECUTE":
             if not str(approval_ref or "").strip():
-                self._halt("APPROVAL_REQUIRED")
-                raise SelfEvolutionError(self._halt_reason)
+                self._halt_with_receipt(
+                    target=target, reason="APPROVAL_REQUIRED", actor_id=actor_id,
+                    input_digest=input_digest, output_digest=output_digest)
             verdict = "DENIED"
             if self._approval_gate is not None:
                 verdict = str(self._approval_gate({
@@ -170,8 +197,9 @@ class SelfEvolutionCycle:
                     "actor_id": actor_id, "approval_ref": approval_ref,
                 }))
             if verdict != "APPROVED":
-                self._halt("APPROVAL_DENIED")
-                raise SelfEvolutionError(self._halt_reason)
+                self._halt_with_receipt(
+                    target=target, reason="APPROVAL_DENIED", actor_id=actor_id,
+                    input_digest=input_digest, output_digest=output_digest)
             kept_approval = approval_ref
         rec = TransitionReceipt(
             cycle_id=self._cycle_id, sequence=len(self._receipts) + 1,
