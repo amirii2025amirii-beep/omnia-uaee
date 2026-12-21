@@ -64,7 +64,7 @@ KEY_ENV = "OMNIA_OPENROUTER_KEY"
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 PROVIDERS = (
     ("openrouter-nemotron", "nvidia/nemotron-3.5-lightning:free"),
-    ("openrouter-llama", "meta-llama/llama-3.3-70b-instruct:free"),
+    ("openrouter-gemma", "google/gemma-4-31b-it:free"),
 )
 _OMNIA_DIR = os.path.join(os.path.expanduser("~"), ".omnia")
 DB_PATH = os.path.join(_OMNIA_DIR, "self_evolution_live_demo.sqlite3")
