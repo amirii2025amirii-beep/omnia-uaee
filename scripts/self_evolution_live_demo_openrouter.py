@@ -36,6 +36,11 @@ import uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
+from omnia_dev_engine.trust_core_v1.evolution_memory import (
+    OUTCOME_COMPLETED,
+    OUTCOME_HALTED,
+    EvolutionMemory,
+)
 from omnia_dev_engine.trust_core_v1.approval_identity import (
     ApprovalAuthority,
     ApprovalError,
@@ -206,6 +211,13 @@ def main() -> int:
         approver_key = f.read().strip()
     authority = ApprovalAuthority(DB_APPROVAL_PATH, signer, approver_key)
 
+    # Phase 90: evolution memory — every cycle outcome and every
+    # lesson is a signed, hash-chained entry; tampering is
+    # detectable fail-closed via verify_chain().
+    memory = EvolutionMemory(
+        os.path.join(_OMNIA_DIR, "evolution_memory.sqlite3"),
+        signer)
+
     # main governed runtime behind the shared single-writer proxy
     proxy = GovernanceProxy(DB_PATH, _configure, signing_key=SIGNING_KEY)
     # model ledger (separate receipts for every model ask)
@@ -327,6 +339,37 @@ def main() -> int:
           and model_audit["chain_valid"]
           and bool(snap_verdict and snap_verdict["chain_valid"]))
     print("RESULT:", "SELF_EVOLUTION_LIVE_OK" if ok else "SELF_EVOLUTION_HALTED")
+    stage_digests = {stage: sr["output_digest"] for stage, sr in
+                     res.get("stage_results", {}).items()}
+    # Phase 90: record this cycle outcome in signed evolution
+    # memory; recording never flips the cycle verdict, failures
+    # print loudly (MEMORY_RECORD_FAIL) and the run continues.
+    try:
+        memory.record_cycle(
+            cycle_id, "DRY-RUN" if dry else "LIVE",
+            OUTCOME_COMPLETED if res["status"] == "COMPLETED"
+            else OUTCOME_HALTED,
+            transition_count=int(res.get("transition_count", 0)),
+            failed_stage=str(res.get("failed_stage", "")),
+            fail_reason=str(res.get("fail_reason", "")),
+            stage_digests=stage_digests,
+            receipt_count=int(main_audit.get("receipt_count", 0)),
+            chain_valid=bool(main_audit.get("chain_valid", False)))
+        print("MEMORY_RECORDED:", cycle_id)
+        if len(memory.cycles()) == 1:
+            memory.record_lesson(
+                cycle_id, "OBSERVATION",
+                "meta-llama/llama-3.3-70b-instruct:free was delisted"
+                " from OpenRouter (verified live); PROVIDERS swapped"
+                " to google/gemma-4-31b-it:free")
+            memory.record_lesson(
+                cycle_id, "OBSERVATION",
+                "nvidia/nemotron-3.5-lightning:free is a reasoning"
+                " model; allocate max_tokens>=400 or content arrives"
+                " null")
+            print("MEMORY_SEED_LESSONS: 2")
+    except Exception as exc:
+        print("MEMORY_RECORD_FAIL:", exc)
     return 0 if ok else 4
 
 
