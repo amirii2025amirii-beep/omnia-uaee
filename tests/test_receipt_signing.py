@@ -37,7 +37,20 @@ class TestReceiptSigning(unittest.TestCase):
     def test_sign_and_verify_roundtrip(self):
         signer = ReceiptSigner(key=b"x")
         alg, sig = signer.sign("deadbeef")
-        self.assertEqual(signer.alg, "ED25519" if HAVE_ED25519 else "HMAC_SHA256")
+        self.assertEqual(signer.alg,
+                         "ED25519" if (HAVE_ED25519 and len(signer._key) == 32)
+                         else "HMAC_SHA256")
+        self.assertTrue(signer.verify("deadbeef", alg, sig))
+
+    def test_32byte_key_uses_ed25519_when_available(self):
+        """94E-fix: with a 32-byte key the signer must select
+        Ed25519 when available (94D contract), else HMAC."""
+        signer = ReceiptSigner(key=b"K" * 32)
+        if HAVE_ED25519:
+            self.assertEqual(signer.alg, "ED25519")
+        else:
+            self.assertEqual(signer.alg, "HMAC_SHA256")
+        alg, sig = signer.sign("deadbeef")
         self.assertTrue(signer.verify("deadbeef", alg, sig))
 
     def test_tampered_message_fails(self):
