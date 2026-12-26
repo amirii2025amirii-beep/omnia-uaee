@@ -263,3 +263,10 @@ can verify every row of section 3 from the repository alone.
    duplicate_report_20261226T153046.json (missing_on_disk=[],
    dir_entries=20, unhashed_entries=20), verifying the
    corrected-policy claim in commit 836919d's message.
+3. Differentiator 6 ("Platform-independent verification") is
+   downgraded from unique to "one of the few": Apeiris
+   (apeiris.ai, checked 2026-12-26) pins every artifact by
+   SHA-256 in an Ed25519-signed manifest and ships an
+   independent verifier for its own corpus. UAEE keeps the
+   distinction on historical retrofit evidence. Full study:
+   docs/COMPETITIVE_STUDY_UAEE_20261226.md (Phase 94N).

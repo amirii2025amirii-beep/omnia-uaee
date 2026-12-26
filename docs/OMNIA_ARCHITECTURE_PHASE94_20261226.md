@@ -178,3 +178,13 @@ UNKNOWN->...->AUDITED, receipts, allowlist, governance report).
    d02885902efeaa03aa3d42ab68d77c4fc92ca6ff398d59e167449052f1464cee),
    append-only. Primary set: B (43). Provenance population target is
    43 anchors, 2 linked so far.
+3. Differentiator 6 of TDD section 6 ("Platform-independent
+   verification") is downgraded from unique to "one of the
+   few": Apeiris (apeiris.ai, checked 2026-12-26) also pins
+   every artifact by SHA-256 in an Ed25519-signed manifest and
+   ships an independent in-browser/out-of-band verifier for
+   its own machine-readable corpus (CC BY 4.0). UAEE's
+   residual distinction on this axis is applying
+   out-of-platform rehash to historical forensic evidence,
+   which Apeiris does not do. Full study:
+   docs/COMPETITIVE_STUDY_UAEE_20261226.md (Phase 94N).
