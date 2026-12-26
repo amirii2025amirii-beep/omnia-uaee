@@ -287,3 +287,20 @@ can verify every row of section 3 from the repository alone.
    313 B, 0600), pre-gated against the 94M links file
    (174d2492...). Condition 4 evidence is now
    complete-population.
+6. Federation run (Phase 95): node B independently rebuilt the
+   EVIDENCE_PACKAGE recovery-root manifest (371 entries,
+   live-hashed, sha256
+   c476328481e181060a1ebd99416d38bece2e5b5ae2786c9e1e27f7c5d4e9b168)
+   and two-node federation against node A (manifest_merged3,
+   89,027 entries) showed perfect overlap: 371/371 paths with
+   identical hashes (appended 0, upgraded 0, conflicts 0) - an
+   independent cross-validation of hashes between two manifests
+   built separately. The conflict ledger was written even at
+   zero lines ("no conflict" is itself a receipt; sha256
+   e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855).
+   Federal manifest (new, append-only, merge_manifests_v2):
+   25,493,407 B, sha256
+   5af4d4a74fdb3d8209ca2a19bc577c9fcb2ec3d6e15dbaad61ff11999454ec2b.
+   Code: omnia_dev_engine/integration/federation.py +
+   tests/test_federation.py, commit 9803899, 5 tests passed on
+   device (pytest, 2026-12-26).

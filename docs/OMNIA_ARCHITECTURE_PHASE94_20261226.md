@@ -208,3 +208,29 @@ UNKNOWN->...->AUDITED, receipts, allowlist, governance report).
    313 B, mode 0600), pre-gated against the 94M links file
    (174d2492...). Condition 4 coverage is now
    complete-population, not sample-based.
+6. Federation implemented and executed (Phase 95): two simulated
+   nodes exchanging ONLY hash-bearing manifest files (decision T).
+   Node A = manifest_merged3 (89,027 entries); node B = an
+   independently built manifest over the EVIDENCE_PACKAGE
+   forensic recovery root: 371 entries, every file live-hashed
+   (node_b_manifest_95_20261226T202611.jsonl, 126,118 B,
+   sha256 c476328481e181060a1ebd99416d38bece2e5b5ae2786c9e1e27f7c5d4e9b168).
+   Result: perfect overlap - all 371 node B paths already present
+   in node A with identical hashes (appended 0, upgraded 0,
+   conflicts 0): an independent cross-validation of 371/371
+   hashes between two manifests built at different times by
+   different code paths. The conflict ledger was written even
+   with zero lines (conflict_ledger_95_20261226T202611.jsonl,
+   0 B, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,
+   the empty-input hash) so "no conflict" is itself a receipt.
+   Decision C: conflicts are never silently resolved - node A's
+   version would stay with a CONFLICT note, both hashes go to
+   the ledger, resolution = explicit human decision. Decision M:
+   the federal manifest is a new append-only file produced by
+   the existing merge_manifests_v2
+   (federal_manifest_95_20261226T202611.jsonl, 25,493,407 B,
+   sha256 5af4d4a74fdb3d8209ca2a19bc577c9fcb2ec3d6e15dbaad61ff11999454ec2b).
+   All three outputs 0600 in ~/uaee_inventory/. Code:
+   omnia_dev_engine/integration/federation.py +
+   tests/test_federation.py (commit 9803899); 5 federation tests
+   passed on-device (pytest, 2026-12-26).
