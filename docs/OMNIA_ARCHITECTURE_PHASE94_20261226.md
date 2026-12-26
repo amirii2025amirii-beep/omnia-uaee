@@ -234,3 +234,25 @@ UNKNOWN->...->AUDITED, receipts, allowlist, governance report).
    omnia_dev_engine/integration/federation.py +
    tests/test_federation.py (commit 9803899); 5 federation tests
    passed on-device (pytest, 2026-12-26).
+7. One-command productization (Phase 96, commit 052ee45): a two-mode
+   installer (install_omnia.sh wrapping setup_omnia.py) was added and
+   executed on-device. Default mode: full pytest (770 passed, 13
+   subtests in ~105s) plus a synthetic end-to-end epistemic demo
+   (manifest build -> UNKNOWN -> live rehash -> SUPPORTED ->
+   authorization gate DENY/DENY/ALLOW -> two-node federation:
+   appended 1, conflicts []). --full-audit re-ran the 260-link live
+   sweep through the productization path itself: AUDIT
+   {'SUPPORTED': 260} (third full-population run, after 94P; receipt
+   evaluate_sweep_96_20261226T204551.json, 227 B, 0600, sha256
+   ad3a89591b27bf8b0de2a74a03536222f60e5060e7118e8280e36efca034613f).
+   Setup receipts (0600): omnia_setup_receipt_20261226T204216.json,
+   436 B, sha256
+   b5b86fdeda5a5a496bd2ee7cd30006c23c89f08f0ed9622a77c2d97564e6c749;
+   omnia_setup_receipt_20261226T204405.json, 604 B, sha256
+   3d77855206f9bee1d7e6acfd4eced7e1d17638b497ce776ed69a10cb0d27002f.
+   Fail-closed paths verified live in sandbox (SETUP_FAIL:
+   PYTEST_FAILED; AUDIT_DATA_MISSING). Docs: ONBOARDING_20261226.md.
+   Release: annotated tags omnia-v0.5.5-95-final @ 2f250a2 (tag
+   object 880d4d55) and omnia-v0.6-phase96 (tag object efd8a219);
+   bundle omnia-backup-20261226-204552.bundle carries 4 refs. Roadmap
+   exit gate R3 (productization) is thereby met.

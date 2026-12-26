@@ -304,3 +304,24 @@ can verify every row of section 3 from the repository alone.
    Code: omnia_dev_engine/integration/federation.py +
    tests/test_federation.py, commit 9803899, 5 tests passed on
    device (pytest, 2026-12-26).
+7. Productization executed (Phase 96, commit 052ee45): the one-command
+   installer (install_omnia.sh -> setup_omnia.py) was run on-device in
+   both modes. Self-verification: full pytest, 770 passed, 13 subtests
+   (~105s). Synthetic epistemic demo: UNKNOWN -> SUPPORTED (live
+   rehash) -> DENY/DENY/ALLOW gate -> two-node federation (appended 1,
+   conflicts []). Full audit: the 260-link sweep re-run by the
+   productization path itself returned {'SUPPORTED': 260} - a third
+   full-population run independent of 94P, under the same single-source
+   caveat (roadmap section 2). Receipts 0600:
+   evaluate_sweep_96_20261226T204551.json, 227 B, sha256
+   ad3a89591b27bf8b0de2a74a03536222f60e5060e7118e8280e36efca034613f;
+   omnia_setup_receipt_20261226T204216.json, 436 B, sha256
+   b5b86fdeda5a5a496bd2ee7cd30006c23c89f08f0ed9622a77c2d97564e6c749;
+   omnia_setup_receipt_20261226T204405.json, 604 B, sha256
+   3d77855206f9bee1d7e6acfd4eced7e1d17638b497ce776ed69a10cb0d27002f.
+   Fail-closed behavior exercised live (SETUP_FAIL: PYTEST_FAILED;
+   AUDIT_DATA_MISSING on missing data). Onboarding:
+   docs/ONBOARDING_20261226.md. Release: annotated tags
+   omnia-v0.5.5-95-final @ 2f250a2 and omnia-v0.6-phase96; bundle
+   omnia-backup-20261226-204552.bundle (4 refs). Roadmap exit gate R3
+   met; R1/R2 (publication + external attestation) remain next.

@@ -93,3 +93,16 @@ omnia-backup-20261226-203055.bundle @ 4cf35d7. Inventory
 receipts (0600): provenance_links_94M_20261226T200055.jsonl,
 evaluate_sweep_94P_20261226T201228.json, node_b_manifest_95_,
 federal_manifest_95_, conflict_ledger_95_ (20261226T202611).
+
+Phase 96 update (commit 052ee45): R3 productization is DONE [I/V] -
+install_omnia.sh + setup_omnia.py (two modes: full pytest + synthetic
+epistemic demo; --full-audit live 260-link sweep with fail-closed
+AUDIT_DATA_MISSING), executed green on-device: 770 passed, 13 subtests;
+AUDIT {'SUPPORTED': 260}. Receipts 0600: omnia_setup_receipt_20261226T
+204216.json (436 B, b5b86fde...), ...204405.json (604 B, 3d778552...),
+evaluate_sweep_96_20261226T204551.json (227 B, sha256
+ad3a89591b27bf8b0de2a74a03536222f60e5060e7118e8280e36efca034613f).
+Onboarding: docs/ONBOARDING_20261226.md. Tags: omnia-v0.5.5-95-final @
+2f250a2, omnia-v0.6-phase96 @ 052ee45. Newest bundle:
+omnia-backup-20261226-204552.bundle @ 052ee45 (4 refs). Chain now:
+... -> 4cf35d7 (95R) -> 2f250a2 (95S) -> 052ee45 (96).
