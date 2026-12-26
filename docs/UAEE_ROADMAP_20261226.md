@@ -106,3 +106,14 @@ Onboarding: docs/ONBOARDING_20261226.md. Tags: omnia-v0.5.5-95-final @
 2f250a2, omnia-v0.6-phase96 @ 052ee45. Newest bundle:
 omnia-backup-20261226-204552.bundle @ 052ee45 (4 refs). Chain now:
 ... -> 4cf35d7 (95R) -> 2f250a2 (95S) -> 052ee45 (96).
+
+## 6. UEI vision recorded [D]
+
+The maintainer's Universal Evidence Infrastructure vision
+(Evidence-State Calculus, Evidence Independence Theory, Bounded Proof
+of Non-Occurrence, Evidence Entropy, Proof-Carrying Action; UEP as R6)
+is recorded as a design document: docs/UEI_VISION_20261226.md, where
+every UEI element is labeled against current receipts. UEI is the
+long-horizon umbrella for R5/R6; it does not reorder R1-R4. All
+market/revenue/adoption framing in the vision is NOT_ESTABLISHED per
+section 2.
