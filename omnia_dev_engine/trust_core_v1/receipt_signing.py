@@ -61,10 +61,12 @@ class ReceiptSigner:
         if alg == ALG_ED25519:
             if not HAVE_ED25519 or self._ed is None:
                 return False
+            if len(sig) != 64:  # 94D FIX #2: wrong-length proof fails closed
+                return False
             try:
                 self._ed.verify_key.verify(msg, sig)
                 return True
-            except _BadSignatureError:
+            except (_BadSignatureError, ValueError):
                 return False
         if alg == ALG_HMAC:
             expected = hmac.new(self._hmac_key, msg, hashlib.sha256).digest()

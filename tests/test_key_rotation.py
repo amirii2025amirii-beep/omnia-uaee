@@ -135,7 +135,7 @@ class TestKeyRotation(unittest.TestCase):
 
             def verify(self, msg, sig):
                 want = pyhmac.new(self._seed, b"ed25519-sim:" + msg,
-                                  hashlib.sha256).digest()[:64]
+                                  hashlib.sha512).digest()
                 if not pyhmac.compare_digest(want, sig):
                     raise _Bad("bad sim signature")
 
@@ -149,7 +149,7 @@ class TestKeyRotation(unittest.TestCase):
                     pass
                 r = _R()
                 r.signature = pyhmac.new(self._seed, b"ed25519-sim:" + msg,
-                                         hashlib.sha256).digest()[:64]
+                                         hashlib.sha512).digest()
                 return r
 
         orig = (rs.HAVE_ED25519,
