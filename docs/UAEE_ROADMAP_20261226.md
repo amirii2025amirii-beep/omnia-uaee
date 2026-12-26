@@ -1,0 +1,95 @@
+# UAEE ROADMAP — from receipted evidence to a trust infrastructure
+
+Date: 2026-12-26. Maintainer: single-person project (OMNIA/UAEE
+on Termux/Android). Method: every claim carries an evidence tag -
+[D] designed/defensible, [I] implemented, [V] verified with a
+receipt (sha256 / git commit), [CV] checked against public web
+sources, [NA] not attempted. Nothing in this document claims
+market value; valuation is NOT_ESTABLISHED throughout.
+
+## 1. Receipted starting point (what exists today)
+
+- Evidence chain: 89,027 records on one device; manifests
+  hash-chained, append-only [V].
+- Provenance: 260 links over 130 CLAIM pairs, both recovery
+  roots; full live re-evaluation sweep SUPPORTED 260/260, zero
+  UNKNOWN / DISCOVERY_CHANGED [V] (receipts 174d2492...,
+  c2c61d39...).
+- Federation (Phase 95): two-node manifest exchange; node B
+  independently rebuilt the EVIDENCE_PACKAGE recovery manifest
+  and cross-validated 371/371 hashes against node A; zero
+  appended/upgraded/conflicts; conflict ledger written even at
+  zero lines [V] (receipts 5af4d4a7..., c4763284..., e3b0c442...;
+  commits 9803899, 4cf35d7).
+- Audit conditions 1-5: 5/5, condition 4 at complete-population
+  coverage [V].
+- Category U (retrofit historical evidence + UNKNOWN
+  preservation + out-of-platform verification): 0 full rivals,
+  2 partial (Apeiris, TrustGraph) [D defensible; upgrade path =
+  publication + independent falsification attempt].
+- Explicitly NOT_ESTABLISHED: worldwide uniqueness, largest
+  scale, external attestation, third-party audit, organizational
+  product, paying customers, recurring revenue, market-standard
+  adoption, valuation.
+
+## 2. Honesty boundaries (what current evidence does NOT prove)
+
+- The 94P sweep proves the verification chain is healthy; it
+  does not independently prove the historical truth of the
+  underlying claims (single source: historical_claim_ledger.tsv).
+- The competitive study is a same-day, single-maintainer web
+  study; every "none found" is [D] until independently
+  replicated.
+- Pending errata (deferred by maintainer decision): axis-8
+  "94M pending" wording in the competitive study; the 94P
+  single-source caveat above.
+- Architecture diagrams and multi-billion-dollar framing are
+  design aspirations, not receipts.
+
+## 3. Roadmap phases (each with a measurable exit gate)
+
+R1. Publication + falsification (Category U, [D] -> [V] or
+    revision). Exit: the Phase 94N study is public; at least one
+    independent searcher attempts to falsify category
+    membership; the claim is upgraded, revised, or withdrawn per
+    findings. Artifact: published study + independent report.
+R2. External attestation pilot [NA -> pilot]. Exit: one party
+    outside the project re-runs the public verification path
+    (rehash of manifests + 260-link evaluate()) on a copy of
+    the evidence and obtains the same 260/260 SUPPORTED;
+    attestation letter or signed report filed in
+    uaee_inventory.
+R3. Productization (Phase 96) [D -> I]. Exit: one-command setup
+    on a clean Termux/Android device; onboarding doc; the five
+    audit conditions re-run green by the setup itself; versioned
+    release tagged in git.
+R4. Federation beyond simulation (95b: three-node + a real
+    second device) [designed, deferred]. Exit: a manifest
+    produced on a physically separate device federates with
+    conflict-ledger semantics; at least one three-node conflict
+    scenario exercised in tests.
+R5. Independent benchmark of differentiators [research, NA].
+    Exit: at least one measurable axis (e.g., evidence-entropy
+    scoring, unknown-aware reasoning) evaluated against a
+    baseline system by a protocol published in advance.
+R6. Ecosystem / Universal Evidence Protocol [aspiration, NA].
+    Exit: a versioned interchange spec derived from the federal
+    manifest format, with one external implementation attempt.
+    Note: standard adoption and revenue remain NOT_ESTABLISHED
+    until third parties transact.
+
+## 4. Sequencing and dependency
+
+R3 (Phase 96) is the cheapest next step and unblocks R1/R2
+(publication needs a runnable artifact). R1 and R2 can run in
+parallel after R3. R4 depends on hardware access to a second
+device. R5/R6 are long-term and must not be claimed early.
+
+## 5. Receipt chain
+
+Chain today: ... -> 313d4d6 (94N) -> cf55beb (94O) -> 6ba68c2
+(94Q) -> 9803899 (95) -> 4cf35d7 (95R). Newest bundle:
+omnia-backup-20261226-203055.bundle @ 4cf35d7. Inventory
+receipts (0600): provenance_links_94M_20261226T200055.jsonl,
+evaluate_sweep_94P_20261226T201228.json, node_b_manifest_95_,
+federal_manifest_95_, conflict_ledger_95_ (20261226T202611).
