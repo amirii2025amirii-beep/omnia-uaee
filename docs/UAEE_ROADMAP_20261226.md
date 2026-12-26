@@ -146,3 +146,15 @@ Chain now: ... -> 052ee45 (96) -> 5db90bd (96E) -> 1c51eb2 (96b)
 -> 786db0f (96c) -> 7e23535 (R1) -> bbedc72 (R2). Newest bundle:
 omnia-backup-20261226-213226.bundle @ bbedc72 (4 refs incl. both
 tags).
+
+
+### 7.1 R2 tool-test executed on device (2026-12-26)
+
+verify_bundle.py was run on-device against the real federation
+manifest node_b_manifest_95_20261226T202611.jsonl (371 entries):
+MATCHED 371/371, all other counts zero, exit 0 (VERIFY_BUNDLE_DONE).
+Receipt: attestation_tooltest_20261227.json, 515 B, 0600, sha256
+bb6f7798ddb1a61815d6b01c39764048b940f1615d93118cfa68249739d0305a.
+This is a maintainer-run tool test, NOT independent attestation;
+the R2 exit gate (real third-party run on a copy of the evidence
+plus an attestation report filed in uaee_inventory) remains NOT met.
