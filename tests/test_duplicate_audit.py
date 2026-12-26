@@ -121,6 +121,18 @@ class TestDuplicateClassification(unittest.TestCase):
         self.assertEqual(out["duplicate_groups"], 1)
         self.assertEqual(out["duplicate_files"], 2)
 
+    def test_unhashed_dir_on_disk_not_missing(self):
+        d = _tmpdir()
+        os.makedirs(os.path.join(d, "tree"))
+        mm = _write_jsonl(d + "/m.jsonl", [
+            {"kind": "dir", "path": d + "/tree"},
+            _rec(d + "/gone.txt", 3, "aa")])
+        out = classify_duplicates(mm, check_disk=True)
+        self.assertEqual(out["dir_entries"], 1)
+        self.assertEqual(out["unhashed_entries"], 1)
+        self.assertEqual(out["missing_on_disk"],
+                         [d + "/gone.txt"])
+
     def test_unhashed_only_manifest_not_empty(self):
         d = _tmpdir()
         mm = _write_jsonl(d + "/m.jsonl", [

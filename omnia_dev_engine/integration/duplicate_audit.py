@@ -71,13 +71,18 @@ def classify_duplicates(manifest_path, check_disk=False):
     path_conflicts = sorted(
         p for p, shas in by_path.items() if len(shas) > 1)
     missing = []
+    dir_entries = 0
     if check_disk:
         for rec in entries:
-            if not os.path.isfile(rec["path"]):
+            if not rec.get("sha256") and \
+                    os.path.isdir(rec["path"]):
+                dir_entries += 1
+            elif not os.path.exists(rec["path"]):
                 missing.append(rec["path"])
     return {
         "files": len(entries),
         "unhashed_entries": len(unhashed),
+        "dir_entries": dir_entries,
         "duplicate_groups": len(groups),
         "duplicate_files": sum(g["count"] for g in groups),
         "wasted_bytes": sum(g["wasted_bytes"]
