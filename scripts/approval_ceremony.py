@@ -106,9 +106,20 @@ def _execute_once(rt: GovernedRuntime):
         risk_level="HIGH", executor_kind="SIMULATED", arguments={"x": 1})
 
 
-def _act2(authority: ApprovalAuthority, ask):
-    word = (ask("decision? (APPROVE / DENY / DECLINE): ")
-            or "").strip().upper()
+def _act2(authority: ApprovalAuthority, ask,
+          decision: str | None = None):
+    if decision is None:
+        raw = (ask("decision? [1=APPROVE 2=DENY 3=DECLINE]: ")
+               or "").strip().upper()
+        raw = raw.translate(str.maketrans(
+            "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9"
+            "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669",
+            "01234567890123456789"))
+        word = {"1": "APPROVE", "APPROVE": "APPROVE",
+                "2": "DENY", "DENY": "DENY",
+                "3": "DECLINE", "DECLINE": "DECLINE"}.get(raw, "")
+    else:
+        word = decision.strip().upper()
     if word == "DECLINE":
         return None
     if word not in ("APPROVE", "DENY"):
@@ -118,12 +129,16 @@ def _act2(authority: ApprovalAuthority, ask):
     print("CHALLENGE:", challenge)
     print("second terminal:")
     print("  python3 scripts/approval_sign.py", challenge)
-    answer = (ask("paste <alg>:<proof_hex> for challenge %s: "
-                  % challenge) or "").strip()
-    m = _PROOF_RE.match(answer)
-    if not m:
-        raise CeremonyError("ACT2_MALFORMED_PROOF")
-    return word, challenge, m.group(1), m.group(2)
+    for attempt in range(3):
+        answer = (ask("paste <alg>:<proof_hex> for challenge %s: "
+                      % challenge) or "").strip()
+        if answer.upper() == "DECLINE":
+            return None
+        m = _PROOF_RE.match(answer)
+        if m:
+            return word, challenge, m.group(1), m.group(2)
+        print("MALFORMED_PROOF, try %d of 3" % (attempt + 1))
+    raise CeremonyError("ACT2_MALFORMED_PROOF")
 
 
 def _act3_approved(rt: GovernedRuntime, authority: ApprovalAuthority,
@@ -179,7 +194,73 @@ def _finish_blocked(rt: GovernedRuntime, code: str) -> dict:
             "self_approval_refused": False}
 
 
-def run_ceremony(*, ask=input, key_path: str | None = None) -> dict:
+def _ceremony_db() -> str:
+    return os.path.join(_tmp_base(), "ceremony-94c-authority.sqlite3")
+
+
+def _proof_file() -> str:
+    return os.path.join(_tmp_base(), "last_proof.txt")
+
+
+def _start_ceremony(decision: str) -> dict:
+    db = _ceremony_db()
+    if os.path.exists(db):
+        os.remove(db)
+    approver_key = _approver_key(
+        os.environ.get("OMNIA_APPROVAL_KEY", "") or DEFAULT_KEY_PATH)
+    runtime_key = os.urandom(32)
+    _act1_lock(runtime_key)
+    authority = ApprovalAuthority(
+        db, ReceiptSigner(runtime_key), approver_key)
+    challenge = authority.issue_challenge(
+        cycle_id=CYCLE_ID, stage=STAGE, approver_id=APPROVER_ID)
+    pf = _proof_file()
+    print("CHALLENGE:", challenge)
+    print("STEP 2 - run in the SECOND terminal:")
+    print("  python3 scripts/approval_sign.py", challenge, ">", pf)
+    print("STEP 3 - then run HERE:")
+    print("  python3 scripts/approval_ceremony.py",
+          "--" + decision.lower(), "--proof-file", pf)
+    return {"status": "CHALLENGE_PENDING", "decision_id": "",
+            "self_approval_refused": False}
+
+
+def _finish_ceremony(decision: str, proof_path: str) -> dict:
+    db = _ceremony_db()
+    if not os.path.isfile(db):
+        raise CeremonyError("NO_PENDING_CEREMONY")
+    if not os.path.isfile(proof_path):
+        raise CeremonyError("PROOF_FILE_MISSING")
+    approver_key = _approver_key(
+        os.environ.get("OMNIA_APPROVAL_KEY", "") or DEFAULT_KEY_PATH)
+    runtime_key = os.urandom(32)
+    rt = _act1_lock(runtime_key)
+    authority = ApprovalAuthority(
+        db, ReceiptSigner(runtime_key), approver_key)
+    pend = authority.pending_challenges()
+    if not pend:
+        raise CeremonyError("NO_PENDING_CHALLENGE")
+    challenge = pend[-1]["challenge"]
+    with open(proof_path, "r") as fh:
+        answer = fh.read().strip()
+    m = _PROOF_RE.match(answer)
+    if not m:
+        raise CeremonyError("PROOF_FILE_MALFORMED")
+    verdict = "APPROVED" if decision == "APPROVE" else "DENIED"
+    try:
+        d = authority.submit_decision(
+            challenge=challenge, proof_alg=m.group(1), proof=m.group(2),
+            verdict=verdict)
+    except ApprovalError as exc:
+        print("PROOF_REJECTED_BY_AUTHORITY:", exc)
+        return _finish_blocked(rt, "PROOF_INVALID")
+    if decision == "APPROVE":
+        return _act3_approved(rt, authority, d)
+    return _act3_denied(rt, authority, d)
+
+
+def run_ceremony(*, ask=input, key_path: str | None = None,
+                 decision: str | None = None) -> dict:
     key_path = (key_path or os.environ.get("OMNIA_APPROVAL_KEY", "")
                 or DEFAULT_KEY_PATH)
     print("== OMNIA approval ceremony ==", CEREMONY_VERSION)
@@ -194,7 +275,7 @@ def run_ceremony(*, ask=input, key_path: str | None = None) -> dict:
             os.path.join(tmp, "authority.sqlite3"),
             ReceiptSigner(runtime_key), approver_key)
         try:
-            act2 = _act2(authority, ask)
+            act2 = _act2(authority, ask, decision)
             if act2 is None:
                 return _finish_blocked(rt, "DECLINED")
             word, challenge, alg, proof = act2
@@ -215,13 +296,28 @@ def run_ceremony(*, ask=input, key_path: str | None = None) -> dict:
 
 
 def main() -> int:
+    argv = sys.argv[1:]
+    decision = None
+    if "--approve" in argv:
+        decision = "APPROVE"
+    elif "--deny" in argv:
+        decision = "DENY"
+    if decision is None:
+        print("usage: approval_ceremony.py --approve|--deny "
+              "[--proof-file PATH]")
+        return 2
     try:
-        result = run_ceremony()
+        if "--proof-file" in argv:
+            result = _finish_ceremony(
+                decision, argv[argv.index("--proof-file") + 1])
+        else:
+            result = _start_ceremony(decision)
     except CeremonyError as exc:
         print("CEREMONY_94C_ABORTED:", exc.args[0])
         return 2
     print("CEREMONY_RESULT:", result["status"])
-    return 0 if result["status"] == "APPROVED_EXECUTED" else 1
+    return 0 if result["status"] in ("APPROVED_EXECUTED",
+                                    "CHALLENGE_PENDING") else 1
 
 
 if __name__ == "__main__":
