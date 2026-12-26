@@ -158,3 +158,23 @@ UNKNOWN->...->AUDITED, receipts, allowlist, governance report).
 3. Phase 95 — federation of evidence across devices.
 4. Phase 96 — generation; phase 97 — multi-agent demo.
 5. Independent third-party verification of this repository.
+## 10. Errata (2026-12-26, appended after commit 53c4f0d)
+
+1. LIVE3 receipt received: duplicate_report_20261226T153046.json
+   (missing_on_disk=[], dir_entries=20, unhashed_entries=20,
+   files=89027, duplicate_groups=4072, path_conflicts=[]). The
+   corrected-policy claim in commit 836919d's message is now
+   VERIFIED, not intended. Section 9 item 1 is closed.
+2. Anchor recount: the figure "32 anchors" in sections 4 and 8 is
+   UNTRACED (bash history, uaee_historical_recovery and filesystem
+   search all exhausted 2026-12-26; no artifact defines it). Anchor
+   sets were redefined mechanically from historical_claim_ledger.tsv
+   (sha256 cd201f566defa6c66e91fa0788e950de6a6c76b788af17dfc82911b7f19597da,
+   1338 rows; hash matches the D-CLAIM-LEDGER-001 discovery link):
+   A every distinct file = 68; B files with >=1 CLAIM row = 43;
+   C files with >=1 VERIFIED/SUPPORTED row = 36; D CLAIM or
+   DISCOVERY = 59. Receipt: ~/uaee_inventory/
+   anchor_definitions_20261226T191924.json (sha256
+   d02885902efeaa03aa3d42ab68d77c4fc92ca6ff398d59e167449052f1464cee),
+   append-only. Primary set: B (43). Provenance population target is
+   43 anchors, 2 linked so far.

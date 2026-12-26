@@ -244,3 +244,22 @@ substrate with fail-closed epistemics, already executed end-to-end on
 real data at 89k-file scale, with five receipted commits and a
 rehashable audit trail — plus a candid NOT_ESTABLISHED list. Any party
 can verify every row of section 3 from the repository alone.
+## 10. Errata (2026-12-26, appended after commit b3a78c1)
+
+1. Section 3 row "Historical claim anchors under manifest: 32
+   anchors" and section 8 "2 of 32 historical claim anchors": the 32
+   is UNTRACED (no script, receipt or data artifact defines it;
+   origin searches exhausted 2026-12-26). Mechanical recount from
+   historical_claim_ledger.tsv (sha256
+   cd201f566defa6c66e91fa0788e950de6a6c76b788af17dfc82911b7f19597da,
+   1338 rows; hash matches the existing D-CLAIM-LEDGER-001 discovery
+   link): A=68 all distinct files, B=43 claim files, C=36
+   verified/supported files, D=59 claim+discovery files. Receipt:
+   ~/uaee_inventory/anchor_definitions_20261226T191924.json (sha256
+   d02885902efeaa03aa3d42ab68d77c4fc92ca6ff398d59e167449052f1464cee).
+   Primary set: B (43). Until population completes, read the
+   ledger-population figure as "2 of 43".
+2. Condition 5 now has a second receipt:
+   duplicate_report_20261226T153046.json (missing_on_disk=[],
+   dir_entries=20, unhashed_entries=20), verifying the
+   corrected-policy claim in commit 836919d's message.
