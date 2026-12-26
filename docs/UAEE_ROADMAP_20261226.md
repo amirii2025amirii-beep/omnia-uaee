@@ -117,3 +117,32 @@ every UEI element is labeled against current receipts. UEI is the
 long-horizon umbrella for R5/R6; it does not reorder R1-R4. All
 market/revenue/adoption framing in the vision is NOT_ESTABLISHED per
 section 2.
+
+## 7. R1/R2 status update (2026-12-26)
+
+R1 artifact committed: docs/UAEE_CATEGORY_U_PUBLICATION_20261226.md
+(4,814 B, sha256
+4291c7baf6a23b8361f6382e2d4dce6fd81e8318c1fd2d3e6f2102c5999f20b3)
+- public falsification brief for the Category U claim: definition,
+count 0 full / 2 partial members as of 2026-12-26, honest limits,
+5-clause falsification protocol including definition-challenge and
+symmetry clauses. Commit 7e23535. R1 exit gate is NOT yet met:
+actual publication in a public venue plus at least one independent
+falsification attempt remain outstanding.
+
+R2 tool committed: verify_bundle.py (4,747 B, sha256
+8efb192eeef2d3ca7dfe7149a68b19b3f93294a4ea0f69882e825518815212ba)
+plus tests/test_verify_bundle.py (3,632 B, sha256
+51488965768533f8e2155be613863e1fe1800d079c20d1467c13cc937e8bcbb3)
+- engine-free, stdlib-only rehash verifier: fail-closed exit
+codes, root relocation for third-party copies, null-sha preserved
+as UNVERIFIABLE, 0600 JSON receipt; 6 new tests (engine builds
+manifests, outsider verifies), 6 passed on-device. Commit bbedc72.
+R2 exit gate is NOT yet met: a real third-party run on a copy of
+the evidence plus an attestation report filed in uaee_inventory
+remain outstanding.
+
+Chain now: ... -> 052ee45 (96) -> 5db90bd (96E) -> 1c51eb2 (96b)
+-> 786db0f (96c) -> 7e23535 (R1) -> bbedc72 (R2). Newest bundle:
+omnia-backup-20261226-213226.bundle @ bbedc72 (4 refs incl. both
+tags).
