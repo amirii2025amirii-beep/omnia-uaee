@@ -270,3 +270,13 @@ can verify every row of section 3 from the repository alone.
    independent verifier for its own corpus. UAEE keeps the
    distinction on historical retrofit evidence. Full study:
    docs/COMPETITIVE_STUDY_UAEE_20261226.md (Phase 94N).
+4. Provenance population complete (Phase 94M): 130 CLAIM
+   pairs linked, 260 links across both recovery roots;
+   source of every link is historical_claim_ledger.tsv
+   (EVIDENCE, in-manifest). Receipt:
+   ~/uaee_inventory/provenance_links_94M_20261226T200055.jsonl
+   (sha256 174d2492ee4ef43de0cd99cd344ace8dc6a597c73a379d0799b34236f731af1f,
+   260 lines, mode 0600). Sample live evaluate() on 3 ids:
+   SUPPORTED 3/3. Section 8's "2 of 32" and errata item 1's
+   "2 of 43" are superseded: population is 260 links over
+   130 pairs, fully receipted.

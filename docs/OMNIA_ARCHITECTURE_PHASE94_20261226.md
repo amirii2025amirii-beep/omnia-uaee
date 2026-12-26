@@ -188,3 +188,15 @@ UNKNOWN->...->AUDITED, receipts, allowlist, governance report).
    out-of-platform rehash to historical forensic evidence,
    which Apeiris does not do. Full study:
    docs/COMPETITIVE_STUDY_UAEE_20261226.md (Phase 94N).
+4. Provenance population complete (Phase 94M): all 130
+   (snapshot, file) CLAIM pairs were linked via
+   ProvenanceLedger.link() - 260 links total, both recovery
+   roots (primary uaee-project; EVIDENCE_PACKAGE duplicate
+   records). Source of every link is
+   historical_claim_ledger.tsv (classified EVIDENCE,
+   in-manifest). Receipt:
+   ~/uaee_inventory/provenance_links_94M_20261226T200055.jsonl
+   (sha256 174d2492ee4ef43de0cd99cd344ace8dc6a597c73a379d0799b34236f731af1f,
+   260 lines, mode 0600, append-only). Sample live evaluate()
+   on 3 ids (first/middle/last): SUPPORTED 3/3. Item 2's
+   "2 linked so far" is superseded by this receipt.
