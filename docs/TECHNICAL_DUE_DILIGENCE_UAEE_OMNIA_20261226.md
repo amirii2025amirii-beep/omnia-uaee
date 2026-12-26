@@ -280,3 +280,10 @@ can verify every row of section 3 from the repository alone.
    SUPPORTED 3/3. Section 8's "2 of 32" and errata item 1's
    "2 of 43" are superseded: population is 260 links over
    130 pairs, fully receipted.
+5. Full live re-evaluation sweep (Phase 94P): all 260 links
+   SUPPORTED 260/260 (zero UNKNOWN, zero DISCOVERY_CHANGED).
+   Receipt: evaluate_sweep_94P_20261226T201228.json (sha256
+   c2c61d39bdd724fdb3e09ad163714eaf27f9e2e41bc7a0c3a2fe422feae2a965,
+   313 B, 0600), pre-gated against the 94M links file
+   (174d2492...). Condition 4 evidence is now
+   complete-population.

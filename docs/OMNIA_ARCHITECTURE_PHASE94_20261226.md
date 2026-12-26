@@ -200,3 +200,11 @@ UNKNOWN->...->AUDITED, receipts, allowlist, governance report).
    260 lines, mode 0600, append-only). Sample live evaluate()
    on 3 ids (first/middle/last): SUPPORTED 3/3. Item 2's
    "2 linked so far" is superseded by this receipt.
+5. Full live re-evaluation sweep (Phase 94P): all 260 links
+   evaluated - SUPPORTED 260/260, zero UNKNOWN, zero
+   DISCOVERY_CHANGED. Receipt:
+   ~/uaee_inventory/evaluate_sweep_94P_20261226T201228.json
+   (sha256 c2c61d39bdd724fdb3e09ad163714eaf27f9e2e41bc7a0c3a2fe422feae2a965,
+   313 B, mode 0600), pre-gated against the 94M links file
+   (174d2492...). Condition 4 coverage is now
+   complete-population, not sample-based.
