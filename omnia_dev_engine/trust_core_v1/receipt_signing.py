@@ -36,10 +36,13 @@ class ReceiptSigner:
     def __init__(self, key: bytes | None = None) -> None:
         self._key = key if key is not None else _load_or_create_key()
         self.alg = ALG_ED25519 if (HAVE_ED25519 and len(self._key) == 32) else ALG_HMAC
-        if self.alg == ALG_ED25519:
+        # 94D FIX: derive BOTH key schedules eagerly so verify() works for
+        # every alg tag regardless of the primary alg (legacy HMAC receipts
+        # must stay verifiable after an Ed25519 migration).
+        self._hmac_key = hashlib.sha256(b"omnia-hmac-expand:" + self._key).digest()
+        self._ed = None
+        if HAVE_ED25519 and len(self._key) == 32:
             self._ed = _NaclSigningKey(self._key)
-        else:
-            self._hmac_key = hashlib.sha256(b"omnia-hmac-expand:" + self._key).digest()
 
     def sign(self, message: str) -> tuple[str, str]:
         msg = message.encode("utf-8")
@@ -56,7 +59,7 @@ class ReceiptSigner:
         except ValueError:
             return False
         if alg == ALG_ED25519:
-            if not HAVE_ED25519:
+            if not HAVE_ED25519 or self._ed is None:
                 return False
             try:
                 self._ed.verify_key.verify(msg, sig)
