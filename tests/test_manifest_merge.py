@@ -10,7 +10,8 @@ sys.path.insert(0, "/tmp/omnia")
 from omnia_dev_engine.integration.evidence_bridge import (
     EvidenceBridge, STATUS_SUPPORTED, STATUS_UNKNOWN)
 from omnia_dev_engine.integration.manifest_merge import (
-    ManifestMergeError, merge_manifests)
+    ManifestMergeError, merge_manifests,
+    merge_manifests_v2)
 
 
 def _tmpdir():
@@ -131,6 +132,76 @@ class TestBridgeInterop(unittest.TestCase):
         rec = EvidenceBridge(base).verify(ev)
         self.assertEqual(rec["status"], STATUS_UNKNOWN)
         self.assertFalse(rec["hash_match"])
+
+
+class TestManifestMergeV2(unittest.TestCase):
+    def test_v2_appends_new_paths(self):
+        d = _tmpdir()
+        base = _write_jsonl(d + "/base.jsonl", [
+            {"kind": "file", "path": "/a", "size": 1,
+             "sha256": "aa"},
+        ])
+        g1 = _write_jsonl(d + "/g1.jsonl", [
+            {"path": "/a", "size": 1, "sha256": "aa"},
+            {"path": "/new", "size": 2, "sha256": "cc",
+             "note": "94G2 backfill"},
+        ])
+        out = d + "/merged.jsonl"
+        stats = merge_manifests_v2(base, [g1], out)
+        self.assertEqual(stats["entries"], 2)
+        self.assertEqual(stats["appended"], 1)
+        self.assertEqual(stats["upgraded"], 0)
+        self.assertEqual(stats["conflicts"], [])
+        recs = [json.loads(l) for l in open(out) if l.strip()]
+        self.assertEqual(recs[1]["path"], "/new")
+        self.assertEqual(recs[1]["sha256"], "cc")
+
+    def test_v2_upgrade_and_append(self):
+        d = _tmpdir()
+        base = _write_jsonl(d + "/base.jsonl", [
+            {"kind": "file", "path": "/big", "size": 9,
+             "sha256": None},
+        ])
+        g1 = _write_jsonl(d + "/g1.jsonl", [
+            {"path": "/big", "size": 9, "sha256": "bb"},
+            {"path": "/new", "size": 2, "sha256": "cc"},
+        ])
+        stats = merge_manifests_v2(base, [g1])
+        self.assertEqual(stats["upgraded"], 1)
+        self.assertEqual(stats["appended"], 1)
+        self.assertEqual(stats["conflicts"], [])
+
+    def test_v2_conflict_reported_no_downgrade(self):
+        d = _tmpdir()
+        base = _write_jsonl(d + "/base.jsonl", [
+            {"kind": "file", "path": "/a", "size": 1,
+             "sha256": "aa"},
+        ])
+        g1 = _write_jsonl(d + "/g1.jsonl", [
+            {"path": "/a", "size": 1, "sha256": "bb"},
+        ])
+        stats = merge_manifests_v2(base, [g1])
+        self.assertEqual(stats["conflicts"], ["/a"])
+        self.assertEqual(stats["appended"], 0)
+
+    def test_v2_appended_feeds_bridge(self):
+        d = _tmpdir()
+        ev = os.path.join(d, "new.txt")
+        open(ev, "w").write("Y" * 50)
+        import hashlib
+        h = hashlib.sha256(open(ev, "rb").read()).hexdigest()
+        base = _write_jsonl(d + "/base.jsonl", [
+            {"kind": "file", "path": "/other", "size": 1,
+             "sha256": "aa"},
+        ])
+        g1 = _write_jsonl(d + "/g1.jsonl", [
+            {"path": ev, "size": 50, "sha256": h},
+        ])
+        out = d + "/merged.jsonl"
+        merge_manifests_v2(base, [g1], out)
+        rec = EvidenceBridge(out).verify(ev)
+        self.assertEqual(rec["status"], STATUS_SUPPORTED)
+        self.assertTrue(rec["hash_match"])
 
 
 if __name__ == "__main__":
