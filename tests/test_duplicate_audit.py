@@ -110,6 +110,33 @@ class TestDuplicateClassification(unittest.TestCase):
         out = classify_duplicates(mm)
         self.assertEqual(out["wasted_bytes"],
                          10 + 4 + 4)
+    def test_unhashed_entries_counted_not_classified(self):
+        d = _tmpdir()
+        mm = _write_jsonl(d + "/m.jsonl", [
+            {"kind": "dir", "path": "/tree"},
+            _rec("/a", 10, "aa"), _rec("/a2", 10, "aa")])
+        out = classify_duplicates(mm)
+        self.assertEqual(out["unhashed_entries"], 1)
+        self.assertEqual(out["files"], 3)
+        self.assertEqual(out["duplicate_groups"], 1)
+        self.assertEqual(out["duplicate_files"], 2)
+
+    def test_unhashed_only_manifest_not_empty(self):
+        d = _tmpdir()
+        mm = _write_jsonl(d + "/m.jsonl", [
+            {"kind": "dir", "path": "/d"}])
+        out = classify_duplicates(mm)
+        self.assertEqual(out["files"], 1)
+        self.assertEqual(out["unhashed_entries"], 1)
+        self.assertEqual(out["duplicate_groups"], 0)
+
+    def test_dict_without_path_still_fails_closed(self):
+        d = _tmpdir()
+        open(d + "/m.jsonl", "w").write('{"size": 3}\n')
+        with self.assertRaises(DuplicateAuditError) as ctx:
+            classify_duplicates(d + "/m.jsonl")
+        self.assertEqual(ctx.exception.args[0],
+                         "MANIFEST_ENTRY_BAD:1")
 
 
 if __name__ == "__main__":

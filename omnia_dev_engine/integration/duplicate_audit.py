@@ -12,9 +12,12 @@ class DuplicateAuditError(Exception):
 
 
 def _load_entries(manifest_path):
+    """Fail-closed loader. A record with a path but no sha256 is
+    NOT corruption: it is an undigested record. It is counted
+    (unhashed) and never classified, per UAEE policy."""
     if not os.path.isfile(manifest_path):
         raise DuplicateAuditError("MANIFEST_MISSING")
-    entries = []
+    hashed, unhashed = [], []
     with open(manifest_path, "r", encoding="utf-8") as fh:
         for lineno, line in enumerate(fh, 1):
             line = line.strip()
@@ -25,22 +28,24 @@ def _load_entries(manifest_path):
             except ValueError:
                 raise DuplicateAuditError(
                     "MANIFEST_BAD_JSON:%d" % lineno)
-            if not isinstance(rec, dict) or \
-                    not rec.get("path") or \
-                    not rec.get("sha256"):
+            if not isinstance(rec, dict) or not rec.get("path"):
                 raise DuplicateAuditError(
                     "MANIFEST_ENTRY_BAD:%d" % lineno)
-            entries.append(rec)
-    if not entries:
+            if not rec.get("sha256"):
+                unhashed.append(rec)
+            else:
+                hashed.append(rec)
+    if not hashed and not unhashed:
         raise DuplicateAuditError("MANIFEST_EMPTY")
-    return entries
+    return hashed, unhashed
 
 
 def classify_duplicates(manifest_path, check_disk=False):
-    entries = _load_entries(manifest_path)
+    hashed, unhashed = _load_entries(manifest_path)
+    entries = hashed + unhashed
     by_sha = {}
     empty_files = 0
-    for rec in entries:
+    for rec in hashed:
         if rec.get("size") == 0:
             empty_files += 1
             continue
@@ -60,7 +65,7 @@ def classify_duplicates(manifest_path, check_disk=False):
             "policy": "RECORD_DUPLICATION_ONLY",
         })
     by_path = {}
-    for rec in entries:
+    for rec in hashed:
         by_path.setdefault(rec["path"], set()).add(
             rec["sha256"])
     path_conflicts = sorted(
@@ -72,6 +77,7 @@ def classify_duplicates(manifest_path, check_disk=False):
                 missing.append(rec["path"])
     return {
         "files": len(entries),
+        "unhashed_entries": len(unhashed),
         "duplicate_groups": len(groups),
         "duplicate_files": sum(g["count"] for g in groups),
         "wasted_bytes": sum(g["wasted_bytes"]
