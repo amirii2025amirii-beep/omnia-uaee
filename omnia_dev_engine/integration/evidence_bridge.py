@@ -24,6 +24,11 @@ CLASS_THIRD_PARTY = "EXCLUDED_THIRD_PARTY"
 EXCLUDED_SENSITIVE_MARKERS = (
     "uaee_btc", "btc_address_research", "wallet_candidates",
     "uaee_sensitive", "bluewallet", "/.ssh/", "wallet_report",
+    # 94G3 policy extension (human-approved): non-UAEE top-level
+    # BTC/wallet/tool names are hashed for coverage but stay
+    # excluded from live hashing and SHARED_EVIDENCE.
+    "capture_evidence", "save_audit", "check.sh", "chk.py",
+    "complete_repos.txt", "repos_list.txt",
 )
 EXCLUDED_THIRD_PARTY_DIRS = ("uaee-wallet-research",)
 
