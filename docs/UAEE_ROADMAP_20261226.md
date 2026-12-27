@@ -189,3 +189,15 @@ disruption; compatibility test + reversibility); the preservation /
 compatibility / evolution distinction; the compatibility gate =
 full pytest + setup demo + verify_bundle 371/371 + receipt chain
 before any change reaches master. No existing file or code changed.
+
+
+## 11. R1 publication receipt (forum post)
+
+The Category U falsification claim was published publicly by the
+maintainer on 2026-12-27: reddit r/LocalLLM, post 1yuzm8m
+(https://www.reddit.com/r/LocalLLM/comments/1yuzm8m/claim_for_public_falsification_category_u/).
+Content: claim (a)+(b)+(c), zero full / two partial members, explicit
+study limits, four falsification routes, symmetry clause, repo link.
+Honesty: this is a publication receipt, NOT independent validation;
+the R2 independent-attestation gate remains open. Venue recorded as
+posted (r/LocalLLM, not r/LocalLLaMA).
