@@ -201,3 +201,18 @@ study limits, four falsification routes, symmetry clause, repo link.
 Honesty: this is a publication receipt, NOT independent validation;
 the R2 independent-attestation gate remains open. Venue recorded as
 posted (r/LocalLLM, not r/LocalLLaMA).
+
+
+## 12. Phase 98 step 1 complete: repair agent demo receipt
+
+First full assisted self-repair cycle executed on-device (2026-12-27):
+injected failure + buggy target in an ISOLATED worktree only; proposed
+patch 8612e68a (single logical line, tools/demo_repair_target.py only);
+repair_loop.py ran DETECT -> ISOLATE -> PROPOSE -> TEST -> RECEIPT ->
+HUMAN GATE: target test green, FULL suite green (871 passed, 13
+subtests, 1:48), receipt repair_receipt_20261227-224912.json (0600,
+~/uaee_inventory), verdict PROPOSED_PENDING_HUMAN_GATE; maintainer
+reviewed diff + receipt and approved adoption. The fixed module and its
+test reach master via this gate-compliant step. Honesty: assisted
+scenario - the proposer is external, the human gate remains; this does
+NOT claim autonomous self-repair, and R2 remains open.
