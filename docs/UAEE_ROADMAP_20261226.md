@@ -178,3 +178,14 @@ docs/OMNIA_PRODUCT_ARCHITECTURE_20261226.md: nothing removed, nothing
 weakened, additions only as complementary layers, previous architecture
 preserved as base/history, every change traceable-versioned-reversible
 via git history + receipt chain + bundles.
+
+
+## 10. Backward compatibility and preservation policy locked
+
+docs/OMNIA_BACKWARD_COMPATIBILITY_AND_PRESERVATION_POLICY.md recorded:
+seven rules (preserve modules; no unauthorized dependency changes;
+preserve behaviors; API compatibility; additive layers only; no
+disruption; compatibility test + reversibility); the preservation /
+compatibility / evolution distinction; the compatibility gate =
+full pytest + setup demo + verify_bundle 371/371 + receipt chain
+before any change reaches master. No existing file or code changed.
