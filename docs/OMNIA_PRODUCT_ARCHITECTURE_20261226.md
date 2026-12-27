@@ -85,3 +85,24 @@ receipted work today.
 - The vision does not reorder R1-R4: R1 publication (public repo +
   forum post) and R2 independent attestation remain the open gates;
   the 95b / phase 97 queue is unchanged.
+
+
+## 8. Architecture evolution governance (locked, 2026-12-26)
+
+The product architecture evolves append-only under five locked rules:
+
+1. No existing layer, subsystem, capability, principle, definition, or
+   architecture decision is ever removed.
+2. No existing section is rewritten or weakened because of a new
+   design.
+3. New capabilities enter only as complementary layers, subsystems, or
+   mechanisms.
+4. The previous architecture is preserved as the base and the design
+   history.
+5. Every change is traceable, versioned, and reversible: git history,
+   the receipt chain, and the bundle backups are the mechanisms.
+
+Consequence: this document and docs/UEI_VISION_20261226.md are
+append-only records. Superseded statements stay in place with their
+original status labels; later sections may only reference or narrow
+them explicitly, never silently overwrite them.

@@ -169,3 +169,12 @@ docs/OMNIA_PRODUCT_ARCHITECTURE_20261226.md: fifteen subsystems mapped
 against current receipts; Trust Core chain and evidence/provenance/
 federation/verifier items [I]; everything else [D]; P0-P9 staging with
 only P0 receipted today. It does not reorder R1-R4.
+
+
+## 9. Architecture evolution governance locked
+
+Five append-only rules recorded as section 8 of
+docs/OMNIA_PRODUCT_ARCHITECTURE_20261226.md: nothing removed, nothing
+weakened, additions only as complementary layers, previous architecture
+preserved as base/history, every change traceable-versioned-reversible
+via git history + receipt chain + bundles.
