@@ -158,3 +158,14 @@ bb6f7798ddb1a61815d6b01c39764048b940f1615d93118cfa68249739d0305a.
 This is a maintainer-run tool test, NOT independent attestation;
 the R2 exit gate (real third-party run on a copy of the evidence
 plus an attestation report filed in uaee_inventory) remains NOT met.
+
+
+## 8. OMNIA product architecture recorded [D]
+
+The maintainer's full product architecture ("OMNIA - Autonomous
+Evolution Intelligence", attribution: Amir Amiri, Independent Security
+Researcher) is recorded in
+docs/OMNIA_PRODUCT_ARCHITECTURE_20261226.md: fifteen subsystems mapped
+against current receipts; Trust Core chain and evidence/provenance/
+federation/verifier items [I]; everything else [D]; P0-P9 staging with
+only P0 receipted today. It does not reorder R1-R4.
