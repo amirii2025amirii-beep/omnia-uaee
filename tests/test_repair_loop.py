@@ -18,10 +18,14 @@ def repo(tmp_path):
     (r / "tests").mkdir()
     (r / "tests" / "test_demo.py").write_text(
         "from tools.demo import add\n\ndef test_add():\n    assert add(1, 1) == 2\n")
+    # identity MUST be passed explicitly: the device may have no global
+    # git identity, and an unborn HEAD breaks `git worktree add HEAD`
     e = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
              GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
-    sh(["git", "init", "-q"], r); sh(["git", "add", "-A"], r)
-    sh(["git", "commit", "-qm", "base"], r)
+    sh(["git", "init", "-q"], r, e); sh(["git", "add", "-A"], r, e)
+    sh(["git", "commit", "-qm", "base"], r, e)
+    assert sh(["git", "rev-parse", "--verify", "HEAD"], r, e).returncode == 0, \
+        "fixture base commit missing (unborn HEAD)"
     return r
 
 def run_loop(repo, patch_text, env_extra, target="tests/test_demo.py"):
