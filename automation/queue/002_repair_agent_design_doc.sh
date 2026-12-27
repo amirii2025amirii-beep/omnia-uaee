@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# 002: record the Phase 98 Repair Agent design doc (new file, checksum-guarded)
+# 002 (rev 2, self-contained): record the Phase 98 Repair Agent design doc.
+# Lesson 94N-fix: queue scripts must embed their constants; no reliance
+# on generator-shell variables. Checksum-guarded, fail-closed, idempotent.
 F="docs/OMNIA_REPAIR_AGENT_DESIGN_20261227.md"
+DOC_SHA="b833374f81ed800c46e047a1e7d93539a6b2327cac3cd9a8c038150dd9beb99e"
 if [ -f "$F" ]; then echo "002_ALREADY_PRESENT"; exit 0; fi
 cat > "$F.new" <<'INNER_EOF'
 # OMNIA Repair Agent - design (Phase 98, 2026-12-27)
