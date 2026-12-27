@@ -216,3 +216,20 @@ reviewed diff + receipt and approved adoption. The fixed module and its
 test reach master via this gate-compliant step. Honesty: assisted
 scenario - the proposer is external, the human gate remains; this does
 NOT claim autonomous self-repair, and R2 remains open.
+
+
+## 13. Phase 98 step 2 demo: Test-Writer draft receipt
+
+tools/test_writer.py (07b7d6f1) executed on-device (2026-12-27, ts
+23:14:46) against tools/demo_repair_target.py (893b21d4) with an
+exact-path allow-list scope; verdict DRAFT_PENDING_HUMAN_REVIEW; the
+draft (tests/test_demo_repair_target_draft.py) proposed one snapshot
+test: stable_id("sample_input_0") == "omnia-07ed393a17f3".
+Fail-closed checks observed live: a directory-form scope was REJECTED
+out_of_scope with exit 2 and no artifacts. Maintainer gate: diff
+reviewed; the snapshot case is merged into the adopted test file by
+this step; the draft itself is NOT committed (draft-only +
+no-overwrite contract honored). Honesty: the Test-Writer drafts tests,
+it does not claim coverage or correctness; adoption is a maintainer
+decision. Bootstrap ladder step 2 demo complete; step 2 remains
+assisted and R2 stays open.
