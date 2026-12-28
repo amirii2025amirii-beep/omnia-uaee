@@ -305,3 +305,36 @@ path and the OMNIA_SIGNING_KEY env override are UNCHANGED (BCP), the
 an untracked key trustworthy across environments - cross-environment
 trust still requires the explicit keyring (--init / --adopt-from /
 --rotate); R2 stays open.
+
+
+## 18. Receipt: Phase 100 - Intent Ledger (the gated GOALS.json ledger)
+
+Phase 100 shipped via the ladder discipline (design -> implementation
+-> receipt; maintainer gate CLEARED 2026-12-28). Design doc:
+docs/OMNIA_INTENT_LEDGER_DESIGN_20261228.md (c82b3d62, queue step 033,
+device commit d66f134). Implementation: NEW module
+omnia_dev_engine/trust_core_v1/intent_ledger.py (39b8cff0) - an
+append-only, hash-chained, ReceiptSigner-signed GOALS.json ledger
+(default ~/.omnia/GOALS.json, 0600 enforced fail-closed) with the
+fail-closed status machine PROPOSED -> APPROVED -> DELEGATED ->
+ACHIEVED | BLOCKED, REJECTED/REVOKED terminal gates, the
+no-self-service rule (a system-proposed intent can never be moved by
+the system author: INTENT_SELF_TRANSITION_FAIL), an explicit
+transition table, and verify() that recomputes the chain and every
+signature and fails closed on the first broken link. Behavioral
+tests: tests/test_intent_ledger.py (0a962435, 8 tests). Device results
+(2026-12-28): 034_APPLIED at commit 1b37f0c; 8/8 intent-ledger tests
+green; FULL SUITE 907 passed + 13 subtests (899+13 before; +8 new);
+governance_audit AUDIT_OK; backup omnia-backup-20261228-183053.bundle.
+No existing module was modified (additive, BCP-safe); the 94D/94E and
+signing-policy contracts are untouched. Incident recorded honestly:
+an intermediate commit (0dd3e5e) briefly carried queue scripts whose
+checksum constants had been zeroed by the sandbox tamper test and not
+regenerated; the on-device checksum gate rejected it exactly as
+designed (033_CHECKSUM_FAIL_NO_MV, no file, no APPLIED entry) and the
+correction landed signed at 6da796a. Lesson recorded: a tamper test
+ends only with a VERIFIED regeneration of the constants before any
+commit. Honesty: v1 records sovereign intent only - GOALS.json is not
+yet wired into any engine loop; delegation automation is gated future
+work; no default ledger file is created until first use; R2 stays
+open.
