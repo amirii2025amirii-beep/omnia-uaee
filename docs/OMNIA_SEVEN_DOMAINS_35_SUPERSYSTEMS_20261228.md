@@ -116,7 +116,7 @@ keyring). 13 Autonomous Software Foundry = bootstrap ladder LIVE-CORE.
 31 Self-Evolution = governance auditor + debt ledger LIVE. 33 Universal
 Memory = APPLIED ledger + append-only ROADMAP SEED. 21 Intent-to-Reality
 = spec/outline SEED. 22 Autonomous Agent Civilization = 4-agent
-draft-only ladder SEED. All others: NOT STARTED. No claim beyond this
+draft-only ladder SEED. All others: NOT STARTED, with ONE documented exception: 23 Universal Execution Fabric is LIVE per the Architecture Reconciliation Matrix (row L6), ratified by the maintainer decision in docs/OMNIA_L15_OWNERSHIP_DECISION_20261228.md (2026-12-28, queue step 040). This amendment resolves the LIVE-vs-NOT-STARTED tension recorded there as UNRESOLVED. No claim beyond this
 paragraph.
 
 ## 6. The success criterion (recorded verbatim; falsifiable)
