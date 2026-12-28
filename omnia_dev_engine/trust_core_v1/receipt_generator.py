@@ -11,6 +11,55 @@ from omnia_dev_engine.trust_core_v1.universal_data_model import (
     canonical_digest,
 )
 
+# Phase 101 - Proof-Carrying Receipts (design:
+# docs/OMNIA_PROOF_CARRYING_RECEIPTS_DESIGN_20261228.md). Per-claim
+# epistemic status, fail-closed. The receipt digest already covers the
+# claims list, so the field is protected by the existing content_hash.
+EPISTEMIC_STATUSES = ("OBSERVED", "INFERRED", "UNKNOWN")
+
+
+class ProofCarryingReceiptError(ValueError):
+    """Fail-closed per-claim epistemic-status violation (reason in args[0])."""
+
+
+def _validate_claim_epistemics(
+    claim_list: list[dict[str, Any]],
+    evidence_list: list[dict[str, Any]],
+) -> None:
+    """Fail-closed rules v1 (design section 3).
+
+    - only the three literals are accepted (case-sensitive);
+    - OBSERVED needs at least one evidence_id linked in THIS receipt;
+    - INFERRED needs a non-empty derivation note;
+    - a missing epistemic_status means UNKNOWN (backward compatible).
+    """
+    evidence_ids = {
+        str(e.get("evidence_id", ""))
+        for e in evidence_list
+        if e.get("evidence_id")
+    }
+    for claim in claim_list:
+        status = claim.get("epistemic_status", "UNKNOWN")
+        if status not in EPISTEMIC_STATUSES:
+            raise ProofCarryingReceiptError(
+                "PROOF_CARRYING_BAD_STATUS:%s" % (status,))
+        if status == "UNKNOWN":
+            continue
+        linked = {str(eid) for eid in (claim.get("evidence_ids") or ())}
+        if claim.get("evidence_id"):
+            linked.add(str(claim["evidence_id"]))
+        if status == "OBSERVED":
+            if not linked or not (linked & evidence_ids):
+                raise ProofCarryingReceiptError(
+                    "PROOF_CARRYING_OBSERVED_NEEDS_EVIDENCE:%s"
+                    % str(claim.get("claim_id", "")))
+        elif status == "INFERRED":
+            derivation = claim.get("derivation")
+            if not isinstance(derivation, str) or not derivation.strip():
+                raise ProofCarryingReceiptError(
+                    "PROOF_CARRYING_INFERRED_NEEDS_DERIVATION:%s"
+                    % str(claim.get("claim_id", "")))
+
 
 @dataclass
 class EvidenceReceiptGenerator:
@@ -51,6 +100,9 @@ class EvidenceReceiptGenerator:
         evidence_list = list(evidence or [])
         dep_list = list(source_dependencies or [])
         action_list = list(actions or [])
+
+        # Phase 101: per-claim epistemic validation, fail-closed.
+        _validate_claim_epistemics(claim_list, evidence_list)
 
         model_receipt = EvidenceReceipt(
             receipt_id=receipt_id.strip(),
