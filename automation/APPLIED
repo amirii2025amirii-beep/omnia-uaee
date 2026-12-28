@@ -9,3 +9,4 @@
 008_test_writer_impl
 009_test_writer_demo_adoption
 011_module_builder_design_doc
+012_module_builder_impl
