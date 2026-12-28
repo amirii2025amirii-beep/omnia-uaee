@@ -338,3 +338,24 @@ commit. Honesty: v1 records sovereign intent only - GOALS.json is not
 yet wired into any engine loop; delegation automation is gated future
 work; no default ledger file is created until first use; R2 stays
 open.
+
+## 19. Receipt: Phase 100 live demo - a real human-gated intent in the Intent Ledger
+
+Queue step 039 shipped tools/run_intent_demo.py (no engine change) and the
+maintainer ran the demo ON-DEVICE at commit 84d8415 (2026-12-28): intent
+intent-ce3b94b76c25 was PROPOSED by author "system" and APPROVED by
+"human-amir" (approver independent of the proposer; the module itself
+rejects system->system transitions), then intentionally left at APPROVED -
+DELEGATE is recorded only when real execution starts. Ledger facts:
+~/.omnia/GOALS.json, mode 0600, verify() verdict INTENT_LEDGER_OK (2
+entries, hash chain + every signature recomputed), file sha256
+e0a9f53e5f125b4148f3559cabfcf9277e960d4bb5fbf3c4cbfcc35cde598199; the
+second run reported INTENT_ALREADY_PRESENT (idempotent, same sha). Device
+evidence: 039_APPLIED; full suite 907 passed + 13 subtests; governance
+audit AUDIT_OK; backup omnia-backup-20261228-195827.bundle; tag
+omnia-v0.6-intent-demo. Module quirk recorded honestly: the intents()
+projection drops statement_digest after the first transition, so the demo
+scans full entries() for idempotency; fixing the projection is gated
+future work. Honesty: GOALS.json is still not wired into any engine loop;
+this receipt proves recording + an independent human gate + a verifiable
+chain, NOT delegation automation. R2 stays open.
