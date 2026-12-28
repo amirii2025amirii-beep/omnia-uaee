@@ -260,13 +260,26 @@ class IntentLedger:
 
     def intents(self) -> list[dict[str, Any]]:
         seen: dict[str, dict[str, Any]] = {}
+        origin: dict[str, dict[str, Any]] = {}
         for e in self._entries:
+            if e["intent_id"] not in origin:
+                origin[e["intent_id"]] = e
             seen[e["intent_id"]] = {
                 "intent_id": e["intent_id"],
                 "status": e["status"],
                 "author": e.get("author"),
                 "statement_digest": e.get("statement_digest"),
             }
+        # Projection fix (queue step 047, recorded in ROADMAP section 19):
+        # transition entries carry "actor" and no statement_digest, which
+        # used to blank the author and statement_digest of the whole intent
+        # after the first transition. Fall back to the first (PROPOSE) entry
+        # for those two fields; status still comes from the latest entry.
+        for iid, first in origin.items():
+            if seen[iid].get("author") is None:
+                seen[iid]["author"] = first.get("author")
+            if seen[iid].get("statement_digest") is None:
+                seen[iid]["statement_digest"] = first.get("statement_digest")
         return list(seen.values())
 
     def verify(self) -> dict[str, Any]:
