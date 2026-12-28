@@ -282,3 +282,26 @@ APPLIED<->queue consistency (19 steps), ROADMAP section integrity
 auditor is read-only and checks governance invariants, not the
 correctness of content; it is itself draft-governed code (no special
 standing), and R2 stays open.
+
+
+## 17. Receipt: signing-key policy (debt payoff - loud key creation)
+
+Phase 99 debt recorded earlier is PAID: omnia_dev_engine/trust_core_v1/
+receipt_signing.py (ea4fc5b2 -> dcb781b6) now enforces the policy from
+docs/OMNIA_SIGNING_KEY_POLICY_20261228.md (d567da9d, queue step 022):
+auto-created signing keys get a 0600 receipt
+(signing_key_receipt_*.json) recording the event, timestamp, key path
+and the PUBLIC key_id only - never the key material; an existing key
+file must be mode 0600 or the loader FAILS CLOSED with
+SigningKeyPolicyError("KEY_FILE_BAD_MODE:<path>:<mode>") plus an
+actionable remediation hint. ReceiptSigner gains a read-only key_id
+property (same key_id function as key_rotation; one-way import).
+Behavioral tests: tests/test_signing_key_policy.py (fcb5436c, 5 tests);
+sandbox 20/20 green (signing + receipt_signing + key_rotation),
+on-device 20/20 (2026-12-28) and FULL SUITE under the BCP gate:
+899 passed + 13 subtests, then PUSHED_CLEAN. Honesty: the default key
+path and the OMNIA_SIGNING_KEY env override are UNCHANGED (BCP), the
+94D/94E contracts are untouched, and a recorded creation does not make
+an untracked key trustworthy across environments - cross-environment
+trust still requires the explicit keyring (--init / --adopt-from /
+--rotate); R2 stays open.
