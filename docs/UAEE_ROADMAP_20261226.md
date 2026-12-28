@@ -268,3 +268,17 @@ COMPLETE: step 1 repair agent (section 12), step 2 test-writer
 drafter (this section); each rung shipped as
 design -> implementation -> controlled demo -> human gate -> receipt.
 All tools remain draft-only and never merge; R2 stays open.
+
+
+## 16. Phase 99 receipt: governance auditor (the system audits itself)
+
+tools/governance_audit.py (8951bb72) implemented and shipped via the
+same discipline (checksum-gated queue step, 5/5 behavioral tests
+green in the sandbox and on-device). First on-device audit run
+(2026-12-28, ts 11:59:22): verdict AUDIT_OK with zero findings -
+APPLIED<->queue consistency (19 steps), ROADMAP section integrity
+(sections 1-15 strictly increasing, unique, append-only), receipt
+0600 hygiene; receipt 0600 (governance_audit_receipt). Honesty: the
+auditor is read-only and checks governance invariants, not the
+correctness of content; it is itself draft-governed code (no special
+standing), and R2 stays open.
