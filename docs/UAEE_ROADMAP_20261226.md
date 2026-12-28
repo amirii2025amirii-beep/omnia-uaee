@@ -441,3 +441,39 @@ suite at the following queue step (047) was 924 passed + 13 subtests,
 AUDIT_OK. With this receipt, L15 (owner: supersystem 23 Universal Execution
 Fabric) holds: Run/Operate textually supported; Install = explicit maintainer
 assignment WITH a passing on-device smoke test (OBSERVED). R2 stays open.
+## 23. Receipt: first real DELEGATE + first real keyring adoption (ON-DEVICE)
+
+Two explicit device actions by the maintainer (2026-12-28, ~23:30 local,
+repo at commit 12c1c84) - both OBSERVED, both changing device-local state
+until this receipt records them:
+
+(1) First real DELEGATE in the Intent Ledger: intent-ce3b94b76c25 (the
+step-039 demo intent, deliberately left APPROVED until real execution
+started) transitioned APPROVED -> DELEGATED via led.delegate(...,
+task_ref="omnia-queue-steps-042-048", delegated_by="human-amir",
+note="first real DELEGATE: governs the shipped implementation work").
+Evidence: BEFORE: APPROVED; AFTER: DELEGATED | approved_by: human-amir;
+VERIFY: INTENT_LEDGER_OK; projection: status DELEGATED, author system,
+statement_digest 795d5e2da30005a04e196c984c8336235596009525a6d576563616a70e678823
+(the step-047 read-projection fix observed working on-device). The
+delegation governs already-shipped, already-receipted work (queue steps
+042-048, commits c31958d..e9bfe27): delegation recorded AFTER the work
+it governs - honesty over narrative.
+
+(2) First real --adopt-from: the explicit keyring CLI shipped in queue
+step 049 was used ON-DEVICE: _cli(["--adopt-from",
+~/.omnia/receipt_signing.key]). Evidence: SRC_MODE 0o600; RC 0; output
+KEYRING_ADOPT_OK:d1da918d4dee94ec (public key_id only, no key material);
+~/.omnia/keyring now holds primary.key + retired/; the SOURCE file is
+still present with mode 0o600 (adopt_from never modifies or deletes the
+source). The Phase 94D docstring contract is now closed end-to-end: the
+promised CLI exists (step 049) AND has served its intended purpose on
+the real device. No automatic migration of any other key material is
+claimed; the signing policy (receipt_signing.py DEFAULT_KEY_PATH) is
+unchanged.
+
+Honesty: both actions changed only device-local state (~/.omnia/GOALS.json
+and ~/.omnia/keyring/), not the repository; this receipt is the
+repository's gated record of them, same pattern as sections 20-22. The
+full device suite at the adopting step (049) was 931 passed + 13
+subtests, AUDIT_OK. R2 stays open.
