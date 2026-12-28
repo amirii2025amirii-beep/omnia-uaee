@@ -39,3 +39,24 @@ python main.py --demo-multi-agent "بررسی یک ادعای امنیتی"
 - توضیح کامل: docs/ONBOARDING_20261226.md · نقشهٔ راه: docs/UAEE_ROADMAP_20261226.md · چشم‌انداز: docs/UEI_VISION_20261226.md
 - هیچ کلیدی در مخزن ذخیره نمی‌شود؛ کلیدها فقط از env یا فایل 0600.
 - تاریخ الحاق: 2026-12-26 (بعد از Phase 96b).
+
+
+## پیوست — اتوماسیون و حکمرانی (فازهای ۹۸–۹۹، ۲۰۲۶-۱۲-۲۸)
+
+این بخش الحاقی است؛ متن بالایی دست‌نخورده می‌ماند (append-only).
+
+- پل اتوماسیون: `git pull && bash apply_next.sh` — صف خودکفا در
+  `automation/queue/`، یک گام در هر اجرا، گیت checksum، fail-closed،
+  idempotent؛ هرگز push نمی‌کند (push تصمِ انسان است).
+- نردبان بوت‌استرپ (پله‌های ۱–۴) کامل شد: Repair Agent، Test-Writer،
+  Module Builder، Design Drafter — هر پله با زنجیرهٔ
+  طراحی ← پیاده‌سازی ← دموی کنترل‌شده ← گیت انسانی ← رسید
+  (ROADMAP §۱۲–۱۵).
+- همهٔ ابزارها draft-only هستند و هرگز merge نمی‌کنند؛ حکم پیش‌فرض
+  `*_PENDING_HUMAN_REVIEW` است و رسیدها 0600.
+- فاز ۹۹ — ممیزی حکمرانی: `python tools/governance_audit.py`
+  (فقط‌خواندنی): سازگاری APPLIED↔queue، یکپارچگی بخش‌های ROADMAP
+  (append-only)، مجوز 0600 همهٔ رسیدها. اولین اجرای روی‌دستگاه:
+  AUDIT_OK با صفر یافته (ROADMAP §۱۶).
+- پشتیبان‌گیری دوره‌ای: `git bundlebackup`.
+- صداقت: سناریوی کمکی است؛ R2 (اعتبارسنجی مستقل ثالث) همچنان باز است.
