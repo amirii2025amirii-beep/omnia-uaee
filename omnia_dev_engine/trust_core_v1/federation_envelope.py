@@ -17,6 +17,22 @@ Trust properties:
 - Transport-agnostic: the envelope is a plain JSON-able dict (no network in
   this skeleton).  Foreign receipts go into a SEPARATE peer ledger — a
   foreign chain is never spliced into the receiver's own receipt chain.
+- Phase 95c (additive, back-compat): FederationImporter accepts an optional
+  ``peer_keys`` mapping (sender_id -> ReceiptSigner). When provided, the
+  envelope signature AND every receipt-row signature are verified with the
+  SENDER's own signer from that registry (fail-closed: unknown sender ->
+  PEER_KEY_UNKNOWN); without ``peer_keys`` the legacy behavior (verify with
+  the importer's own signer) is unchanged. The peer-ledger re-attestation
+  re-verifies the foreign row signatures with the SENDER's registered
+  signer (rows are sender-signed); the re-derivation of hashes and chain
+  links stays fully independent of any key.
+- Phase 95c relay identity (additive, back-compat): the exporter may state
+  ``receipt_signer_id`` (who signed the receipt rows) separately from
+  ``sender_id`` (who relays the envelope), and may pass ``attest_signer``
+  so the pre-export attestation of a FOREIGN slice verifies row signatures
+  with the ORIGINAL sender's key. Envelopes without ``receipt_signer_id``
+  default to the sender's own identity; importers without ``peer_keys``
+  ignore the field entirely.
 """
 from __future__ import annotations
 
@@ -73,7 +89,9 @@ class FederationExporter:
     """Packages an attested ledger slice (+ optional policy snapshot) for sharing."""
 
     def __init__(self, db_path: str | Path, signer: ReceiptSigner, sender_id: str,
-                 policy_rules: list[dict[str, Any]] | None = None) -> None:
+                 policy_rules: list[dict[str, Any]] | None = None,
+                 attest_signer: ReceiptSigner | None = None,
+                 receipt_signer_id: str | None = None) -> None:
         if not isinstance(db_path, (str, Path)) or not str(db_path).strip():
             raise ValueError("db_path must be a non-empty string or Path")
         if not isinstance(signer, ReceiptSigner):
@@ -85,13 +103,27 @@ class FederationExporter:
             and all(isinstance(r, dict) for r in policy_rules)
         ):
             raise ValueError("policy_rules must be a list of dicts")
+        if attest_signer is not None and not isinstance(attest_signer, ReceiptSigner):
+            raise ValueError("attest_signer must be a ReceiptSigner when given")
+        if receipt_signer_id is not None and (
+            not isinstance(receipt_signer_id, str) or not receipt_signer_id.strip()
+        ):
+            raise ValueError("receipt_signer_id must be a non-empty string when given")
         self._db_path = str(db_path)
         self._signer = signer
         self._sender_id = sender_id.strip()
         self._policy_rules = list(policy_rules or [])
+        self._attest_signer = attest_signer if attest_signer is not None else signer
+        self._receipt_signer_id = (
+            receipt_signer_id.strip() if receipt_signer_id is not None
+            else self._sender_id
+        )
 
     def export(self) -> dict[str, Any]:
-        attestation = IndependentAttestator(self._db_path, self._signer).attest()
+        # Phase 95c: a relay re-exporting a FOREIGN slice attests the row
+        # signatures against the ORIGINAL sender's key (attest_signer);
+        # hash/chain re-derivation stays key-independent either way.
+        attestation = IndependentAttestator(self._db_path, self._attest_signer).attest()
         if not attestation["attested"]:
             raise ValueError("EXPORT_BLOCKED_SOURCE_NOT_ATTESTED")
         rows = self._load_rows()
@@ -99,6 +131,7 @@ class FederationExporter:
             "version": FEDERATION_ENVELOPE_VERSION,
             "kind": KIND_RECEIPT_AND_POLICY_SNAPSHOT,
             "sender_id": self._sender_id,
+            "receipt_signer_id": self._receipt_signer_id,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "receipt_rows": rows,
             "policy_rules": self._policy_rules,
@@ -125,15 +158,25 @@ class FederationExporter:
 class FederationImporter:
     """Verifies a federation envelope from outside the sender's trust path."""
 
-    def __init__(self, signer: ReceiptSigner, peer_db_path: str | Path | None = None) -> None:
+    def __init__(self, signer: ReceiptSigner, peer_db_path: str | Path | None = None,
+                 peer_keys: dict[str, ReceiptSigner] | None = None) -> None:
         if not isinstance(signer, ReceiptSigner):
             raise ValueError("signer must be a ReceiptSigner")
         if peer_db_path is not None and (
             not isinstance(peer_db_path, (str, Path)) or not str(peer_db_path).strip()
         ):
             raise ValueError("peer_db_path must be a non-empty string or Path")
+        if peer_keys is not None:
+            if not isinstance(peer_keys, dict) or not peer_keys:
+                raise ValueError("peer_keys must be a non-empty dict when given")
+            for pid, psigner in peer_keys.items():
+                if not isinstance(pid, str) or not pid.strip():
+                    raise ValueError("peer_keys keys must be non-empty sender_id strings")
+                if not isinstance(psigner, ReceiptSigner):
+                    raise ValueError("peer_keys values must be ReceiptSigner instances")
         self._signer = signer
         self._peer_db_path = str(peer_db_path) if peer_db_path else None
+        self._peer_keys = dict(peer_keys) if peer_keys is not None else None
 
     def import_envelope(self, envelope: Any) -> dict[str, Any]:
         result: dict[str, Any] = {
@@ -155,6 +198,17 @@ class FederationImporter:
             return reject("UNKNOWN_KIND")
         if not isinstance(envelope.get("sender_id"), str) or not envelope["sender_id"].strip():
             return reject("MISSING_SENDER_ID")
+        # Phase 95c: per-sender verification keys (independent node keys).
+        # Default (no registry) keeps the legacy single-signer behavior.
+        row_signer = sender_signer = self._signer
+        if self._peer_keys is not None:
+            sender_signer = self._peer_keys.get(envelope["sender_id"])
+            if sender_signer is None:
+                return reject("PEER_KEY_UNKNOWN")
+            row_signer_id = envelope.get("receipt_signer_id") or envelope["sender_id"]
+            row_signer = self._peer_keys.get(row_signer_id)
+            if row_signer is None:
+                return reject("PEER_KEY_UNKNOWN")
         rows = envelope.get("receipt_rows")
         if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows):
             return reject("BAD_RECEIPT_ROWS")
@@ -163,7 +217,7 @@ class FederationImporter:
             return reject("BAD_POLICY_RULES")
 
         unsigned = {k: v for k, v in envelope.items() if k not in _UNSIGNED_EXCLUDED}
-        if not self._signer.verify(
+        if not sender_signer.verify(
             _canonical_digest(unsigned),
             envelope.get("signature_alg", ""),
             envelope.get("signature", ""),
@@ -189,7 +243,7 @@ class FederationImporter:
                 result["reasons"].append("RECEIPT_HASH_MISMATCH")
             if row.get("prev_receipt_hash") != prev_hash:
                 result["reasons"].append("CHAIN_LINK_BROKEN")
-            if not self._signer.verify(
+            if not row_signer.verify(
                 row.get("receipt_hash", ""),
                 row.get("signature_alg", ""),
                 row.get("signature", ""),
@@ -202,7 +256,10 @@ class FederationImporter:
         result["receipt_count"] = len(rows)
         if self._peer_db_path is not None:
             self._persist(rows)
-            peer_att = IndependentAttestator(self._peer_db_path, self._signer).attest()
+            # Phase 95c: foreign rows are sender-signed, so the peer-ledger
+            # re-attestation verifies signatures with the ORIGINAL row
+            # signer's key (hash/chain re-derivation remains key-independent).
+            peer_att = IndependentAttestator(self._peer_db_path, row_signer).attest()
             result["peer_attestation"] = peer_att
             if not peer_att["attested"]:
                 result["reasons"].append("PEER_LEDGER_NOT_ATTESTED")
