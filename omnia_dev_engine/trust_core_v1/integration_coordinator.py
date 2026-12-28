@@ -151,12 +151,36 @@ class TrustCoreV1Coordinator:
         )
         temp = self.temporal_validator.evaluate_evidence(ev.evidence_id, recorded_at)
 
+        # Phase 101: first real epistemic producer - the producer STATES the
+        # per-claim epistemic_status and the receipt schema constrains it
+        # (design docs/OMNIA_PROOF_CARRYING_RECEIPTS_DESIGN_20261228.md
+        # sections 3-4). Conservative fail-closed mapping: a claim is graded
+        # OBSERVED on the receipt ONLY if its trust-chain status is positively
+        # evaluated (OBSERVED / SUPPORTED / VERIFIED) AND the evidence recorded
+        # in THIS receipt is linked to the claim; every other status stays
+        # UNKNOWN. No automatic upgrade path; correction = new receipt.
+        epistemic_status = "UNKNOWN"
+        if (
+            claim.status in ("OBSERVED", "SUPPORTED", "VERIFIED")
+            and ev.evidence_id in claim.evidence_ids
+        ):
+            epistemic_status = "OBSERVED"
+        receipt_claims = [
+            {
+                "claim_id": claim.claim_id,
+                "status": claim.status,
+                "epistemic_status": epistemic_status,
+            }
+        ]
+        if epistemic_status == "OBSERVED":
+            receipt_claims[0]["evidence_ids"] = [ev.evidence_id]
+
         receipt = self.receipts.build_receipt(
             receipt_id=receipt_id,
             task_id=task.task_id,
             agent={"agent_id": agent.agent_id, "provider": agent.provider, "model": agent.model},
             created_at=recorded_at,
-            claims=[{"claim_id": claim.claim_id, "status": claim.status}],
+            claims=receipt_claims,
             sources=[{"source_id": source.source_id, "digest": source.content_hash}],
             evidence=[{"evidence_id": ev.evidence_id, "temporal_valid": temp.is_valid}],
             actions=[{"action_id": action.action_id, "status": action.execution_status}],
