@@ -24,6 +24,10 @@ MIN_KEY_LEN = 16
 _STAMP_FMT = "%Y%m%dT%H%M%S%fZ"
 _KEY_ID_LEN = 16
 
+# Default keyring location (explicit, loud; created only by --init or
+# --adopt-from, never auto-created by imports).
+DEFAULT_KEYRING_DIR = os.path.expanduser("~/.omnia/keyring")
+
 
 class KeyRotationError(Exception):
     """Raised for every fail-closed keyring violation."""
@@ -144,3 +148,58 @@ def rotate_key(base_dir: str, new_key: bytes | None = None) -> dict:
     _write_key_atomic(primary_path, new_key)
     return {"old_key_id": key_id(old_key), "new_key_id": key_id(new_key),
             "retired_as": stamp + ".key"}
+
+
+def adopt_from(base_dir: str, source_path: str) -> str:
+    """Adopt an EXISTING 0600 key file as the keyring primary (queue step 049).
+
+    Closes the docstring contract promised since Phase 94D ("explicit CLI
+    (--init / --adopt-from)") that was never implemented. Fail-closed:
+    a missing source (KEY_FILE_MISSING), a source with wrong permissions
+    (KEY_BAD_MODE), a too-short key (KEY_BAD_LENGTH), or an existing
+    primary (PRIMARY_ALREADY_EXISTS) all refuse. The SOURCE file is never
+    modified or deleted; the key is copied atomically as primary.key 0600.
+    """
+    key = _validate_key(_read_key(source_path))
+    primary_path = os.path.join(base_dir, "primary.key")
+    if os.path.exists(primary_path):
+        raise KeyRotationError("PRIMARY_ALREADY_EXISTS")
+    os.makedirs(base_dir, exist_ok=True)
+    os.makedirs(os.path.join(base_dir, "retired"), exist_ok=True)
+    _write_key_atomic(primary_path, key)
+    return key_id(key)
+
+
+def _cli(argv: list[str]) -> int:
+    """Explicit keyring CLI (docstring contract, queue step 049).
+
+    Never prints key material - only public key_ids and paths.
+    """
+    base = DEFAULT_KEYRING_DIR
+    args = list(argv)
+    if "--dir" in args:
+        i = args.index("--dir")
+        if i + 1 >= len(args):
+            print("usage: --dir DIR")
+            return 2
+        base = args[i + 1]
+        del args[i:i + 2]
+    if not args:
+        print("usage: key_rotation --init | --adopt-from SOURCE [--dir DIR]")
+        return 2
+    if args[0] == "--init":
+        print("KEYRING_INIT_OK:%s" % init_keyring(base))
+        return 0
+    if args[0] == "--adopt-from":
+        if len(args) < 2:
+            print("usage: --adopt-from SOURCE")
+            return 2
+        print("KEYRING_ADOPT_OK:%s" % adopt_from(base, args[1]))
+        return 0
+    print("UNKNOWN_ARG:%s" % args[0])
+    return 2
+
+
+if __name__ == "__main__":  # pragma: no cover
+    import sys
+    raise SystemExit(_cli(sys.argv[1:]))
