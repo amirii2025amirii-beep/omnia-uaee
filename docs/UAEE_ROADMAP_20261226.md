@@ -391,3 +391,31 @@ populates epistemic_status yet - receipt producers opt in per call (design
 section 4); legacy receipts verify unchanged and their claims read as UNKNOWN.
 The R1 capabilities table gains a row only with further on-device evidence
 (same rule as today). R2 stays open.
+## 21. Receipt: Phase 101 first real epistemic producer (step 044)
+
+Queue step 044 wired the Phase 101 contract into the one real receipt
+producer: omnia_dev_engine/trust_core_v1/integration_coordinator.py
+(record_end_to_end_step). Conservative fail-closed mapping, additive only:
+a claim on the receipt is graded epistemic_status OBSERVED ONLY if its
+trust-chain status is positively evaluated (OBSERVED / SUPPORTED / VERIFIED)
+AND the evidence recorded in THIS receipt is linked to the claim; every other
+status (including CONTRADICTED and UNLINKED evidence) stays UNKNOWN as an
+explicit field. No automatic upgrade path; correction = new receipt. Digest
+and signature behavior unchanged. Plus NEW test file
+tests/test_phase101_first_producer.py (4 tests).
+Device evidence (2026-12-28, commit 227769d): transfer-sha gate
+f7f4ffcb7bd7303b014247a3835b817185364e5f3115d7af99f253e4f362e65d OK;
+044_APPLIED via apply_next; module sha
+484c5203a15201ffe4a19118b1053fc093d410d5808dc427ee4555f58ca79001
+-> 7e651aecd4ef5149d8ab544954d0c22548c6e1fba6e29ff21bff8e82171a3fa8; test sha
+de106dac42d77db082fb42ab1c4126e91f7e51dccc073da611a03588ce07fb78; full suite
+920 passed + 13 subtests; governance audit AUDIT_OK; backup
+omnia-backup-20261228-221036.bundle (16 refs); tag omnia-v0.6-first-producer.
+Sandbox verify cycle before transfer: clean apply, rerun 044_ALREADY_PRESENT,
+two separate tamper gates (module post-gate and test post-gate) each
+FAIL_NO_MV with rc=1 and no .new files left, byte-identical regeneration.
+Honesty: receipts built by record_end_to_end_step now ALWAYS carry an explicit
+epistemic_status per claim; this is the first real use of the Phase 101
+contract (steps 041-043 were design, schema rules, and receipt of the impl).
+The R1 capabilities table may now add a row ONLY in the public Gist with these
+on-device shas cited; R2 stays open.
