@@ -419,3 +419,25 @@ epistemic_status per claim; this is the first real use of the Phase 101
 contract (steps 041-043 were design, schema rules, and receipt of the impl).
 The R1 capabilities table may now add a row ONLY in the public Gist with these
 on-device shas cited; R2 stays open.
+## 22. Receipt: L15 Install smoke test - default-mode setup run ON-DEVICE
+
+The L15 install smoke test, gated as UNKNOWN since queue step 040, was
+executed by the maintainer ON-DEVICE (2026-12-28, ~22:22 local, repo at
+commit de6eb52): `python setup_omnia.py` in DEFAULT mode (engine
+self-verification, no UAEE data required). Result: SETUP96_DONE. Evidence:
+- setup's own scoped suite: PYTEST 830 passed + 13 subtests (fail-closed);
+- synthetic end-to-end demo: {"allow": "ALLOW", "deny_no_policy": "DENY",
+  "deny_unknown": "DENY", "federation": {"appended": 1, "conflicts": [],
+  "entries": 3}, "hash_match": true, "manifest_a_entries": 2,
+  "supported_status": "SUPPORTED", "unknown_status": "UNKNOWN"};
+- setup receipt: ~/omnia_setup_receipt_20261228T222222.json, sha256
+  d00fb559988b43b6a229097d43bcd64d80ceb365b2e95da1e0c67665e997d445.
+Honesty (per docs/OMNIA_L15_OWNERSHIP_DECISION_20261228.md section 3): this
+closes the INSTALL SMOKE TEST gate from UNKNOWN to OBSERVED - the one-command
+setup ran successfully on the real device and its receipt digest is recorded.
+It does NOT claim a fresh-device installation test, and the run itself made
+no repository change (the receipt lives outside the repo). The full device
+suite at the following queue step (047) was 924 passed + 13 subtests,
+AUDIT_OK. With this receipt, L15 (owner: supersystem 23 Universal Execution
+Fabric) holds: Run/Operate textually supported; Install = explicit maintainer
+assignment WITH a passing on-device smoke test (OBSERVED). R2 stays open.
