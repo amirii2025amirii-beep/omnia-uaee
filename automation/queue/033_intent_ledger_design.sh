@@ -7,7 +7,7 @@
 # the system author). Additive: no existing module modified. New doc,
 # checksum-gated, fail-closed, idempotent. Constants embedded (94N-fix).
 F="docs/OMNIA_INTENT_LEDGER_DESIGN_20261228.md"
-D_SHA="0000000000000000000000000000000000000000000000000000000000000000"
+D_SHA="c82b3d6284de35645de879445a83c1e59b78db7ef7cb9488b14d4030900410e5"
 if [ -f "$F" ]; then echo "033_ALREADY_PRESENT"; exit 0; fi
 mkdir -p docs
 cat > "$F.new" <<'IL33INNER'

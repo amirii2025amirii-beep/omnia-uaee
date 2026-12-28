@@ -9,7 +9,7 @@
 # idempotent. Constants embedded (94N-fix).
 M="omnia_dev_engine/trust_core_v1/intent_ledger.py"
 T="tests/test_intent_ledger.py"
-M_SHA="0000000000000000000000000000000000000000000000000000000000000000"
+M_SHA="39b8cff0a18a64a5e8c44bcb098a554bd6b164f80180a3642e8ba8efca4dcdce"
 T_SHA="0a9624357bfbcceaec3153cdcd0566ba5fba14a6ca76256bf5227c3050838c07"
 if [ -f "$M" ] && [ -f "$T" ]; then echo "034_ALREADY_PRESENT"; exit 0; fi
 if [ -f "$M" ] || [ -f "$T" ]; then echo "034_PARTIAL_STATE_FAIL_STOP"; exit 1; fi
