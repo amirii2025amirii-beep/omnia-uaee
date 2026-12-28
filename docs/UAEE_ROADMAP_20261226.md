@@ -233,3 +233,19 @@ no-overwrite contract honored). Honesty: the Test-Writer drafts tests,
 it does not claim coverage or correctness; adoption is a maintainer
 decision. Bootstrap ladder step 2 demo complete; step 2 remains
 assisted and R2 stays open.
+
+
+## 14. Phase 98 step 3 demo: Module Builder receipt
+
+tools/module_builder.py (ff690bba) executed on-device (2026-12-28, ts
+11:47:53) from a maintainer-written JSON spec (ed9e57fd) inside an
+ISOLATED throwaway repo; verdict DRAFT_PENDING_HUMAN_REVIEW; typed
+stubs slugify + clamp generated (NotImplementedError), draft
+stub-raise tests green (2 passed, 1.36s), receipt 0600
+(modulebuilder_receipt_20261228-114753.json). Fail-closed behavior is
+covered by the step-012 test suite (missing/malformed spec,
+out_of_scope, path_escape, no-overwrite of target or draft). Honesty:
+stubs are scaffolding, not features; the maintainer writes and
+approves all behavior; bootstrap ladder step 3 demo is complete
+(design 011, implementation 012, demo 013, receipt 014); R2 stays
+open.
