@@ -249,3 +249,22 @@ stubs are scaffolding, not features; the maintainer writes and
 approves all behavior; bootstrap ladder step 3 demo is complete
 (design 011, implementation 012, demo 013, receipt 014); R2 stays
 open.
+
+
+## 15. Phase 98 step 4 demo: Design Drafter receipt - bootstrap ladder complete
+
+tools/design_drafter.py (d889a015) executed on-device (2026-12-28, ts
+11:55:57) from a maintainer-written JSON outline (924a35f5) inside an
+ISOLATED throwaway repo; verdict DRAFT_PENDING_HUMAN_REVIEW; markdown
+draft rendered with the fixed honesty header (2 sections), receipt
+0600 (designdrafter_receipt_20261228-115557.json). Fail-closed
+behavior covered by the step-016 test suite (missing/malformed
+outline, out_of_scope, path_escape, targets restricted to docs/,
+no-overwrite). Honesty: the tool renders, it does not design; every
+technical claim in an adopted design is attributable to the
+maintainer. With this receipt the assisted bootstrap ladder is
+COMPLETE: step 1 repair agent (section 12), step 2 test-writer
+(section 13), step 3 module builder (section 14), step 4 design
+drafter (this section); each rung shipped as
+design -> implementation -> controlled demo -> human gate -> receipt.
+All tools remain draft-only and never merge; R2 stays open.
