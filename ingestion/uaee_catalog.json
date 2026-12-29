@@ -1,0 +1,91 @@
+{
+  "branch": "feat/uaee-full-absorption",
+  "total_records": 7811,
+  "ok_count": 7811,
+  "fail_count": 0,
+  "total_bytes": 904548815,
+  "by_bucket": {
+    "uaee_full_tree": 7759,
+    "uaee_vault_isolated": 52
+  },
+  "by_ext": {
+    ".json": 7044,
+    ".py": 240,
+    ".md": 171,
+    ".txt": 157,
+    ".tsv": 77,
+    ".csv": 59,
+    "(no_ext)": 25,
+    ".ini": 17,
+    ".db": 9,
+    ".jsonl": 5,
+    ".bin": 2,
+    ".gz": 2,
+    ".backup": 1,
+    ".backup_20261006_130745": 1,
+    ".backup_c001_c003_20261006_131205": 1
+  },
+  "counts": {
+    "python": 240,
+    "databases": 9,
+    "docs_and_data": 7431,
+    "vault_isolated": 52
+  },
+  "samples": {
+    "python": [
+      "ingestion/uaee_full_tree/download_kev.py",
+      "ingestion/uaee_vault_isolated/testnet_proof.py",
+      "ingestion/uaee_full_tree/final_verified_proof.py",
+      "ingestion/uaee_vault_isolated/silk_road_final_proof.py",
+      "ingestion/uaee_full_tree/final_ownership_proof.py",
+      "ingestion/uaee_vault_isolated/silk_road_withdrawal_final.py",
+      "ingestion/uaee_vault_isolated/real_brain_wallet_withdrawal.py",
+      "ingestion/uaee_full_tree/final_recovery_audit.py",
+      "ingestion/uaee_vault_isolated/bitcoin_160_balances.py",
+      "ingestion/uaee_full_tree/uaee_mobile_hunter.py",
+      "ingestion/uaee_full_tree/uaee_mobile_hunter_v2.py",
+      "ingestion/uaee_full_tree/uaee_standalone_hunter.py",
+      "ingestion/uaee_full_tree/uaee_validation_test.py",
+      "ingestion/uaee_full_tree/uaee_validation_fixed.py",
+      "ingestion/uaee_full_tree/uaee_target_71.py",
+      "ingestion/uaee_vault_isolated/uaee_testnet_proof.py",
+      "ingestion/uaee_full_tree/uaee_verified_hunter_final.py",
+      "ingestion/uaee_full_tree/uaee_verify_puzzle_address.py",
+      "ingestion/uaee_full_tree/uaee_precise_verify.py",
+      "ingestion/uaee_full_tree/uaee_puzzle71_scanner.py"
+    ],
+    "databases": [
+      "ingestion/uaee_vault_isolated/uaee_optimized_forensic.db",
+      "ingestion/uaee_vault_isolated/uaee_multisource_forensic.db",
+      "ingestion/uaee_vault_isolated/uaee_forensic_audit.db",
+      "ingestion/uaee_vault_isolated/uaee_absolute_proof.db",
+      "ingestion/uaee_vault_isolated/uaee_advanced_audit.db",
+      "ingestion/uaee_vault_isolated/uaee_pro_forensic.db",
+      "ingestion/uaee_vault_isolated/uaee_production_forensic.db",
+      "ingestion/uaee_vault_isolated/uaee_positive_balances.db",
+      "ingestion/uaee_vault_isolated/uaee_forensic_graph.db"
+    ],
+    "vault_isolated": [
+      "ingestion/uaee_vault_isolated/testnet_proof.py",
+      "ingestion/uaee_vault_isolated/silk_road_final_proof.py",
+      "ingestion/uaee_vault_isolated/UAEE_Official_Proof_of_Recovery.json",
+      "ingestion/uaee_vault_isolated/silk_road_withdrawal_final.py",
+      "ingestion/uaee_vault_isolated/real_brain_wallet_withdrawal.py",
+      "ingestion/uaee_vault_isolated/bitcoin_160_balances.py",
+      "ingestion/uaee_vault_isolated/bitcoin_160_balances.py.backup",
+      "ingestion/uaee_vault_isolated/bitcoin_160_balances.csv",
+      "ingestion/uaee_vault_isolated/uaee_testnet_proof.py",
+      "ingestion/uaee_vault_isolated/uaee_target_key_hunter.py",
+      "ingestion/uaee_vault_isolated/check_public_key.py",
+      "ingestion/uaee_vault_isolated/UAEE_Official_Proof_of_Recovery_UPDATED.json",
+      "ingestion/uaee_vault_isolated/UAEE_Official_Proof_of_Recovery_FINAL.json",
+      "ingestion/uaee_vault_isolated/repo_key_scan.py",
+      "ingestion/uaee_vault_isolated/UAEE_Full_Wallet_Audit_Report.json",
+      "ingestion/uaee_vault_isolated/check_balances.py",
+      "ingestion/uaee_vault_isolated/uaee_batch_key_query.py",
+      "ingestion/uaee_vault_isolated/uaee_optimized_forensic.db",
+      "ingestion/uaee_vault_isolated/uaee_multisource_forensic.db",
+      "ingestion/uaee_vault_isolated/uaee_forensic_audit.db"
+    ]
+  }
+}
