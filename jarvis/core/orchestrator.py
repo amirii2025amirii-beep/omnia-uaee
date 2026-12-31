@@ -263,20 +263,29 @@ class Orchestrator:
             }
 
         except Exception as exc:
+            error_type = type(exc).__name__
+            error_codes = {
+                "ValueError": "VALIDATION_ERROR",
+                "JSONDecodeError": "INVALID_TARGET_JSON",
+                "PermissionError": "PERMISSION_DENIED",
+                "RuntimeError": "EXECUTION_EMPTY_OR_FAILED",
+            }
+            error_code = error_codes.get(error_type, "UNCLASSIFIED_ERROR")
             try:
-                self.store.set_state(tid, "FAILED")
+                self.store.set_state(tid, TaskState.FAILED.value)
             except Exception:
                 pass
-
             self.audit.record(
                 "task.failed",
                 tid,
                 decision="ERROR",
-                details={"error_type": type(exc).__name__},
+                details={
+                    "error_type": error_type,
+                    "error_code": error_code,
+                },
             )
-
             return {
                 "task_id": tid,
                 "status": "FAILED",
-                "summary": type(exc).__name__,
+                "summary": error_type,
             }
