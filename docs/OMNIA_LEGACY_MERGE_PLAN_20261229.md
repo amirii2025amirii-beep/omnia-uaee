@@ -29,7 +29,7 @@ INTENT against the omnia contract - never copying it.
 | legacy file | tests | omnia target | status |
 |---|---:|---|---|
 | tests/test_action_registry_v1.py | 16 | trust_core_v1/action_registry.py | PILOT ported in 056 (8 tests) |
-| tests/test_task_registry_v1.py | 14 | trust_core_v1/task_registry.py | pending |
+| tests/test_task_registry_v1.py | 14 | trust_core_v1/task_registry.py | PORTED in 059 (14 tests) |
 | tests/test_agent_identity_registry_v1.py | 15 | trust_core_v1/agent_identity.py | pending |
 | tests/test_claim_engine_v1.py | 17 | trust_core_v1/claim_engine.py | pending |
 | tests/test_source_registry_v1.py | 18 | trust_core_v1/source_registry.py | pending |
@@ -68,9 +68,29 @@ rejected at construction AND transition; unknown action rejected
 in-memory, without update_metadata, without a terminal-transition guard -
 pinned so any silent behavior change fails loudly.
 
+## Pilot record (step 059)
+
+tests/test_task_registry_omnia_merge.py - 14 tests re-express the legacy
+task-registry intent against `trust_core_v1/task_registry.py`: registration
+and initial checkpoint history; duplicate rejection (ValueError); field
+retrieval; hierarchy listing through subtasks; assignment transition;
+checkpoint metadata/history; invalid status rejection; unknown-task
+rejection (KeyError); and explicit gap contracts. The omnia registry is
+in-memory, has no list_tasks/state filter, no update_task/objective update,
+no legacy RECEIVED/PLANNED/AUTHORIZED/UNKNOWN state machine, no SQLite
+persistence, and no metadata type validation. These gaps are recorded as
+current behavior, not as equivalent legacy semantics or a security claim.
+The legacy test file and module remain unchanged.
+
 ## Expected post-056 totals
 
 139 files / 954 tests / 11 mock call sites (the in-script inventory gate
 enforces exactly this).
+
+## Expected post-059 totals
+
+150 files / 997 tests / 11 mock call sites. The step-059 inventory gate
+enforces exactly this total and verifies that the port file is in the
+current namespace with 14 tests and zero mock call sites.
 
 R2 stays open.
