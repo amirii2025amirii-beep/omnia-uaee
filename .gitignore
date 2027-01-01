@@ -12,3 +12,10 @@ __pycache__/
 *.pyc
 omnia_dev_engine/logs/
 *.sqlite3
+
+# 058 quarantine guards (vault policy: never commit quarantined UAEE assets)
+ingestion/uaee_vault_isolated/
+ingestion/uaee_history/
+ingestion/uaee_full_tree/reports/
+omnia_dev_engine/universe/
+tests/test_universe_contracts.py
