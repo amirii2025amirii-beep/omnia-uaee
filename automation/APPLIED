@@ -59,3 +59,4 @@
 059_task_lifecycle_registry_port
 060_apply_next_untracked_guard
 061_collective_orchestration_tests
+062_compute_execution_router_tests
